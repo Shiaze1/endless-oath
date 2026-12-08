@@ -1,18 +1,25 @@
 import { heroAppearance } from '../characters/heroAppearance';
 import type { Combatant } from '../combat/CombatTypes';
 import type { GameEngine } from '../core/GameEngine';
+import { enemiesRequired } from '../dungeon/Dungeon';
 import { BACKDROP_TILE_WIDTH, renderBackdropTile, TORCH_POSITIONS } from './background';
 import { drawCombatHud, REWARD_FEED_LIFE, type RewardFeedEntry } from './CombatHud';
+import { EnvironmentRenderer } from './environment/EnvironmentRenderer';
+import type { QualityLevel } from './environment/EnvironmentTypes';
 import { drawText } from './pixelFont';
 import { getCharacterSprite, getSprite, type AnimationFrame, type SpriteSheet } from './sprites';
 
 /** Logical height of the combat strip. Width adapts to the container. */
-export const VIEW_HEIGHT = 96;
-const GROUND_Y = 82;
+export const VIEW_HEIGHT = 90;
+/** Logical ground line: the parallax art ground (300 of 360 art px) at 1 logical px = 4 art px. */
+const GROUND_Y = 75;
+/** Art px per logical px (environment textures are 360 art px tall). */
+export const ART_PER_LOGICAL = 4;
 const SPRITE_SCALE = 2;
 const MIN_VIEW_WIDTH = 180;
-const MAX_VIEW_WIDTH = 480;
-const WALK_SPEED = 38;
+const MAX_VIEW_WIDTH = 720;
+const MIN_SCALE = 2;
+const MAX_SCALE = 6;
 
 const ATTACK_TIME = 0.22;
 const HIT_TIME = 0.16;
@@ -65,11 +72,35 @@ interface Banner {
   color: string;
 }
 
-/** Picks an integer pixel scale and logical width for a container width. */
-export function computeViewport(cssWidth: number): { scale: number; width: number } {
-  const scale = Math.max(2, Math.ceil(cssWidth / MAX_VIEW_WIDTH));
-  const width = Math.max(MIN_VIEW_WIDTH, Math.min(MAX_VIEW_WIDTH, Math.floor(cssWidth / scale)));
-  return { scale, width };
+/**
+ * Picks an integer logical pixel scale `s` and logical width for a container.
+ * The environment art is drawn at k = s·dpr/4 device px per art px; integer
+ * k ≥ 1 keeps the PNG pixels crisp, so those scales are preferred, then the
+ * smallest k ≥ 1, then the largest available k (small screens).
+ */
+export function computeViewport(cssWidth: number, dpr = 1, maxCssHeight = Infinity): { scale: number; width: number; artScale: number } {
+  let best: { scale: number; width: number; artScale: number } | null = null;
+  let bestRank = Infinity;
+  for (let s = MIN_SCALE; s <= MAX_SCALE; s++) {
+    const fit = Math.floor(cssWidth / s);
+    if (s > MIN_SCALE && (fit < MIN_VIEW_WIDTH || VIEW_HEIGHT * s > maxCssHeight)) break;
+    const width = Math.max(MIN_VIEW_WIDTH, Math.min(MAX_VIEW_WIDTH, fit));
+    const k = (s * dpr) / ART_PER_LOGICAL;
+    const integer = k >= 1 && Math.abs(k - Math.round(k)) < 1e-6;
+    // Lower rank wins: integer k (smallest), then k ≥ 1 (smallest), then the largest k.
+    const rank = integer ? k : k >= 1 ? 100 + k : 1000 - k;
+    if (rank < bestRank) {
+      bestRank = rank;
+      best = { scale: s, width, artScale: k };
+    }
+  }
+  return best ?? { scale: MIN_SCALE, width: MIN_VIEW_WIDTH, artScale: (MIN_SCALE * dpr) / ART_PER_LOGICAL };
+}
+
+export interface RendererOptions {
+  quality: QualityLevel;
+  baseUrl: string;
+  seed: number;
 }
 
 /**
@@ -79,6 +110,7 @@ export function computeViewport(cssWidth: number): { scale: number; width: numbe
 export class Renderer {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly backdrop: HTMLCanvasElement;
+  readonly environment: EnvironmentRenderer;
   private width = 320;
   private scale = 3;
   private hero: Visual;
@@ -89,17 +121,20 @@ export class Renderer {
   private feed: RewardFeedEntry[] = [];
   private banner: Banner | null = null;
   private time = 0;
-  private scroll = 0;
   private walkTime = 0;
+  private snapCamera = true;
+  private debugCamera: number | null = null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly engine: GameEngine,
+    options: RendererOptions,
   ) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('2D context unavailable');
     this.ctx = ctx;
     this.backdrop = renderBackdropTile(VIEW_HEIGHT, GROUND_Y);
+    this.environment = new EnvironmentRenderer(options.seed, options.quality, options.baseUrl);
     this.hero = this.makeVisual(engine.state.hero.combatant, 1);
     this.hero.spawnT = 0;
     const enemy = engine.state.combat.enemy;
@@ -111,9 +146,9 @@ export class Renderer {
   }
 
   /** Adapts the strip to the available CSS width, keeping integer pixel scaling. */
-  resize(cssWidth: number): void {
-    const { scale, width } = computeViewport(cssWidth);
+  resize(cssWidth: number, maxCssHeight = Infinity): void {
     const dpr = window.devicePixelRatio || 1;
+    const { scale, width } = computeViewport(cssWidth, dpr, maxCssHeight);
     this.width = width;
     this.scale = scale;
     this.canvas.width = Math.round(width * scale * dpr);
@@ -197,6 +232,7 @@ export class Renderer {
     ev.on('hero:revived', () => {
       this.hero = this.makeVisual(this.engine.state.hero.combatant, 1);
       this.enemy = null;
+      this.snapCamera = true;
     });
   }
 
@@ -212,36 +248,92 @@ export class Renderer {
     }
   }
 
+  /** The hero walks while the camera covers the distance to the next encounter. */
   private isWalking(): boolean {
     const phase = this.engine.state.combat.phase;
     return (phase === 'spawning' || phase === 'victory') && !this.hero.dying && this.hero.spawnT <= 0;
   }
 
+  private isMoving(): boolean {
+    return this.isWalking() && this.environment.camera.isMoving();
+  }
+
+  /** Debug only (`?envdebug`): pins the camera to a world position; null resumes progress. */
+  setDebugCamera(worldX: number | null): void {
+    this.debugCamera = worldX;
+    if (worldX === null) this.snapCamera = true;
+  }
+
+  private logicalTransform(): void {
+    const dpr = window.devicePixelRatio || 1;
+    this.ctx.setTransform(this.scale * dpr, 0, 0, this.scale * dpr, 0, 0);
+    this.ctx.imageSmoothingEnabled = false;
+  }
+
   /** `dt` is real seconds already multiplied by the game speed. */
   render(dt: number): void {
     this.time += dt;
+    this.updateEnvironment(dt);
     this.update(dt);
     const ctx = this.ctx;
-    const dpr = window.devicePixelRatio || 1;
-    ctx.setTransform(this.scale * dpr, 0, 0, this.scale * dpr, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-
-    this.drawBackdrop();
+    const env = this.environment;
     const state = this.engine.state;
+
+    // 1–7: horizon, deep, background ambient, midground, midground ambient, terrain, light.
+    if (env.isReady()) {
+      env.begin(ctx);
+      env.drawBack(ctx);
+      env.drawMiddle(ctx);
+      this.logicalTransform();
+    } else {
+      this.logicalTransform();
+      this.drawBackdrop();
+    }
+    // 8–9: actors and combat effects.
     this.drawEntity(this.hero);
     if (this.enemy && state.combat.enemy) this.drawEntity(this.enemy);
     this.drawSlashes();
+    // 10–12: foreground, foreground ambient, screen ambient.
+    if (env.isReady()) {
+      env.begin(ctx);
+      env.drawFront(ctx);
+      this.logicalTransform();
+    }
+    // 13–14: combat indicators and interface.
     this.drawParticles();
     this.drawTexts();
     drawCombatHud(ctx, state, this.width, VIEW_HEIGHT, this.feed);
     this.drawBanner();
   }
 
-  private update(dt: number): void {
-    if (this.isWalking()) {
-      this.scroll += WALK_SPEED * dt;
-      this.walkTime += dt;
+  private updateEnvironment(dt: number): void {
+    const env = this.environment;
+    const { dungeon, combat, statistics } = this.engine.state;
+    const enemiesPerFloor = enemiesRequired(dungeon.floor);
+    if (this.debugCamera !== null) {
+      env.camera.setTarget(this.debugCamera);
+      env.camera.snap();
+    } else {
+      env.syncProgress(dungeon.floor, dungeon.killsOnFloor, enemiesPerFloor, this.snapCamera);
+      this.snapCamera = false;
     }
+    const k = this.canvas.height / env.textureHeight;
+    env.update(
+      {
+        floor: dungeon.floor,
+        killsOnFloor: dungeon.killsOnFloor,
+        enemiesPerFloor,
+        gameTime: statistics.playTimeSeconds,
+        dt,
+        fighting: combat.phase === 'fighting',
+        walking: this.isWalking() && this.debugCamera === null,
+      },
+      this.canvas.width / Math.max(0.0001, k),
+    );
+  }
+
+  private update(dt: number): void {
+    if (this.isMoving()) this.walkTime += dt;
     for (const v of [this.hero, this.enemy]) {
       if (!v) continue;
       v.attackT = Math.max(0, v.attackT - dt);
@@ -275,7 +367,9 @@ export class Renderer {
 
   private drawBackdrop(): void {
     const ctx = this.ctx;
-    const offset = Math.floor(this.scroll) % BACKDROP_TILE_WIDTH;
+    // Fallback while (or if) the biome art is unavailable: follows the same world camera.
+    const scroll = this.environment.camera.x / ART_PER_LOGICAL;
+    const offset = Math.floor(scroll) % BACKDROP_TILE_WIDTH;
     for (let x = -offset; x < this.width; x += BACKDROP_TILE_WIDTH) {
       ctx.drawImage(this.backdrop, x, 0);
       for (const tx of TORCH_POSITIONS) this.drawFlame(x + tx, 29);
@@ -302,7 +396,7 @@ export class Renderer {
 
   private spriteFor(v: Visual): SpriteSheet {
     if (v.side === 'hero') {
-      const frame: AnimationFrame = this.isWalking() && Math.floor(this.walkTime / 0.16) % 2 === 1 ? 'walk' : 'idle';
+      const frame: AnimationFrame = this.isMoving() && Math.floor(this.walkTime / 0.16) % 2 === 1 ? 'walk' : 'idle';
       return getCharacterSprite(heroAppearance(this.engine.state.hero), frame);
     }
     return getSprite(this.engine.state.combat.enemy?.sprite ?? 'green_slime');
@@ -330,7 +424,7 @@ export class Renderer {
       if (v.side === 'enemy') {
         // Slimes squash rhythmically instead of bobbing.
         h += Math.round(Math.sin(this.time * 5) * 1.5) * 2;
-      } else if (this.isWalking()) {
+      } else if (this.isMoving()) {
         bob = Math.floor(this.walkTime / 0.16) % 2 === 0 ? 0 : -1;
       } else {
         bob = Math.round(Math.sin(this.time * 3.5)) * 0.5 > 0 ? -1 : 0;

@@ -152,7 +152,7 @@ Andares comuns · andares de elite · chefes a cada 10 andares · recompensas es
 
 ### 6.3 Regiões futuras
 
-Catacumbas, Floresta Corrompida, Minas Abandonadas, Fortaleza Sombria, Abismo Infernal, Reino Esquecido. Cada região pode introduzir inimigos, equipamentos e chefes próprios.
+Floresta Amazônica (andares 1–50, implementada na V1.5 — fases Amazônia Viva, Mata Profunda, Mata Esquecida e Fronteira Perdida), Cidade Abandonada, Minas de Cristal, Ruínas Ancestrais, Floresta Corrompida, Fortaleza Abissal, Castelo da Lua Carmesim. Cada região pode introduzir inimigos, equipamentos e chefes próprios.
 
 ## 7. Inimigos
 

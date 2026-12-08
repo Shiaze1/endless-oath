@@ -47,6 +47,17 @@ Critério de conclusão: jogador consegue entrar, combater, vencer, perder e con
 - ✅ Fonte bitmap e ícones próprios; nenhum emoji.
 - ✅ Layout responsivo.
 
+## V1.5 — Sistema ambiental e parallax (Floresta Amazônica, andares 1–50) ✅
+
+- ✅ Parallax de 5 camadas integrado com os PNGs originais intactos (hashes verificados) e fatores oficiais.
+- ✅ Repetição da cabana corrigida com recortes virtuais; cabana como ponto de interesse único do início; retorno configurável (desligado).
+- ✅ Câmera de mundo derivada do progresso; LandmarkManager e decorações determinísticos.
+- ✅ Vida ambiente (folhas, pólen, borboletas, pássaros, libélulas, água, chuva, vaga-lumes, corrupção) com pools e agendador central.
+- ✅ Dia virtual, clima (limpo, chuva, névoa), pôr do sol, noite, névoa matinal, corrupção inicial.
+- ✅ 4 fases da Amazônia com transição gradual.
+- ✅ Qualidade off/low/medium/high e movimento reduzido.
+- ⬜ Arte pendente: camada intermediária só de natureza, cabana separada, fauna em sprite, pontos de interesse raros, decorações (ver ENVIRONMENT.md §8).
+
 ## Fase 2 — Personagem e progressão ⬜
 
 - 🔶 Sistema de nível (subida de nível automática já existe — ver GAME_BALANCE §3).

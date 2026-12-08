@@ -1,5 +1,9 @@
 import './ui/styles.css';
 import { GameEngine } from './core/GameEngine';
+import { QUALITY_LEVELS, QUALITY_PROFILES, isQualityLevel } from './rendering/environment/config/quality.config';
+import { initialQuality, storeQuality } from './rendering/environment/qualityPreference';
+import { uiHooks } from './ui/menus';
+import type { WeatherId } from './rendering/environment/EnvironmentTypes';
 import { Renderer } from './rendering/Renderer';
 import { MenuSystem } from './ui/MenuSystem';
 import { pixelTextCanvas } from './ui/pixelText';
@@ -22,13 +26,30 @@ function bootstrap(): void {
   );
 
   const engine = new GameEngine();
-  const renderer = new Renderer(canvas, engine);
+  let quality = initialQuality();
+  const renderer = new Renderer(canvas, engine, {
+    quality,
+    baseUrl: import.meta.env.BASE_URL,
+    seed: engine.state.journeySeed,
+  });
+  if (new URLSearchParams(window.location.search).has('envdebug')) installEnvDebug(renderer);
+  uiHooks.ambient = {
+    levels: QUALITY_LEVELS.map((id) => ({ id, label: QUALITY_PROFILES[id].label })),
+    get: () => quality,
+    set: (id) => {
+      if (!isQualityLevel(id)) return;
+      quality = id;
+      renderer.environment.setQuality(id);
+      storeQuality(id);
+    },
+  };
   const tooltip = new Tooltip(root, required(root, '[data-tooltip]'));
   const menus = new MenuSystem(root, engine, tooltip);
 
   const bar = required<HTMLElement>(root, '.game-bar');
   const resize = (): void => {
-    renderer.resize(strip.clientWidth);
+    // Keep room for the dock under the strip (short landscape phones).
+    renderer.resize(strip.clientWidth, window.innerHeight - (bar.offsetHeight - strip.offsetHeight) - 24);
     root.style.setProperty('--bar-height', `${bar.offsetHeight}px`);
   };
   new ResizeObserver(resize).observe(bar);
@@ -50,6 +71,21 @@ function bootstrap(): void {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+}
+
+/** Inspection hook for visual validation only (`?envdebug`); never enabled otherwise. */
+function installEnvDebug(renderer: Renderer): void {
+  const env = renderer.environment;
+  (window as unknown as Record<string, unknown>)['__envDebug'] = {
+    setCamera: (x: number | null) => renderer.setDebugCamera(x),
+    setWeather: (w: WeatherId | null) => env.director.setOverrides({ weather: w }),
+    setHour: (h: number | null) => env.director.setOverrides({ hour: h }),
+    setFloorProgress: (p: number | null) => env.director.setOverrides({ floorProgress: p }),
+    setQuality: (q: Parameters<typeof env.setQuality>[0]) => env.setQuality(q),
+    frame: () => env.currentFrame(),
+    stats: () => ({ ...env.ambientStats(), decorationCache: env.decorationCacheSize(), camera: env.camera.x, assetErrors: env.assets.loadErrors() }),
+    ready: () => env.isReady(),
+  };
 }
 
 bootstrap();

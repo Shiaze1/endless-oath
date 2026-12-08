@@ -645,3 +645,30 @@ img.px-icon {
     animation: none;
   }
 }
+
+/* Option buttons (environment quality) */
+.opt-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.opt-btn {
+  font: inherit;
+  color: var(--text, #f2ead8);
+  background: #241a2e;
+  border: 2px solid #3a2c48;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.opt-btn:hover,
+.opt-btn:focus-visible {
+  outline: none;
+  background: #33263e;
+}
+
+.opt-btn.active {
+  background: var(--accent);
+  border-color: #7a1f22;
+}

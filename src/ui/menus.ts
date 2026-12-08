@@ -14,6 +14,14 @@ import { Bindings, escapeHtml, tip } from './dom';
 
 export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige';
 
+/** Optional settings exposed to the menus by the bootstrap (keeps UI decoupled from rendering). */
+export interface AmbientSettingHook {
+  levels: ReadonlyArray<{ id: string; label: string }>;
+  get(): string;
+  set(id: string): void;
+}
+export const uiHooks: { ambient?: AmbientSettingHook } = {};
+
 export interface MenuView {
   el: HTMLElement;
   update?(): void;
@@ -248,7 +256,25 @@ function buildDungeon(engine: GameEngine): MenuView {
       <li><span>Progresso do andar</span><b data-bind="progress"></b></li>
       <li ${tip('Próximo marco', `Chefes a cada ${BOSS_FLOOR_INTERVAL} andares (proposta inicial).\n${LOCK_NOTE['phase5']}`)}><span>Próximo chefe</span><b data-bind="boss"></b></li>
     </ul>
-    <h3>Regiões</h3><ul class="row-list compact">${regions}</ul>`);
+    <h3>Regiões</h3><ul class="row-list compact">${regions}</ul>
+    <h3 ${tip('Ambiente', 'Fauna, partículas, clima e luz decorativos.\nNão afeta combate nem recompensas.')}>Ambiente</h3><div class="opt-row" data-ambient></div>`);
+  const ambient = uiHooks.ambient;
+  const row = el.querySelector<HTMLElement>('[data-ambient]');
+  if (ambient && row) {
+    for (const level of ambient.levels) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = level.label;
+      btn.dataset['value'] = level.id;
+      btn.classList.toggle('active', ambient.get() === level.id);
+      btn.addEventListener('click', () => {
+        ambient.set(level.id);
+        row.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === btn));
+      });
+      row.append(btn);
+    }
+  }
   const b = new Bindings(el);
   return {
     el,

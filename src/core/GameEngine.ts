@@ -45,6 +45,7 @@ export function createInitialState(seed: number = randomSeed(), classId: ClassId
       playTimeSeconds: 0,
     },
     rngState: seed >>> 0,
+    journeySeed: (Math.imul(seed >>> 0, 0x9e3779b1) ^ 0x5bd1e995) >>> 0,
   };
 }
 

@@ -32,13 +32,32 @@ describe('Responsive viewport', () => {
       expect(Number.isInteger(scale)).toBe(true);
       expect(scale).toBeGreaterThanOrEqual(2);
       expect(width).toBeGreaterThanOrEqual(180);
-      expect(width).toBeLessThanOrEqual(480);
+      expect(width).toBeLessThanOrEqual(720);
     }
   });
 
+  it('prefers crisp integer art scales (k = scale·dpr/4) for the 360 px parallax', () => {
+    expect(computeViewport(1280, 1).artScale).toBe(1);
+    expect(computeViewport(1920, 1).artScale).toBe(1);
+    expect(computeViewport(1280, 2).artScale).toBe(1);
+    expect(computeViewport(768, 2).artScale).toBe(1);
+    for (const dpr of [1, 1.5, 2, 3]) {
+      for (const w of [375, 768, 1280, 1920, 2560]) {
+        const v = computeViewport(w, dpr);
+        expect(v.artScale).toBeCloseTo((v.scale * dpr) / 4);
+      }
+    }
+  });
+
+  it('respects the available height (short landscape phones)', () => {
+    expect(computeViewport(750, 3, 220).scale).toBe(2);
+    expect(computeViewport(1280, 1, 400).scale).toBe(4);
+    expect(computeViewport(1280, 1, 300).scale).toBe(3);
+  });
+
   it('fits the strip inside the container on common widths', () => {
-    for (const w of [375, 768, 1280, 1920]) {
-      const { scale, width } = computeViewport(w);
+    for (const w of [375, 768, 1280, 1920]) for (const dpr of [1, 2, 3]) {
+      const { scale, width } = computeViewport(w, dpr);
       expect(width * scale).toBeLessThanOrEqual(w);
     }
   });

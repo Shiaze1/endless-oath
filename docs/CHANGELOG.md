@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [0.3.0] — V1.5 (sistema ambiental, parallax e progressão visual)
+
+### Adicionado
+- Mapa 01 **Floresta Amazônica** (andares 1–50): parallax de 5 camadas com os PNGs originais (2124×360, chão 300, fatores 0,05/0,15/0,35/1,00/1,20), sem alteração de pixels — hashes SHA-256 conferidos em teste.
+- `src/rendering/environment/`: EnvironmentRenderer, EnvironmentDirector, WorldCamera, LandmarkManager, ProceduralDecorationSystem (LRU), AmbientLifeSystem (pools + agendador), WeatherSystem, Lighting, EnvironmentTransition, AssetLibrary; configurações por dados em `config/`.
+- 4 fases (Amazônia Viva, Mata Profunda, Mata Esquecida, Fronteira Perdida) com transição gradual de 2 andares.
+- Dia virtual (amanhecer, dia, pôr do sol, noite), clima determinístico (limpo, chuva, névoa) adiado durante o combate, períodos de tranquilidade, corrupção inicial.
+- Vida ambiente procedural: folhas, pólen, borboletas, pássaros distantes, libélulas, brilho e spray da água (posições reais), chuva com respingos, umidade, vaga-lumes, partículas de corrupção, raios solares e faixas de névoa.
+- Qualidade do ambiente off/low/medium/high (menu Masmorra, `?ambient=`, `localStorage`), padrão reduzido com `prefers-reduced-motion`.
+- `GameState.journeySeed` (semente visual separada do RNG de combate).
+- `docs/ENVIRONMENT.md`, capturas em `docs/screenshots/v1.5/`, 25 novos testes.
+
+### Corrigido
+- Repetição da cabana/píer/canoa: a camada 3 deixa de ser um loop e passa a usar recortes virtuais; a cabana é um ponto de interesse único no início da jornada (reaparição configurável, desligada por padrão).
+
+### Alterado
+- Faixa de combate: altura lógica 90 (chão 75 = 300/4), largura até 720, escala escolhida para manter a arte nítida e respeitar a altura da tela.
+- Cenário procedural de masmorra mantido apenas como fallback se a arte não carregar.
+- Região inicial renomeada para Floresta Amazônica; regiões futuras atualizadas.
+
 ## [0.2.0] — Adendo V1.1 (direção visual)
 
 ### Alterado
@@ -25,7 +45,7 @@
 - Núcleo: `GameEngine` (máquina de estados do loop), `GameClock` (passo fixo, velocidades 1x/2x/4x), `EventBus` tipado, `GameConfig` central, `GameState` versionado, RNG determinístico serializável.
 - Combate automático independente do Canvas: velocidade de ataque, dano com mitigação por defesa, críticos, esquiva, morte de entidades.
 - Guerreiro (classe inicial) e Slime Verde (primeiro inimigo) orientados por dados.
-- Masmorra: 5 inimigos por andar, avanço de andar, recorde, região Catacumbas, retorno ao início do andar ao morrer.
+- Masmorra: 5 inimigos por andar, avanço de andar, recorde, região inicial (então “Catacumbas”), retorno ao início do andar ao morrer.
 - Ouro, experiência e subida de nível com crescimento automático provisório.
 - Renderização pixel art: cenário de masmorra com tochas, sprites provisórios, animações de ataque/dano/morte/surgimento, barras de vida, números flutuantes, indicador de crítico, partículas e faixas de andar/derrota.
 - HUD: andar, recorde, região, progresso do andar, ouro, HP, XP, atributos, estatísticas e registro de recompensas.

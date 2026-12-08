@@ -30,14 +30,18 @@ src/
   progression/        Experience (fórmula de XP), HeroStats (atributos finais)
   economy/            Wallet (ouro)
   rendering/          Renderer (faixa de combate), CombatHud (HUD no canvas), sprites (camadas),
-                      icons, pixelFont (fonte bitmap), pixelGrid (grades → canvas), background
+                      icons, pixelFont (fonte bitmap), pixelGrid (grades → canvas), background (fallback)
+    environment/      V1.5 — EnvironmentRenderer, EnvironmentDirector, WorldCamera, LandmarkManager,
+                      ProceduralDecorationSystem, AmbientLifeSystem, WeatherSystem, Lighting,
+                      EnvironmentTransition, AssetLibrary; config/ (dados por bioma)
+public/assets/        Arte original entregue (environments/amazonia/parallax — PNGs intocados)
   ui/                 MenuSystem, menus (8 menus), Tooltip, pixelText, dom, styles.css
   main.ts             Inicialização, redimensionamento e loop requestAnimationFrame
 tests/                Testes Vitest
 index.html
 ```
 
-Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills/`, `inventory/`, `prestige/`, `offline/`, `saves/`, `public/assets/`, `functions/api/`, `migrations/`, `wrangler.toml`.
+Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills/`, `inventory/`, `prestige/`, `offline/`, `saves/`, `functions/api/`, `migrations/`, `wrangler.toml`.
 
 ## 4. Responsabilidades dos módulos
 
@@ -55,6 +59,7 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 | economy | Ouro e transações internas seguras |
 | prestige / offline / saves | (Fases 2 e 6) |
 | rendering | Canvas, sprites, animações, efeitos visuais |
+| rendering/environment | Bioma, parallax, pontos de interesse, clima, luz e vida ambiente decorativos (ver [ENVIRONMENT.md](ENVIRONMENT.md)). Só lê o progresso; nunca altera o estado |
 | ui | Painéis, HUD, interações |
 
 ## 5. Estado do jogo
@@ -74,7 +79,8 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 
 > Direção visual: [VISUAL_DIRECTION.md](VISUAL_DIRECTION.md) (Adendo V1.1).
 
-- **Faixa de combate persistente:** canvas fixo no rodapé, altura lógica 96 px, largura lógica 180–480 px conforme o contêiner, escala inteira de pixels (≥ 2×) multiplicada pelo `devicePixelRatio`. `computeViewport` é puro e testado.
+- **Faixa de combate persistente:** canvas fixo no rodapé, altura lógica 90 px (chão em 75), largura lógica 180–720 px conforme o contêiner, escala inteira de pixels (2–6×) multiplicada pelo `devicePixelRatio`, preferindo escalas em que a arte de 360 px fica com fator inteiro e respeitando a altura disponível. `computeViewport` é puro e testado.
+- **Ambiente (V1.5):** `EnvironmentRenderer` desenha o bioma em pixels de dispositivo nas etapas da ordem oficial (fundo → intermediário/terreno → [personagens] → primeiro plano/tela); o Renderer intercala personagens, golpes, indicadores e HUD. Detalhes em [ENVIRONMENT.md](ENVIRONMENT.md).
 - **HUD no canvas** (`CombatHud.ts`): desenhada após as entidades, só lê o estado.
 - **Sprites por camadas:** `Appearance { body, layers: { armor, helmet, weapon, offhand } }`. Todas as camadas compartilham o quadro 16×18 e a paleta de personagem; o resultado composto (normal + flash) fica em cache por combinação. Animação de corpo por quadros (`idle`, `walk`).
 - **Arte em grade:** sprites, ícones e cenário são grades de caracteres + paleta (`pixelGrid.ts`), pré-renderizados em canvases. Substituíveis por sprite sheets mantendo as interfaces.

@@ -36,6 +36,11 @@ export interface GameState {
   combat: CombatState;
   statistics: Statistics;
   rngState: number;
+  /**
+   * Fixed seed of the visual journey (scenery, landmarks, weather). Never
+   * advanced by gameplay, so combat RNG and scenery stay independent.
+   */
+  journeySeed: number;
 }
 
 export const GAME_STATE_VERSION = 1;
