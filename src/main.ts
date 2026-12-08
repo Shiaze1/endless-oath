@@ -1,29 +1,42 @@
 import './ui/styles.css';
 import { GameEngine } from './core/GameEngine';
+import { biomeForFloor } from './rendering/environment/config/biomes';
 import { QUALITY_LEVELS, QUALITY_PROFILES, isQualityLevel } from './rendering/environment/config/quality.config';
+import { WEATHERS } from './rendering/environment/config/weather.config';
 import { initialQuality, storeQuality } from './rendering/environment/qualityPreference';
-import { uiHooks } from './ui/menus';
-import type { WeatherId } from './rendering/environment/EnvironmentTypes';
+import type { TimeOfDay, WeatherId } from './rendering/environment/EnvironmentTypes';
 import { Renderer } from './rendering/Renderer';
+import { EXTRA_MENUS, settingsHooks } from './ui/extraMenus';
+import type { EnvironmentSnapshot } from './ui/hud/HudViewModel';
 import { MenuSystem } from './ui/MenuSystem';
-import { pixelTextCanvas } from './ui/pixelText';
+import { Shell } from './ui/shell/Shell';
 import { Tooltip } from './ui/Tooltip';
 import { required } from './ui/dom';
 
 const MENU_REFRESH_SECONDS = 0.25;
+const COMPACT_KEY = 'ed.compact';
+const TIME_NAMES: Record<TimeOfDay, string> = { dawn: 'Amanhecer', day: 'Dia', sunset: 'Pôr do sol', night: 'Noite' };
+
+function readFlag(key: string): boolean {
+  try {
+    return window.localStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeFlag(key: string, on: boolean): void {
+  try {
+    window.localStorage.setItem(key, on ? '1' : '0');
+  } catch {
+    // Storage unavailable: the preference is simply not remembered.
+  }
+}
 
 function bootstrap(): void {
   const root = required<HTMLElement>(document, '#app');
   const canvas = required<HTMLCanvasElement>(root, '#game-canvas');
   const strip = required<HTMLElement>(root, '[data-strip]');
-
-  required<HTMLElement>(root, '[data-logo]').append(
-    pixelTextCanvas('ENDLESS', '#f2ead8', 4),
-    pixelTextCanvas('DUNGEON', '#c7372f', 4),
-  );
-  required<HTMLElement>(root, '[data-tagline]').append(
-    pixelTextCanvas('O AVENTUREIRO LUTA SOZINHO - ABRA OS MENUS NA BARRA', '#a99bb5', 2),
-  );
 
   const engine = new GameEngine();
   let quality = initialQuality();
@@ -31,9 +44,11 @@ function bootstrap(): void {
     quality,
     baseUrl: import.meta.env.BASE_URL,
     seed: engine.state.journeySeed,
+    canvasHud: false,
   });
   if (new URLSearchParams(window.location.search).has('envdebug')) installEnvDebug(renderer);
-  uiHooks.ambient = {
+
+  settingsHooks.ambient = {
     levels: QUALITY_LEVELS.map((id) => ({ id, label: QUALITY_PROFILES[id].label })),
     get: () => quality,
     set: (id) => {
@@ -43,18 +58,53 @@ function bootstrap(): void {
       storeQuality(id);
     },
   };
-  const tooltip = new Tooltip(root, required(root, '[data-tooltip]'));
-  const menus = new MenuSystem(root, engine, tooltip);
 
-  const bar = required<HTMLElement>(root, '.game-bar');
-  const resize = (): void => {
-    // Keep room for the dock under the strip (short landscape phones).
-    renderer.resize(strip.clientWidth, window.innerHeight - (bar.offsetHeight - strip.offsetHeight) - 24);
-    root.style.setProperty('--bar-height', `${bar.offsetHeight}px`);
+  // Compact mode: header, canvas, resource bar and menus only.
+  const compactBtn = required<HTMLButtonElement>(root, '[data-compact]');
+  const setCompact = (on: boolean): void => {
+    root.classList.toggle('compact', on);
+    compactBtn.setAttribute('aria-pressed', String(on));
+    writeFlag(COMPACT_KEY, on);
   };
-  new ResizeObserver(resize).observe(bar);
+  settingsHooks.compact = { get: () => root.classList.contains('compact'), set: setCompact };
+  compactBtn.addEventListener('click', () => setCompact(!root.classList.contains('compact')));
+  setCompact(readFlag(COMPACT_KEY));
+
+  const environment = (): EnvironmentSnapshot | null => {
+    const f = renderer.environment.currentFrame();
+    if (!f) return null;
+    const phase = biomeForFloor(engine.state.dungeon.floor).phases.find((p) => p.id === f.phaseId);
+    return {
+      phaseName: phase?.name ?? '—',
+      weatherName: WEATHERS[f.weather].name,
+      timeOfDayName: TIME_NAMES[f.timeOfDay],
+      qualityLabel: QUALITY_PROFILES[quality].label,
+    };
+  };
+
+  const tooltip = new Tooltip(root, required(root, '[data-tooltip]'));
+  const menus = new MenuSystem(root, engine, tooltip, EXTRA_MENUS);
+  const shell = new Shell(root, engine, {
+    environment,
+    attributePoints: () => 0,
+    saveStatus: () => 'Save local: chega na Fase 2',
+    version: __APP_VERSION__,
+  });
+
+  // The canvas keeps integer pixel scales; its height is bounded by the panel width and the screen.
+  let lastSize = '';
+  const resize = (): void => {
+    const w = strip.clientWidth;
+    const maxH = Math.max(180, Math.min(w / 2.6, window.innerHeight * 0.62));
+    const key = `${w}x${Math.round(maxH)}`;
+    if (key === lastSize) return;
+    lastSize = key;
+    renderer.resize(w, maxH);
+  };
+  new ResizeObserver(resize).observe(strip);
   window.addEventListener('resize', resize);
   resize();
+  shell.update();
 
   let last = performance.now();
   let menuTimer = 0;
@@ -67,6 +117,7 @@ function bootstrap(): void {
     if (menuTimer >= MENU_REFRESH_SECONDS) {
       menuTimer = 0;
       menus.refresh();
+      shell.update();
     }
     requestAnimationFrame(frame);
   };

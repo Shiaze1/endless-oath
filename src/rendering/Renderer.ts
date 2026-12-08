@@ -99,6 +99,8 @@ export function computeViewport(cssWidth: number, dpr = 1, maxCssHeight = Infini
 
 export interface RendererOptions {
   quality: QualityLevel;
+  /** false when the DOM HUD (V1.6 shell) shows names and bars: never draw both. */
+  canvasHud?: boolean;
   baseUrl: string;
   seed: number;
 }
@@ -124,6 +126,7 @@ export class Renderer {
   private walkTime = 0;
   private snapCamera = true;
   private debugCamera: number | null = null;
+  private readonly canvasHud: boolean;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -135,6 +138,7 @@ export class Renderer {
     this.ctx = ctx;
     this.backdrop = renderBackdropTile(VIEW_HEIGHT, GROUND_Y);
     this.environment = new EnvironmentRenderer(options.seed, options.quality, options.baseUrl);
+    this.canvasHud = options.canvasHud ?? true;
     this.hero = this.makeVisual(engine.state.hero.combatant, 1);
     this.hero.spawnT = 0;
     const enemy = engine.state.combat.enemy;
@@ -302,7 +306,7 @@ export class Renderer {
     // 13–14: combat indicators and interface.
     this.drawParticles();
     this.drawTexts();
-    drawCombatHud(ctx, state, this.width, VIEW_HEIGHT, this.feed);
+    drawCombatHud(ctx, state, this.width, VIEW_HEIGHT, this.feed, this.canvasHud);
     this.drawBanner();
   }
 

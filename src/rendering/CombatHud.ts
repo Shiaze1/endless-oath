@@ -107,9 +107,16 @@ export function drawCombatHud(
   width: number,
   height: number,
   feed: readonly RewardFeedEntry[],
+  panels = true,
 ): void {
   const { hero, dungeon, wallet } = state;
   const enemy = state.combat.enemy;
+  const by = height - 9;
+  if (!panels) {
+    // DOM HUD active (V1.6): only the transient reward feed stays in the canvas.
+    drawRewardFeed(ctx, width, by, feed);
+    return;
+  }
 
   // Hero panel (top-left)
   const xpRatio = hero.xp / xpToNextLevel(hero.level);
@@ -122,7 +129,6 @@ export function drawCombatHud(
   }
 
   // Floor + progress pips + gold (bottom-left, on the floor band)
-  const by = height - 9;
   const required = enemiesRequired(dungeon.floor);
   const floorLabel = `ANDAR ${dungeon.floor}`;
   const goldLabel = formatCompact(wallet.gold);
@@ -142,7 +148,11 @@ export function drawCombatHud(
   drawIcon(ctx, 'coin', x, by - 2);
   drawText(ctx, goldLabel, x + 10, by, { color: HUD_COLORS.gold });
 
-  // Recent rewards feed (bottom-right, newest at the bottom)
+  drawRewardFeed(ctx, width, by, feed);
+}
+
+/** Recent rewards (bottom-right, newest at the bottom). */
+function drawRewardFeed(ctx: CanvasRenderingContext2D, width: number, by: number, feed: readonly RewardFeedEntry[]): void {
   const maxLines = width < 260 ? 1 : 3;
   const visible = feed.slice(-maxLines);
   visible.forEach((entry, i) => {

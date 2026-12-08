@@ -2,37 +2,154 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#120c16" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#100e12" />
     <title>Endless Dungeon</title>
   </head>
   <body>
-    <div id="app">
-      <main class="stage">
-        <div class="brand-wrap">
-          <div class="brand" data-logo aria-label="Endless Dungeon"></div>
-          <div class="tagline" data-tagline></div>
-        </div>
+    <div id="app" class="ed-app" data-biome="amazonia">
+      <div class="ed-backdrop" aria-hidden="true"></div>
 
-        <section class="window" data-window hidden aria-live="polite">
-          <header class="window-bar">
-            <span class="window-icon" data-window-icon></span>
-            <h2 class="window-title" data-window-title></h2>
-            <button type="button" class="window-close" data-window-close aria-label="Fechar menu"></button>
-          </header>
-          <div class="window-body" data-window-body></div>
-        </section>
-      </main>
-
-      <footer class="game-bar">
-        <div class="strip" data-strip>
-          <canvas id="game-canvas" aria-label="Área de combate"></canvas>
-        </div>
-        <nav class="dock" aria-label="Menus">
-          <div class="menu-buttons" data-menu-buttons></div>
-          <div class="speed" data-speed aria-label="Velocidade do jogo"></div>
+      <header class="ed-header">
+        <a class="ed-logo" href="./" aria-label="Endless Dungeon — início">
+          <img src="/assets/ui/decoracao/logo_placa.png" alt="Endless Dungeon" width="198" height="97" />
+        </a>
+        <nav class="ed-nav" aria-label="Site">
+          <span class="soon" aria-disabled="true" data-tip-title="Início" data-tip="Página pública em breve.">Início</span>
+          <a href="./" aria-current="page">Jogar</a>
+          <span class="soon" aria-disabled="true" data-tip-title="Guias" data-tip="Em breve.">Guias</span>
+          <span class="soon" aria-disabled="true" data-tip-title="Ranking" data-tip="Ranking online em desenvolvimento (Fase 7).&#10;Veja seu recorde no Salão dos Imortais.">Ranking</span>
+          <span class="soon" aria-disabled="true" data-tip-title="Comunidade" data-tip="Em breve.">Comunidade</span>
+          <span class="soon" aria-disabled="true" data-tip-title="Atualizações" data-tip="Em breve.">Atualizações</span>
         </nav>
+        <button type="button" class="ed-btn ed-compact-toggle" data-compact aria-pressed="false">Modo compacto</button>
+      </header>
+
+      <div class="ed-shell">
+        <aside class="ed-sidebar ed-frame" aria-label="Menus do jogo">
+          <nav class="ed-side-list" data-sidebar></nav>
+        </aside>
+
+        <main class="ed-main">
+          <section class="ed-resources ed-frame" aria-label="Personagem e recursos">
+            <button type="button" class="ed-rank" data-open="hall" aria-label="Abrir Salão dos Imortais">
+              <img data-rank-emblem src="/assets/ui/patentes/errante.png" alt="" width="56" height="52" />
+            </button>
+            <div class="ed-identity">
+              <div class="ed-identity-top"><strong data-bind="rank-name"></strong><span class="ed-level">Nv. <b data-bind="level"></b></span></div>
+              <div class="ed-muted" data-bind="class-line"></div>
+              <div class="ed-meter xp" role="progressbar" aria-label="Experiência" data-meter="xp"><span></span><b data-bind="xp-text"></b></div>
+            </div>
+            <div class="ed-resource"><img src="/assets/ui/icones/ouro.svg" alt="" class="ed-icon" /><div><div class="ed-label">Ouro</div><strong data-bind="gold"></strong></div></div>
+            <div class="ed-resource"><div><div class="ed-label">Andar</div><strong data-bind="floor"></strong></div></div>
+            <div class="ed-resource"><div><div class="ed-label">Recorde</div><strong data-bind="record"></strong></div></div>
+            <span class="ed-spacer"></span>
+            <button type="button" class="ed-btn ed-icon-btn" data-open="settings" aria-label="Configurações" data-tip-title="Configurações" data-tip="Qualidade do ambiente, modo compacto e save local.">
+              <img src="/assets/ui/icones/configuracoes.svg" alt="" class="ed-icon" />
+            </button>
+          </section>
+
+          <div class="ed-dashboard">
+            <section class="ed-combat ed-frame" aria-label="Combate">
+              <div class="ed-viewport" data-strip>
+                <canvas id="game-canvas" aria-label="Área de combate"></canvas>
+                <div class="ed-overlay" aria-live="off">
+                  <div class="ed-map-label">
+                    <div class="ed-map-name" data-bind="map-label"></div>
+                    <div class="ed-floor">ANDAR <span data-bind="floor"></span></div>
+                    <div class="ed-dots" data-dots role="img"></div>
+                  </div>
+                  <div class="ed-actor hero">
+                    <div class="ed-actor-head"><strong data-bind="hero-name"></strong><span>Nv. <b data-bind="level"></b></span></div>
+                    <div class="ed-meter hp" data-meter="hero-hp" role="progressbar" aria-label="Vida do herói"><span></span><b data-bind="hero-hp"></b></div>
+                  </div>
+                  <div class="ed-actor enemy" data-enemy hidden>
+                    <div class="ed-actor-head"><strong data-bind="enemy-name"></strong><span>Nv. <b data-bind="enemy-level"></b></span></div>
+                    <div class="ed-meter hp enemy" data-meter="enemy-hp" role="progressbar" aria-label="Vida do inimigo"><span></span><b data-bind="enemy-hp"></b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ed-combat-dock">
+                <span class="ed-chip ok" data-tip-title="Combate automático" data-tip="O herói luta sozinho; não há modo manual.">Automático</span>
+                <div class="ed-skill-slots" data-skill-slots aria-label="Habilidades (Fase 4)"></div>
+                <div class="ed-speed" data-speed role="group" aria-label="Velocidade do jogo"></div>
+              </div>
+            </section>
+
+            <aside class="ed-right">
+              <section class="ed-panel ed-frame">
+                <h2>Progresso do mapa</h2>
+                <div class="ed-stat"><span>Mapa</span><b data-bind="map-name"></b></div>
+                <div class="ed-meter gold" data-meter="map"><span></span><b data-bind="map-text"></b></div>
+                <div class="ed-stat"><span>Fase</span><b data-bind="phase"></b></div>
+                <div class="ed-stat"><span>Maior andar</span><b data-bind="record"></b></div>
+                <div class="ed-stat"><span>Inimigos do andar</span><b data-bind="kills-text"></b></div>
+                <p class="ed-objective" data-bind="objective"></p>
+                <p class="ed-note" data-bind="map-note" hidden></p>
+              </section>
+              <section class="ed-panel ed-frame">
+                <h2>Patente</h2>
+                <button type="button" class="ed-rank-card" data-open="hall">
+                  <img data-rank-emblem src="/assets/ui/patentes/errante.png" alt="" width="64" height="60" />
+                  <span><strong data-bind="rank-name"></strong><small data-bind="rank-next"></small></span>
+                </button>
+                <div class="ed-meter gold" data-meter="rank"><span></span><b data-bind="rank-progress"></b></div>
+              </section>
+              <section class="ed-panel ed-frame">
+                <h2>Ambiente</h2>
+                <div class="ed-stat"><span>Clima</span><b data-bind="weather"></b></div>
+                <div class="ed-stat"><span>Horário</span><b data-bind="time-of-day"></b></div>
+                <div class="ed-stat"><span>Qualidade visual</span><b data-bind="quality"></b></div>
+              </section>
+            </aside>
+          </div>
+
+          <section class="ed-lower">
+            <section class="ed-panel ed-frame">
+              <h2><img src="/assets/ui/icones/atributos.svg" alt="" class="ed-icon" />Atributos</h2>
+              <div data-attributes></div>
+              <div class="ed-points" data-points hidden><b data-bind="points"></b> pontos disponíveis</div>
+              <button type="button" class="ed-btn ed-wide" data-open="character">Ver detalhes</button>
+            </section>
+            <section class="ed-panel ed-frame ed-locked" data-tip-title="Inventário" data-tip="Disponível na Fase 3 — Equipamentos.">
+              <h2><img src="/assets/ui/icones/inventario.svg" alt="" class="ed-icon" />Inventário <small>0 itens</small></h2>
+              <div class="ed-slots" data-empty-slots="10"></div>
+              <button type="button" class="ed-btn ed-wide" data-open="inventory">Abrir</button>
+            </section>
+            <section class="ed-panel ed-frame ed-locked" data-tip-title="Equipamentos" data-tip="Disponível na Fase 3. O visual atual é o equipamento inicial do Guerreiro.">
+              <h2><img src="/assets/ui/icones/equipamento.svg" alt="" class="ed-icon" />Equipamentos</h2>
+              <div class="ed-slots" data-empty-slots="7"></div>
+              <button type="button" class="ed-btn ed-wide" data-open="equipment">Abrir</button>
+            </section>
+            <section class="ed-panel ed-frame ed-locked" data-tip-title="Habilidades" data-tip="Disponível na Fase 4 — Classes e habilidades.">
+              <h2><img src="/assets/ui/icones/habilidades.svg" alt="" class="ed-icon" />Habilidades</h2>
+              <p class="ed-muted">Ataque básico ativo. Habilidades do Guerreiro chegam na Fase 4.</p>
+              <button type="button" class="ed-btn ed-wide" data-open="skills">Abrir</button>
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <footer class="ed-footer">
+        <span data-bind="version"></span>
+        <span data-bind="save-status"></span>
+        <span class="ed-spacer"></span>
+        <span>Esc fecha janelas · o combate continua com janelas abertas</span>
       </footer>
+
+      <div class="ed-modal" data-window hidden>
+        <div class="ed-modal-backdrop" data-window-backdrop></div>
+        <section class="ed-modal-box ed-frame" role="dialog" aria-modal="true" aria-labelledby="ed-window-title">
+          <header class="ed-modal-bar">
+            <span class="ed-modal-icon" data-window-icon></span>
+            <h2 id="ed-window-title" data-window-title></h2>
+            <button type="button" class="ed-btn ed-icon-btn" data-window-close aria-label="Fechar janela">
+              <img src="/assets/ui/icones/fechar.svg" alt="" class="ed-icon" />
+            </button>
+          </header>
+          <div class="ed-modal-body" data-window-body tabindex="-1"></div>
+        </section>
+      </div>
 
       <div class="tooltip" data-tooltip hidden role="tooltip"></div>
     </div>

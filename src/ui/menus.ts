@@ -4,7 +4,8 @@ import { STAT_LABELS, type StatKey, type Stats } from '../characters/Stats';
 import { CLASS_PREVIEWS, getClass } from '../classes/classData';
 import type { GameEngine } from '../core/GameEngine';
 import { enemiesRequired, getRegionForFloor } from '../dungeon/Dungeon';
-import { BOSS_FLOOR_INTERVAL, FUTURE_REGION_NAMES, REGIONS } from '../dungeon/dungeonData';
+import { BOSS_FLOOR_INTERVAL } from '../dungeon/dungeonData';
+import { WORLD_REGIONS } from '../dungeon/worldMap';
 import { RARITIES } from '../equipment/rarities';
 import { xpToNextLevel } from '../progression/Experience';
 import { iconImg, type IconName } from '../rendering/icons';
@@ -12,15 +13,7 @@ import { context2d, createCanvas } from '../rendering/pixelGrid';
 import { CHARACTER_FRAME, getCharacterSilhouette, getCharacterSprite } from '../rendering/sprites';
 import { Bindings, escapeHtml, tip } from './dom';
 
-export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige';
-
-/** Optional settings exposed to the menus by the bootstrap (keeps UI decoupled from rendering). */
-export interface AmbientSettingHook {
-  levels: ReadonlyArray<{ id: string; label: string }>;
-  get(): string;
-  set(id: string): void;
-}
-export const uiHooks: { ambient?: AmbientSettingHook } = {};
+export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige' | 'hall' | 'settings';
 
 export interface MenuView {
   el: HTMLElement;
@@ -31,6 +24,8 @@ export interface MenuDefinition {
   id: MenuId;
   title: string;
   icon: IconName;
+  /** Optional SVG icon (V1.6 set in /assets/ui/icones), preferred over `icon`. */
+  iconSvg?: string;
   build(engine: GameEngine): MenuView;
 }
 
@@ -139,7 +134,7 @@ function buildCharacter(engine: GameEngine): MenuView {
         </div>
       </div>
     </div>
-    <h3>Atributos</h3>
+    <h3 data-section="attributes" tabindex="-1">Atributos</h3>
     <ul class="kv two-col">${statRows()}</ul>`);
   el.querySelector('.portrait-slot')?.append(characterPortrait(heroAppearance(hero), 4));
   const b = new Bindings(el);
@@ -245,8 +240,12 @@ function buildClasses(engine: GameEngine): MenuView {
 // ------------------------------------------------------------------ Masmorra
 function buildDungeon(engine: GameEngine): MenuView {
   const regions = [
-    ...REGIONS.map((r) => `<li ${tip(r.name, `A partir do andar ${r.startFloor}.`)}>${iconImg('dungeon', 16)}<span>${escapeHtml(r.name)}</span><span class="tag ok">Andar ${r.startFloor}+</span></li>`),
-    ...FUTURE_REGION_NAMES.map((n) => `<li class="locked" ${tip(n, `Região futura.\n${LOCK_NOTE['phase5']}`)}>${iconImg('lock', 16)}<span>${escapeHtml(n)}</span><span class="tag">Bloqueada</span></li>`),
+    ...WORLD_REGIONS.map((r) => {
+      const range = r.maxFloor === null ? `${r.minFloor}+` : `${r.minFloor}–${r.maxFloor}`;
+      return r.status === 'available'
+        ? `<li ${tip(r.name, `Mapa ${r.index}: andares ${range}.\nArte e ambiente completos.`)}>${iconImg('dungeon', 16)}<span>${escapeHtml(r.name)}</span><span class="tag ok">Andares ${range}</span></li>`
+        : `<li class="locked" ${tip(r.name, `Mapa ${r.index}: andares ${range}.\nArte e mapa em produção. Até lá, o progresso continua no cenário atual.`)}>${iconImg('lock', 16)}<span>${escapeHtml(r.name)}</span><span class="tag">Em produção</span></li>`;
+    }),
   ].join('');
   const el = section('menu-dungeon', `
     <ul class="kv">
@@ -257,24 +256,7 @@ function buildDungeon(engine: GameEngine): MenuView {
       <li ${tip('Próximo marco', `Chefes a cada ${BOSS_FLOOR_INTERVAL} andares (proposta inicial).\n${LOCK_NOTE['phase5']}`)}><span>Próximo chefe</span><b data-bind="boss"></b></li>
     </ul>
     <h3>Regiões</h3><ul class="row-list compact">${regions}</ul>
-    <h3 ${tip('Ambiente', 'Fauna, partículas, clima e luz decorativos.\nNão afeta combate nem recompensas.')}>Ambiente</h3><div class="opt-row" data-ambient></div>`);
-  const ambient = uiHooks.ambient;
-  const row = el.querySelector<HTMLElement>('[data-ambient]');
-  if (ambient && row) {
-    for (const level of ambient.levels) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'opt-btn';
-      btn.textContent = level.label;
-      btn.dataset['value'] = level.id;
-      btn.classList.toggle('active', ambient.get() === level.id);
-      btn.addEventListener('click', () => {
-        ambient.set(level.id);
-        row.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === btn));
-      });
-      row.append(btn);
-    }
-  }
+    <p class="note">A qualidade do ambiente fica em Configurações.</p>`);
   const b = new Bindings(el);
   return {
     el,
@@ -330,12 +312,12 @@ function buildPrestige(): MenuView {
 }
 
 export const MENUS: readonly MenuDefinition[] = [
-  { id: 'character', title: 'Personagem', icon: 'character', build: buildCharacter },
-  { id: 'equipment', title: 'Equipamentos', icon: 'equipment', build: buildEquipment },
-  { id: 'inventory', title: 'Inventário', icon: 'inventory', build: buildInventory },
-  { id: 'skills', title: 'Habilidades', icon: 'skills', build: buildSkills },
+  { id: 'character', title: 'Personagem', icon: 'character', iconSvg: 'personagem', build: buildCharacter },
+  { id: 'equipment', title: 'Equipamentos', icon: 'equipment', iconSvg: 'equipamento', build: buildEquipment },
+  { id: 'inventory', title: 'Inventário', icon: 'inventory', iconSvg: 'inventario', build: buildInventory },
+  { id: 'skills', title: 'Habilidades', icon: 'skills', iconSvg: 'habilidades', build: buildSkills },
   { id: 'classes', title: 'Classes', icon: 'classes', build: buildClasses },
-  { id: 'dungeon', title: 'Masmorra', icon: 'dungeon', build: buildDungeon },
+  { id: 'dungeon', title: 'Masmorra', icon: 'dungeon', iconSvg: 'masmorra', build: buildDungeon },
   { id: 'stats', title: 'Estatísticas', icon: 'stats', build: buildStats },
   { id: 'prestige', title: 'Prestígio', icon: 'prestige', build: buildPrestige },
 ];
