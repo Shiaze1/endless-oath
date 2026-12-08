@@ -5,7 +5,7 @@
 ## Referência
 
 A principal referência de apresentação, HUD, personagens, menus, inventário e composição visual é **TBH: Task Bar Hero**.
-Não reproduzir seus assets, personagens, ícones, interfaces exclusivas ou identidade visual. Endless Dungeon tem identidade original, usando apenas características gerais de apresentação semelhantes.
+Não reproduzir seus assets, personagens, ícones, interfaces exclusivas ou identidade visual. Endless Oath tem identidade original, usando apenas características gerais de apresentação semelhantes.
 
 ## 1. Identidade artística
 

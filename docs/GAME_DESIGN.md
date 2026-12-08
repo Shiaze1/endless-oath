@@ -1,13 +1,14 @@
-# GAME_DESIGN.md — Endless Dungeon
+# GAME_DESIGN.md — Endless Oath
 
 > Documentação oficial do projeto — V1.0
-> Gênero: Idle RPG / Dungeon Crawler · Plataforma: Navegador Web · Visual: Pixel Art 2D
+> Gênero: Dark Fantasy Idle RPG (progressão por andares de masmorra) · Plataforma: Navegador Web · Visual: Dark Fantasy Pixel Art
+> Identidade: **ENDLESS OATH** (antes "Endless Dungeon") — ver [BRAND.md](BRAND.md)
 >
 > **Direção visual:** substituída pelo [Adendo V1.1](VISUAL_DIRECTION.md) (referência de apresentação: TBH: Task Bar Hero, com identidade original). Em caso de conflito sobre aparência, HUD, menus ou inventário, vale o adendo.
 
 ## 1. Visão geral
 
-Endless Dungeon é um Idle RPG de fantasia medieval no qual o jogador controla um aventureiro que explora uma masmorra composta por andares progressivamente mais difíceis.
+Endless Oath é um Idle RPG de fantasia sombria no qual o jogador controla um aventureiro que explora uma masmorra composta por andares progressivamente mais difíceis.
 
 O personagem luta automaticamente contra monstros, recebe experiência, ouro e equipamentos, evolui seus atributos e desbloqueia novas possibilidades de combate. O jogo deve permitir tanto sessões curtas de interação quanto progressão automática prolongada. O objetivo é criar uma experiência viciante, com evolução constante, recompensas frequentes e objetivos de longo prazo.
 

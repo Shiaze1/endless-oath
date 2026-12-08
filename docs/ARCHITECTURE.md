@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Endless Dungeon
+# ARCHITECTURE.md — Endless Oath
 
 ## 1. Princípios arquiteturais
 

@@ -1,6 +1,11 @@
-# Endless Dungeon
+# Endless Oath
 
-Idle RPG / Dungeon Crawler em pixel art para navegador — TypeScript, Vite e Canvas 2D.
+**Dark Fantasy Idle RPG** em pixel art para navegador — TypeScript, Vite e Canvas 2D.
+
+> *One oath. Countless battles. No end.*
+> *Death is temporary. Progress is eternal.*
+
+Identidade oficial desde a V1.6 (antes "Endless Dungeon"); detalhes em [BRAND.md](docs/BRAND.md).
 
 ## Executar
 
@@ -13,6 +18,7 @@ npm run build      # typecheck + build de produção em dist/
 
 ## Documentação
 
+- [Identidade da marca](docs/BRAND.md)
 - [Game Design](docs/GAME_DESIGN.md)
 - [Direção visual — Adendo V1.1](docs/VISUAL_DIRECTION.md)
 - [Ambiente e parallax — V1.5](docs/ENVIRONMENT.md)

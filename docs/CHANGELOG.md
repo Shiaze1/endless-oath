@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [Não lançado] — V1.6 (em andamento)
+
+### Alterado
+- **Rebranding oficial: ENDLESS OATH** (antes "Endless Dungeon"), Dark Fantasy Idle RPG. Logotipo em texto, título e metas da página, slogans, `package.json`, README e documentos. Identificadores internos (`ed-*`, `ed.*`, `src/dungeon/`) e usos mecânicos de "Masmorra" mantidos. Ver `docs/BRAND.md`.
+
+### Adicionado
+- Shell RPG escuro com HUD no DOM (`HudViewModel` puro), patentes cosméticas, Salão dos Imortais, configurações e modo compacto.
+- Camada candidata 03b (natureza) no plano 0,35 da Amazônia, depois da cabana.
+
 ## [0.3.0] — V1.5 (sistema ambiental, parallax e progressão visual)
 
 ### Adicionado

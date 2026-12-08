@@ -1,4 +1,4 @@
-# GAME_BALANCE.md — Endless Dungeon
+# GAME_BALANCE.md — Endless Oath
 
 ## 1. Princípios
 
