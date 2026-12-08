@@ -36,6 +36,8 @@ export const ENVIRONMENT_ASSETS: readonly EnvironmentAssetDef[] = [
   parallax('amazonia.parallax.midground', '03_cenario_intermediario.png', '082db0cbf0f742b1b1c40ae1df571725671fc02d90c5797ec6912c49cb77695b', 'midground'),
   parallax('amazonia.parallax.terrain', '04_terreno.png', 'bda08803f1fac9b1cf62dbad37ed33a7406535f72b0f0d241312aa5a378d313d', 'midground'),
   parallax('amazonia.parallax.foreground', '05_primeiro_plano.png', 'dea6a1aa2fcf9ada8eed053d5ff6c6e9cc70762b638f31adad41a8214059ef48', 'foreground'),
+  // V1.6 candidate (independent asset, not one of the five originals).
+  parallax('amazonia.parallax.midground_nature', '03b_natureza_candidata.png', '84d7548ccdb5798a2f1ea782ca3108f9aaa774a368e14ab5cc29356b76467c27', 'midground'),
   // Expected ambient fauna (sprite sheets, transparent, side view).
   expected('amazonia.ambient.macaw_fly', 'ambient/macaws', 'ambient', 48, 32, 6, 'background'),
   expected('amazonia.ambient.toucan_fly', 'ambient/toucans', 'ambient', 40, 28, 6, 'midground'),

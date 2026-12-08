@@ -50,8 +50,23 @@ export const AMAZONIA_SEGMENTS: readonly TextureSegmentDef[] = [
   },
 ];
 
-/** Natural (building-free) midground segments. Empty until new art is delivered. */
-export const AMAZONIA_NATURAL_SEGMENTS: readonly TextureSegmentDef[] = [];
+/**
+ * Natural (building-free) midground segments. The original layer 3 has none;
+ * V1.6 delivered an independent candidate layer (03b, trees only, binary alpha,
+ * opaque columns 547–1575, base at row 281 like layer 3). It is cropped with
+ * source rectangles exactly like the originals and never modified.
+ */
+export const AMAZONIA_NATURAL_SEGMENTS: readonly TextureSegmentDef[] = [
+  {
+    id: 'mid_natureza_03b',
+    layerId: 'midground',
+    kind: 'natural',
+    assetId: 'amazonia.parallax.midground_nature',
+    span: { start: 540, end: 1584 },
+    cleanEdges: { left: true, right: true },
+    note: 'V1.6 candidate: three rainforest trees with undergrowth, no buildings.',
+  },
+];
 
 /** River surfaces measured in 02_fundo_profundo.png (cyan pixels, rows 230–313). */
 export const AMAZONIA_WATER: readonly WaterSurfaceDef[] = [

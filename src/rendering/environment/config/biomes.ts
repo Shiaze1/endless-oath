@@ -46,7 +46,7 @@ export const BIOMES: readonly BiomeDef[] = [
     assetFolder: 'assets/environments/amazonia/parallax',
     texture: AMAZONIA_TEXTURE,
     layers: AMAZONIA_LAYERS,
-    segments: AMAZONIA_SEGMENTS,
+    segments: [...AMAZONIA_SEGMENTS, ...AMAZONIA_NATURAL_SEGMENTS],
     naturalSegments: AMAZONIA_NATURAL_SEGMENTS,
     phases: AMAZONIA_PHASES,
     landmarks: AMAZONIA_LANDMARKS,

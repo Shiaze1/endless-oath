@@ -36,6 +36,8 @@ export interface TextureSegmentDef {
   layerId: string;
   kind: 'special' | 'natural';
   span: TextureSpan;
+  /** Texture to crop when it is not the layer's own PNG (e.g. an independent nature layer). */
+  assetId?: string;
   /** Both edges verified as fully transparent columns (no object is cut). */
   cleanEdges: { left: boolean; right: boolean };
   note: string;
@@ -93,6 +95,8 @@ export interface LandmarkPlacement {
   probability?: number;
   minDistance?: number;
   maxAppearances?: number;
+  /** Repeatable landmarks never start before this world X (keeps the journey start free). */
+  minWorldX?: number;
 }
 
 export interface LandmarkDef {

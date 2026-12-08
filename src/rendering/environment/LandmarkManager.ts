@@ -22,6 +22,7 @@ interface MaxTracker {
  */
 export class LandmarkManager {
   private readonly segmentWidths = new Map<string, number>();
+  private readonly segmentAssets = new Map<string, string>();
   private readonly maxTrackers = new Map<string, MaxTracker>();
   /** Landmarks currently on screen (conditions are only checked on entry). */
   private readonly sticky = new Set<string>();
@@ -32,7 +33,10 @@ export class LandmarkManager {
     textureWidth: number,
     private readonly seed: number,
   ) {
-    for (const s of segments) this.segmentWidths.set(s.id, spanWidth(s.span.start, s.span.end, textureWidth));
+    for (const s of segments) {
+      this.segmentWidths.set(s.id, spanWidth(s.span.start, s.span.end, textureWidth));
+      if (s.assetId) this.segmentAssets.set(s.id, s.assetId);
+    }
   }
 
   widthOf(def: LandmarkDef): number {
@@ -53,6 +57,7 @@ export class LandmarkManager {
     if (hashUnit(this.seed, id, n, 1) >= (def.placement.probability ?? 1)) return null;
     const free = Math.max(0, L - this.worldLength(def));
     const worldX = n * L + hashUnit(this.seed, id, n, 2) * free;
+    if (worldX < (def.placement.minWorldX ?? 0)) return null;
     const floor = ctx.floorAtWorldX(worldX);
     if (floor < def.minFloor || (def.maxFloor !== undefined && floor > def.maxFloor)) return null;
     return worldX;
@@ -100,6 +105,10 @@ export class LandmarkManager {
   private usable(def: LandmarkDef, ctx: LandmarkContext): boolean {
     if (!def.enabled) return false;
     if (def.source.kind === 'sprite' && !ctx.hasAsset(def.source.assetId)) return false;
+    if (def.source.kind === 'texture-segment') {
+      const assetId = this.segmentAssets.get(def.source.segmentId);
+      if (assetId && !ctx.hasAsset(assetId)) return false;
+    }
     return true;
   }
 

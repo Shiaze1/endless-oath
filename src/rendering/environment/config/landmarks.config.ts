@@ -1,5 +1,8 @@
 import type { LandmarkDef } from '../EnvironmentTypes';
 
+/** Candidate layer 03b (V1.6). Set to false to return to the V1.5 four-layer scene. */
+export const NATURE_03B_ENABLED = true;
+
 /**
  * Points of interest. Texture-segment landmarks reuse the approved PNGs through
  * virtual crops; sprite landmarks wait for their art (enabled, but skipped while
@@ -33,6 +36,21 @@ export const AMAZONIA_LANDMARKS: readonly LandmarkDef[] = [
     placement: { slotLength: 60000, probability: 0.5, minDistance: 40000, maxAppearances: 3 },
     minFloor: 2,
     maxFloor: 10,
+  },
+  {
+    // V1.6: independent nature layer (03b) after the start cabin, same 0.35 plane.
+    id: 'natureza_03b',
+    biome: 'amazonia',
+    category: 'nature',
+    tags: ['arvores', 'natureza'],
+    enabled: NATURE_03B_ENABLED,
+    unique: false,
+    layerId: 'midground',
+    factor: 0.35,
+    source: { kind: 'texture-segment', segmentId: 'mid_natureza_03b' },
+    // The start segment spans 1247 layer px = 3563 world px; never overlap it.
+    placement: { slotLength: 5200, probability: 0.72, minDistance: 3700, minWorldX: 3800 },
+    minFloor: 1,
   },
   ...spriteLandmarks(),
 ];

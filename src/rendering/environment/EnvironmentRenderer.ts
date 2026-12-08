@@ -247,7 +247,8 @@ export class EnvironmentRenderer {
       const screenArt = lm.u - uMin;
       if (lm.def.source.kind === 'texture-segment') {
         const seg = this.biome.segments.find((s) => s.id === (lm.def.source.kind === 'texture-segment' ? lm.def.source.segmentId : ''));
-        if (img && seg) this.drawTextureSegment(ctx, img, seg, screenArt);
+        const texture = seg?.assetId ? this.assets.get(seg.assetId) : img;
+        if (texture && seg) this.drawTextureSegment(ctx, texture, seg, screenArt);
       } else {
         const sprite = this.assets.get(lm.def.source.assetId);
         if (sprite) {

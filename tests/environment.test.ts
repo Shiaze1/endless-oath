@@ -9,7 +9,7 @@ import { LandmarkManager, type LandmarkContext } from '../src/rendering/environm
 import { ProceduralDecorationSystem } from '../src/rendering/environment/ProceduralDecorationSystem';
 import { WeatherSystem, weatherForWindow } from '../src/rendering/environment/WeatherSystem';
 import { floorAtWorldX, worldXForProgress, WorldCamera } from '../src/rendering/environment/WorldCamera';
-import { AMAZONIA_LAYERS, AMAZONIA_PHASES, AMAZONIA_SEGMENTS, AMAZONIA_TEXTURE, AMAZONIA_WATER, AMAZONIA_WATERFALLS, PHASE_BLEND_FLOORS } from '../src/rendering/environment/config/amazonia.config';
+import { AMAZONIA_LAYERS, AMAZONIA_NATURAL_SEGMENTS, AMAZONIA_PHASES, AMAZONIA_SEGMENTS, AMAZONIA_TEXTURE, AMAZONIA_WATER, AMAZONIA_WATERFALLS, PHASE_BLEND_FLOORS } from '../src/rendering/environment/config/amazonia.config';
 import { AMBIENT_EMITTERS, AMBIENT_EVENTS } from '../src/rendering/environment/config/ambient.config';
 import { ENVIRONMENT_ASSETS } from '../src/rendering/environment/config/assets.config';
 import { biomeForFloor } from '../src/rendering/environment/config/biomes';
@@ -20,6 +20,7 @@ import { loopTilePositions, spanWidth } from '../src/rendering/environment/envMa
 import type { LandmarkDef } from '../src/rendering/environment/EnvironmentTypes';
 
 const W = AMAZONIA_TEXTURE.width;
+const ALL_SEGMENTS = [...AMAZONIA_SEGMENTS, ...AMAZONIA_NATURAL_SEGMENTS];
 const EPF = 5;
 
 function ctx(overrides: Partial<LandmarkContext> = {}): LandmarkContext {
@@ -41,9 +42,20 @@ function visibleAt(lm: LandmarkManager, cameraX: number, viewArt = 1280, c = ctx
 }
 
 describe('Parallax art (original PNGs)', () => {
-  it('keeps the five delivered PNGs byte-identical (SHA-256)', () => {
+  it('keeps the five delivered PNGs (and the V1.6 candidate) byte-identical (SHA-256)', () => {
+    const originals: Record<string, string> = {
+      '01_horizonte.png': '41aad71c02f91a70b4a0bf9de057b692fc6b1b19df488067fb79dfb0f8480a52',
+      '02_fundo_profundo.png': 'b1ed552b31967b050ee4e6385b4c3ac822733e1a3283b8f972fcf9056c1e1553',
+      '03_cenario_intermediario.png': '082db0cbf0f742b1b1c40ae1df571725671fc02d90c5797ec6912c49cb77695b',
+      '04_terreno.png': 'bda08803f1fac9b1cf62dbad37ed33a7406535f72b0f0d241312aa5a378d313d',
+      '05_primeiro_plano.png': 'dea6a1aa2fcf9ada8eed053d5ff6c6e9cc70762b638f31adad41a8214059ef48',
+    };
+    for (const [file, sha] of Object.entries(originals)) {
+      const hash = createHash('sha256').update(readFileSync(`public/assets/environments/amazonia/parallax/${file}`)).digest('hex');
+      expect(hash, file).toBe(sha);
+    }
     const parallax = ENVIRONMENT_ASSETS.filter((a) => a.category === 'parallax');
-    expect(parallax).toHaveLength(5);
+    expect(parallax).toHaveLength(6);
     for (const a of parallax) {
       const hash = createHash('sha256').update(readFileSync(`public/${a.path}`)).digest('hex');
       expect(hash, a.path).toBe(a.sha256);
@@ -84,7 +96,7 @@ describe('Parallax art (original PNGs)', () => {
 });
 
 describe('Cabin and landmarks', () => {
-  const lm = () => new LandmarkManager(AMAZONIA_LANDMARKS, AMAZONIA_SEGMENTS, W, 1234);
+  const lm = () => new LandmarkManager(AMAZONIA_LANDMARKS, ALL_SEGMENTS, W, 1234);
 
   it('shows the cabin at the journey start only', () => {
     const m = lm();
@@ -95,6 +107,33 @@ describe('Cabin and landmarks', () => {
       const keys = visibleAt(m, cam);
       expect(keys.some((k) => k.startsWith('cabana_ribeirinha')), `camera ${cam}`).toBe(false);
     }
+  });
+
+  it('places the 03b nature layer only after the cabin, without overlaps, deterministically', () => {
+    const withArt = ctx({ hasAsset: () => true });
+    const m = lm();
+    const xs = new Set<number>();
+    for (let cam = 0; cam < 400_000; cam += 700) {
+      for (const i of m.visible(mid.id, cam * mid.factor, cam * mid.factor + 1280, withArt)) if (i.def.id === 'natureza_03b') xs.add(i.worldX);
+    }
+    const sorted = [...xs].sort((a, b) => a - b);
+    expect(sorted.length).toBeGreaterThan(40);
+    const cabinEnd = 1247 / mid.factor;
+    const width = 1044 / mid.factor;
+    expect(sorted[0]!).toBeGreaterThanOrEqual(cabinEnd);
+    for (let i = 1; i < sorted.length; i++) expect(sorted[i]! - sorted[i - 1]!).toBeGreaterThanOrEqual(width);
+    // Same answer on the way back.
+    const again = lm();
+    const back: number[] = [];
+    for (let cam = 399_700; cam >= 0; cam -= 700) {
+      for (const i of again.visible(mid.id, cam * mid.factor, cam * mid.factor + 1280, withArt)) if (i.def.id === 'natureza_03b' && !back.includes(i.worldX)) back.push(i.worldX);
+    }
+    expect(back.sort((a, b) => a - b)).toEqual(sorted);
+  });
+
+  it('keeps the 03b layer off when its asset is unavailable', () => {
+    const m = lm();
+    for (let cam = 0; cam < 100_000; cam += 900) expect(visibleAt(m, cam).some((k) => k.startsWith('natureza_03b'))).toBe(false);
   });
 
   it('keeps the cabin at its world position when the camera returns', () => {
@@ -112,7 +151,7 @@ describe('Cabin and landmarks', () => {
     const ret = AMAZONIA_LANDMARKS.find((l) => l.id === 'cabana_ribeirinha_retorno')!;
     expect(ret.enabled).toBe(false);
     const enabled: LandmarkDef = { ...ret, enabled: true };
-    const m = new LandmarkManager([enabled], AMAZONIA_SEGMENTS, W, 99);
+    const m = new LandmarkManager([enabled], ALL_SEGMENTS, W, 99);
     const xs = new Set<number>();
     const maxFloor = ret.maxFloor ?? 50;
     for (let cam = 0; cam < maxFloor * EPF * 120 + 20000; cam += 500) {
@@ -130,8 +169,8 @@ describe('Cabin and landmarks', () => {
   it('is deterministic for the same seed and independent of visiting order', () => {
     const enabled = AMAZONIA_LANDMARKS.map((l) => ({ ...l, enabled: true }));
     const all = ctx({ hasAsset: () => true });
-    const a = new LandmarkManager(enabled, AMAZONIA_SEGMENTS, W, 7);
-    const b = new LandmarkManager(enabled, AMAZONIA_SEGMENTS, W, 7);
+    const a = new LandmarkManager(enabled, ALL_SEGMENTS, W, 7);
+    const b = new LandmarkManager(enabled, ALL_SEGMENTS, W, 7);
     const cams = Array.from({ length: 60 }, (_, i) => i * 4100);
     const fwd = cams.map((c) => visibleAt(a, c, 1280, all).join());
     const back = [...cams].reverse().map((c) => visibleAt(b, c, 1280, all).join()).reverse();
@@ -139,7 +178,7 @@ describe('Cabin and landmarks', () => {
   });
 
   it('skips sprite landmarks whose art is missing', () => {
-    const m = new LandmarkManager(AMAZONIA_LANDMARKS.map((l) => ({ ...l, enabled: true })), AMAZONIA_SEGMENTS, W, 3);
+    const m = new LandmarkManager(AMAZONIA_LANDMARKS.map((l) => ({ ...l, enabled: true })), ALL_SEGMENTS, W, 3);
     for (let cam = 0; cam < 300_000; cam += 2000) {
       for (const layer of AMAZONIA_LAYERS) {
         for (const i of m.visible(layer.id, cam * layer.factor, cam * layer.factor + 1280, ctx())) expect(i.def.source.kind).toBe('texture-segment');
