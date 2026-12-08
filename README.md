@@ -22,6 +22,7 @@ npm run build      # typecheck + build de produção em dist/
 - [Game Design](docs/GAME_DESIGN.md)
 - [Direção visual — Adendo V1.1](docs/VISUAL_DIRECTION.md)
 - [Ambiente e parallax — V1.5](docs/ENVIRONMENT.md)
+- [Pranchas de personagens](docs/CHARACTERS.md)
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Balanceamento](docs/GAME_BALANCE.md)
@@ -29,4 +30,4 @@ npm run build      # typecheck + build de produção em dist/
 
 Status: Fases 0 e 1 concluídas, direção visual V1.1 aplicada e sistema ambiental V1.5 (Floresta Amazônica, andares 1–50) integrado.
 
-Parâmetros de URL: `?ambient=off|low|medium|high` (qualidade do ambiente) e `?envdebug` (inspeção visual).
+Parâmetros de URL: `?ambient=off|low|medium|high` (qualidade do ambiente), `?envdebug` (inspeção visual) e `?sheets=candidate` (revisar pranchas de personagens candidatas).

@@ -1,4 +1,7 @@
 import { heroAppearance } from '../characters/heroAppearance';
+import type { CharacterAnimation } from '../characters/sheets/CharacterSheetTypes';
+import type { CharacterSheetLibrary, LoadedSheet } from '../characters/sheets/CharacterSheetLibrary';
+import { sampleFrame } from '../characters/sheets/sheetLayout';
 import type { Combatant } from '../combat/CombatTypes';
 import type { GameEngine } from '../core/GameEngine';
 import { enemiesRequired } from '../dungeon/Dungeon';
@@ -36,6 +39,10 @@ interface Visual {
   deathT: number;
   spawnT: number;
   dying: boolean;
+  /** One-shot board animation (attack/hurt) and its elapsed time; presentation only. */
+  action: CharacterAnimation | null;
+  actionTime: number;
+  deathTime: number;
 }
 
 interface FloatingText {
@@ -103,6 +110,8 @@ export interface RendererOptions {
   canvasHud?: boolean;
   baseUrl: string;
   seed: number;
+  /** Approved character boards; without one the procedural sprite is drawn. */
+  sheets?: CharacterSheetLibrary;
 }
 
 /**
@@ -127,6 +136,7 @@ export class Renderer {
   private snapCamera = true;
   private debugCamera: number | null = null;
   private readonly canvasHud: boolean;
+  private readonly sheets: CharacterSheetLibrary | null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -139,6 +149,7 @@ export class Renderer {
     this.backdrop = renderBackdropTile(VIEW_HEIGHT, GROUND_Y);
     this.environment = new EnvironmentRenderer(options.seed, options.quality, options.baseUrl);
     this.canvasHud = options.canvasHud ?? true;
+    this.sheets = options.sheets ?? null;
     this.hero = this.makeVisual(engine.state.hero.combatant, 1);
     this.hero.spawnT = 0;
     const enemy = engine.state.combat.enemy;
@@ -170,7 +181,7 @@ export class Renderer {
   }
 
   private makeVisual(c: Combatant, facing: 1 | -1): Visual {
-    return { id: c.id, side: c.side, facing, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false };
+    return { id: c.id, side: c.side, facing, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false, action: null, actionTime: 0, deathTime: 0 };
   }
 
   private visualFor(id: string): Visual | null {
@@ -191,7 +202,11 @@ export class Renderer {
     ev.on('combat:attack', (r) => {
       const attacker = this.visualFor(r.attackerId);
       const target = this.visualFor(r.targetId);
-      if (attacker) attacker.attackT = ATTACK_TIME;
+      if (attacker) {
+        attacker.attackT = ATTACK_TIME;
+        attacker.action = 'attack';
+        attacker.actionTime = 0;
+      }
       if (!target) return;
       const tx = this.xOf(target);
       const x = tx + (Math.random() * 8 - 4);
@@ -201,6 +216,10 @@ export class Renderer {
         return;
       }
       target.hitT = HIT_TIME;
+      if (target.action !== 'attack') {
+        target.action = 'hurt';
+        target.actionTime = 0;
+      }
       const heroHit = target === this.hero;
       if (!heroHit) this.slashes.push({ x: tx, y: GROUND_Y - 16, life: SLASH_TIME, crit: r.crit });
       else this.burst(tx + 6, GROUND_Y - 16, '#9be06a', 4);
@@ -341,6 +360,8 @@ export class Renderer {
     for (const v of [this.hero, this.enemy]) {
       if (!v) continue;
       v.attackT = Math.max(0, v.attackT - dt);
+      v.actionTime += dt;
+      if (v.dying) v.deathTime += dt;
       v.hitT = Math.max(0, v.hitT - dt);
       v.spawnT = Math.max(0, v.spawnT - dt);
       if (v.dying) v.deathT = Math.max(0, v.deathT - dt);
@@ -406,8 +427,69 @@ export class Renderer {
     return getSprite(this.engine.state.combat.enemy?.sprite ?? 'green_slime');
   }
 
+  private boardFor(v: Visual): LoadedSheet | null {
+    if (!this.sheets) return null;
+    if (v.side === 'hero') return this.sheets.get('hero', this.engine.state.hero.classId);
+    const sprite = this.engine.state.combat.enemy?.sprite;
+    return sprite ? this.sheets.get('enemy', sprite) : null;
+  }
+
+  /** Board frame for the current visual state (never affects the simulation). */
+  private boardFrame(v: Visual, board: LoadedSheet): { row: number; column: number } | null {
+    if (v.dying) return sampleFrame(board.def, 'death', v.deathTime);
+    if (v.action) {
+      const f = sampleFrame(board.def, v.action, v.actionTime);
+      if (f && !f.finished) return f;
+      v.action = null;
+    }
+    const moving = v.side === 'hero' && this.isMoving();
+    return sampleFrame(board.def, moving ? 'walk' : 'idle', moving ? this.walkTime : this.time);
+  }
+
+  private drawBoard(v: Visual, board: LoadedSheet, x: number, alpha: number, sinkY: number): void {
+    const frame = this.boardFrame(v, board);
+    if (!frame) return;
+    const { def, image } = board;
+    const ctx = this.ctx;
+    const w = def.frameWidth / ART_PER_LOGICAL;
+    const h = def.frameHeight / ART_PER_LOGICAL;
+    const px = def.pivot.x / ART_PER_LOGICAL;
+    const py = def.pivot.y / ART_PER_LOGICAL;
+    const bodyW = def.bodyHeight / ART_PER_LOGICAL;
+    ctx.globalAlpha = 0.35 * alpha;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(Math.round(x - bodyW * 0.3), GROUND_Y, Math.round(bodyW * 0.6), 2);
+    ctx.globalAlpha = alpha;
+    const mirror = (def.facing === 'right') !== (v.facing === 1);
+    const top = Math.round(GROUND_Y + 1 + sinkY - py);
+    ctx.save();
+    if (mirror) {
+      ctx.translate(Math.round(x), 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(image, frame.column * def.frameWidth, frame.row * def.frameHeight, def.frameWidth, def.frameHeight, -px, top, w, h);
+    } else {
+      ctx.drawImage(image, frame.column * def.frameWidth, frame.row * def.frameHeight, def.frameWidth, def.frameHeight, Math.round(x) - px, top, w, h);
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
   private drawEntity(v: Visual): void {
     const ctx = this.ctx;
+    const board = this.boardFor(v);
+    if (board) {
+      let bx = this.xOf(v);
+      let balpha = 1;
+      if (v.attackT > 0) bx += Math.sin((1 - v.attackT / ATTACK_TIME) * Math.PI) * 6 * v.facing;
+      if (v.spawnT > 0) {
+        const k = v.spawnT / SPAWN_TIME;
+        if (v.side === 'enemy') bx += k * 70;
+        balpha = 1 - k;
+      }
+      if (v.dying) balpha = Math.min(1, (v.deathT / DEATH_TIME) * 2);
+      this.drawBoard(v, board, bx, balpha, 0);
+      return;
+    }
     const sheet = this.spriteFor(v);
     const w = sheet.width * SPRITE_SCALE;
     let h = sheet.height * SPRITE_SCALE;

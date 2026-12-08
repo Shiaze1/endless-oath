@@ -1,0 +1,109 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { CHARACTER_ANIMATIONS, type CharacterSheetDef } from '../src/characters/sheets/CharacterSheetTypes';
+import { CHARACTER_SHEETS } from '../src/characters/sheets/characterSheets.config';
+import { CharacterSheetLibrary } from '../src/characters/sheets/CharacterSheetLibrary';
+import {
+  animationDuration,
+  resolveAnimation,
+  sampleFrame,
+  STANDARD_SHEET,
+  standardAnimations,
+  validateSheet,
+} from '../src/characters/sheets/sheetLayout';
+
+function pngSize(path: string): { width: number; height: number } {
+  const b = readFileSync(path);
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+}
+
+const base: CharacterSheetDef = {
+  id: 'test',
+  label: 'Teste',
+  kind: 'hero',
+  target: 'warrior',
+  status: 'planned',
+  file: null,
+  sha256: null,
+  ...STANDARD_SHEET,
+  facing: 'right',
+  animations: standardAnimations({ idle: 4, walk: 6, attack: 5, hurt: 2, death: 6 }),
+};
+
+describe('Character boards — configuration', () => {
+  it('every configured board is valid and ids are unique', () => {
+    for (const def of CHARACTER_SHEETS) expect(validateSheet(def), def.id).toEqual([]);
+    expect(new Set(CHARACTER_SHEETS.map((d) => d.id)).size).toBe(CHARACTER_SHEETS.length);
+  });
+
+  it('keeps the current Guerreiro and Slime procedural until a board is approved', () => {
+    const lib = new CharacterSheetLibrary('/', false);
+    for (const def of lib.active()) expect(def.status).toBe('approved');
+    expect(CHARACTER_SHEETS.find((d) => d.id === 'hero.archer.ceifadora')?.status).toBe('concept');
+  });
+
+  it('delivered boards match their declared size and SHA-256', () => {
+    for (const def of CHARACTER_SHEETS.filter((d) => d.file)) {
+      const path = resolve('public', def.file!);
+      expect(existsSync(path), `${def.id}: ${def.file}`).toBe(true);
+      expect(validateSheet(def, pngSize(path)), def.id).toEqual([]);
+      if (def.sha256) expect(createHash('sha256').update(readFileSync(path)).digest('hex'), def.id).toBe(def.sha256);
+    }
+  });
+
+  it('the artist template matches the standard layout', () => {
+    expect(pngSize(resolve('docs/templates/prancha_personagem_192.png'))).toEqual({
+      width: STANDARD_SHEET.columns * STANDARD_SHEET.frameWidth,
+      height: STANDARD_SHEET.rows * STANDARD_SHEET.frameHeight,
+    });
+    expect(STANDARD_SHEET.rows).toBe(CHARACTER_ANIMATIONS.length);
+  });
+});
+
+describe('Character boards — validation', () => {
+  it('rejects scale changes outside the approved hero range', () => {
+    expect(validateSheet({ ...base, bodyHeight: 160 }).join()).toMatch(/altura do corpo/);
+    expect(validateSheet({ ...base, bodyHeight: 126 })).toEqual([]);
+  });
+
+  it('requires file, hash and core animations to activate', () => {
+    const errs = validateSheet({ ...base, status: 'approved', animations: standardAnimations({ idle: 4 }) }).join(' | ');
+    expect(errs).toMatch(/attack/);
+    expect(errs).toMatch(/sem arquivo/);
+    expect(errs).toMatch(/SHA-256/);
+  });
+
+  it('checks the image size, frame counts and duplicated rows', () => {
+    expect(validateSheet(base, { width: 1536, height: 2112 })).toEqual([]);
+    expect(validateSheet(base, { width: 1500, height: 2112 }).join()).toMatch(/esperado 1536×2112/);
+    expect(validateSheet({ ...base, animations: { idle: { row: 0, frames: 9, fps: 6, loop: true } } }).join()).toMatch(/máx\. 8/);
+    const dup = { idle: { row: 0, frames: 2, fps: 6, loop: true }, walk: { row: 0, frames: 2, fps: 6, loop: true } };
+    expect(validateSheet({ ...base, animations: dup }).join()).toMatch(/já usada/);
+  });
+});
+
+describe('Character boards — playback', () => {
+  it('falls back along the chain when an animation is missing', () => {
+    expect(resolveAnimation(base, 'run')).toBe('walk');
+    expect(resolveAnimation(base, 'shoot')).toBe('attack');
+    expect(resolveAnimation(base, 'dodge')).toBe('idle');
+  });
+
+  it('loops locomotion and holds the last frame of one-shot animations', () => {
+    expect(sampleFrame(base, 'idle', 0)).toMatchObject({ column: 0, finished: false });
+    expect(sampleFrame(base, 'idle', 5 / 6)).toMatchObject({ column: 1 });
+    const attackEnd = sampleFrame(base, 'attack', 10);
+    expect(attackEnd).toMatchObject({ animation: 'attack', column: 4, finished: true, row: 3 });
+    expect(sampleFrame(base, 'death', 0.2)?.finished).toBe(false);
+    expect(sampleFrame(base, 'idle', NaN)?.column).toBe(0);
+    expect(animationDuration(base, 'attack')).toBeCloseTo(5 / 14);
+  });
+
+  it('is a pure function of time (deterministic, no simulation coupling)', () => {
+    const a = [0, 0.1, 0.37, 1.2].map((t) => sampleFrame(base, 'walk', t));
+    const b = [0, 0.1, 0.37, 1.2].map((t) => sampleFrame(base, 'walk', t));
+    expect(a).toEqual(b);
+  });
+});

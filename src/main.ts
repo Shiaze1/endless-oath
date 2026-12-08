@@ -5,6 +5,7 @@ import { QUALITY_LEVELS, QUALITY_PROFILES, isQualityLevel } from './rendering/en
 import { WEATHERS } from './rendering/environment/config/weather.config';
 import { initialQuality, storeQuality } from './rendering/environment/qualityPreference';
 import type { TimeOfDay, WeatherId } from './rendering/environment/EnvironmentTypes';
+import { CharacterSheetLibrary } from './characters/sheets/CharacterSheetLibrary';
 import { Renderer } from './rendering/Renderer';
 import { EXTRA_MENUS, settingsHooks } from './ui/extraMenus';
 import type { EnvironmentSnapshot } from './ui/hud/HudViewModel';
@@ -40,11 +41,17 @@ function bootstrap(): void {
 
   const engine = new GameEngine();
   let quality = initialQuality();
+  // Character boards: approved ones always, candidates only with ?sheets=candidate.
+  const sheets = new CharacterSheetLibrary(import.meta.env.BASE_URL, new URLSearchParams(window.location.search).get('sheets') === 'candidate');
+  void sheets.preload().then(() => {
+    if (sheets.errors.length) console.warn('[pranchas]', sheets.errors);
+  });
   const renderer = new Renderer(canvas, engine, {
     quality,
     baseUrl: import.meta.env.BASE_URL,
     seed: engine.state.journeySeed,
     canvasHud: false,
+    sheets,
   });
   if (new URLSearchParams(window.location.search).has('envdebug')) installEnvDebug(renderer);
 
