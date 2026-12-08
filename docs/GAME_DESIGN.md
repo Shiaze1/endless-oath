@@ -2,6 +2,8 @@
 
 > Documentação oficial do projeto — V1.0
 > Gênero: Idle RPG / Dungeon Crawler · Plataforma: Navegador Web · Visual: Pixel Art 2D
+>
+> **Direção visual:** substituída pelo [Adendo V1.1](VISUAL_DIRECTION.md) (referência de apresentação: TBH: Task Bar Hero, com identidade original). Em caso de conflito sobre aparência, HUD, menus ou inventário, vale o adendo.
 
 ## 1. Visão geral
 
@@ -183,13 +185,19 @@ O jogo continua calculando a progressão durante a ausência. Ao retornar, apres
 
 ## 12. Interface
 
-- **Combate (principal):** personagem, inimigo, barras de vida, números de dano, animações, andar atual, recompensas recentes.
-- **Personagem:** classe, nível, experiência, atributos, equipamentos, pontos disponíveis.
-- **Habilidades:** desbloqueadas, bloqueadas, níveis, recargas, efeitos, requisitos.
-- **Inventário:** equipamentos, raridades, atributos, filtros, comparações.
-- **Masmorra:** andar atual, recorde, próximos marcos, chefes, regiões desbloqueadas.
-- **Loja:** melhorias, custos, benefícios, requisitos.
-- **Prestígio:** condições, benefícios, moeda especial, melhorias permanentes.
+> Atualizado pelo Adendo V1.1 — ver [VISUAL_DIRECTION.md](VISUAL_DIRECTION.md).
+
+- **Área de jogo persistente:** faixa de combate compacta, sempre visível, com HUD integrada ao cenário (vida do personagem e do inimigo, nível, experiência, ouro, andar, indicadores de combate, recompensas recentes). Sem grandes painéis permanentes.
+- **Menus expansíveis** com painéis, ícones pixel art e tooltips:
+  - **Personagem:** classe, nível, experiência, atributos, pontos disponíveis.
+  - **Equipamentos:** slots por categoria, visual do personagem com o equipamento.
+  - **Inventário:** grade visual; ícone, raridade, nível, atributos, tooltip e comparação.
+  - **Habilidades:** desbloqueadas, bloqueadas, níveis, recargas, efeitos, requisitos.
+  - **Classes:** classes disponíveis e bloqueadas, requisitos.
+  - **Masmorra:** andar atual, recorde, próximos marcos, chefes, regiões.
+  - **Estatísticas:** dados da jornada.
+  - **Prestígio:** condições, benefícios, moeda especial, melhorias permanentes.
+- A Loja será integrada a um desses menus ou terá menu próprio quando a economia de melhorias existir (Fase 2).
 
 ## 13. Salvamento
 

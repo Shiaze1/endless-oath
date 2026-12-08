@@ -28,7 +28,7 @@ export function createInitialState(seed: number = randomSeed(), classId: ClassId
     id: 'hero',
     name: classDef.name,
     side: 'hero',
-    sprite: classDef.sprite,
+    sprite: 'hero',
     stats: computeHeroStats(classDef, 1),
   });
   return {

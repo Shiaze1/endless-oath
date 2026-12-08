@@ -1,65 +1,129 @@
+import { VISUAL_SLOT_ORDER, type Appearance } from '../characters/Appearance';
+import { context2d, createCanvas, gridToCanvas, paintGrid, type GridDefinition, type Palette } from './pixelGrid';
+
 /**
- * Provisional pixel-art sprites defined as character grids. Each character maps
- * to a palette color ('.' is transparent). They are pre-rendered once to
- * offscreen canvases. Final art (PNG sprite sheets in public/assets) can later
- * replace these through the same `SpriteSheet` interface.
+ * Original provisional pixel art. Characters are composed from layers that
+ * share one 16×18 frame and one palette, so any body can wear any equipment
+ * layer. Final art can replace these grids behind the same `SpriteSheet` API.
  */
-export interface SpriteDefinition {
-  palette: Record<string, string>;
-  rows: readonly string[];
-}
+export const OUTLINE = '#1a1220';
+export const CHARACTER_FRAME = { width: 16, height: 18 } as const;
 
-const OUTLINE = '#1a1220';
+export const CHARACTER_PALETTE: Palette = {
+  k: OUTLINE,
+  s: '#f0c08a', // skin
+  e: '#2a1d2e', // eyes
+  H: '#7a4a2a', // hair
+  t: '#4f6fa8', // tunic
+  b: '#6b4426', // leather / belt
+  p: '#3d3a52', // trousers
+  f: '#4a2f1e', // boots
+  h: '#8b95a5', // steel
+  W: '#d6dee8', // steel highlight
+  a: '#6a7790', // armor plate
+  A: '#a9b6cc', // armor highlight
+  G: '#e2b043', // gold trim
+  r: '#c7372f', // plume
+  S: '#8a5a2b', // shield wood
+  R: '#a8322c', // shield paint
+};
 
-export const SPRITES: Record<string, SpriteDefinition> = {
-  warrior: {
-    palette: {
-      k: OUTLINE,
-      h: '#7d8796', // helmet
-      H: '#c3ccd8', // helmet highlight
-      r: '#c7372f', // plume / cape
-      s: '#f0c08a', // skin
-      e: '#2a1d2e', // eyes / visor slit
-      a: '#5a6b8c', // armor
-      A: '#8ea2c4', // armor highlight
-      S: '#8a5a2b', // shield wood
-      G: '#e2b043', // gold trim
-      w: '#e6eef5', // blade
-      W: '#9fb0c0', // blade shade
-      b: '#5b3b22', // boots / belt
-      p: '#3d4a66', // legs
-    },
-    rows: [
-      '......rr..........',
-      '.....rrr..........',
-      '....kkkkkk........',
-      '...khHHHHhk.......',
-      '...khHhhhhk.......',
-      '...kkeekeek.......',
-      '...ksssssk........',
-      '....kssssk......k.',
-      '..kkkaAAAkk....kWk',
-      '.kSSkaAAAAak...kwk',
-      'kSGSSkaAAAak...kwk',
-      'kSGGSkbbbbbk...kwk',
-      'kSGSSkaaaaak..kkwk',
-      '.kSSkkaaaakkkkGGGk',
-      '..kk.kppppk...kbk.',
-      '.....kpkkpk...kk..',
-      '.....kpk.kpk......',
-      '....kbbk.kbbk.....',
-      '....kkkk.kkkk.....',
+type FrameRows = readonly string[];
+
+/** Bodies: one entry per animation frame. */
+const BODIES: Record<string, Record<'idle' | 'walk', FrameRows>> = {
+  human: {
+    idle: [
+      '................',
+      '....kkkkkkkk....',
+      '...kHHHHHHHHk...',
+      '...kHHHHHHHHk...',
+      '...kHssssssHk...',
+      '...kssessessk...',
+      '...kssssssssk...',
+      '....kssssssk....',
+      '....kttttttk....',
+      '...kkttttttkk...',
+      '..kskttttttksk..',
+      '...kkttttttkk...',
+      '....kbbbbbbk....',
+      '....kppkkppk....',
+      '....kppkkppk....',
+      '....kffkkffk....',
+      '...kfffkkfffk...',
+      '...kkkkkkkkkk...',
+    ],
+    walk: [
+      '................',
+      '....kkkkkkkk....',
+      '...kHHHHHHHHk...',
+      '...kHHHHHHHHk...',
+      '...kHssssssHk...',
+      '...kssessessk...',
+      '...kssssssssk...',
+      '....kssssssk....',
+      '....kttttttk....',
+      '...kkttttttkk...',
+      '..kskttttttksk..',
+      '...kkttttttkk...',
+      '....kbbbbbbk....',
+      '....kppkkppk....',
+      '...kppk..kppk...',
+      '...kffk..kffk...',
+      '..kfffk..kfffk..',
+      '..kkkkk..kkkkk..',
     ],
   },
+};
+
+/** Equipment layers, aligned to the character frame. Ids are stable. */
+const LAYERS: Record<string, FrameRows> = {
+  iron_plate: [
+    '', '', '', '', '', '', '', '',
+    '....kAAAAAAk....',
+    '....kAaaaaAk....',
+    '....kaAaaAak....',
+    '....kaaaaaak....',
+    '.......GG.......',
+  ],
+  iron_helm: [
+    '.......rr.......',
+    '....khhhhhhk....',
+    '...khWWhhhhhk...',
+    '...khWhhhhhhk...',
+    '...khhhhhhhhk...',
+    '...kh......hk...',
+  ],
+  short_sword: [
+    '',
+    '',
+    '',
+    '..............k.',
+    '.............kWk',
+    '.............kWk',
+    '.............kWk',
+    '.............kWk',
+    '.............kWk',
+    '...........kGGGk',
+    '.............kbk',
+    '..............k.',
+  ],
+  round_shield: [
+    '', '', '', '', '', '', '', '',
+    '.kkkk...........',
+    'kSRRSk..........',
+    'kRGGRk..........',
+    'kRGGRk..........',
+    'kSRRSk..........',
+    '.kSSk...........',
+    '..kk............',
+  ],
+};
+
+/** Standalone sprites (enemies, props). */
+const STATIC_SPRITES: Record<string, GridDefinition> = {
   green_slime: {
-    palette: {
-      k: OUTLINE,
-      g: '#4fb04a',
-      G: '#9be06a',
-      d: '#2f7a37',
-      w: '#ffffff',
-      e: '#1a1220',
-    },
+    palette: { k: OUTLINE, g: '#4fb04a', G: '#9be06a', d: '#2f7a37', w: '#ffffff', e: '#1a1220' },
     rows: [
       '......kkkk......',
       '....kkGGggkk....',
@@ -77,6 +141,8 @@ export const SPRITES: Record<string, SpriteDefinition> = {
   },
 };
 
+export type AnimationFrame = 'idle' | 'walk';
+
 export interface SpriteSheet {
   normal: HTMLCanvasElement;
   flash: HTMLCanvasElement;
@@ -84,25 +150,8 @@ export interface SpriteSheet {
   height: number;
 }
 
-function renderGrid(def: SpriteDefinition, override?: string): HTMLCanvasElement {
-  const width = Math.max(...def.rows.map((r) => r.length));
-  const height = def.rows.length;
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('2D context unavailable');
-  def.rows.forEach((row, y) => {
-    for (let x = 0; x < row.length; x++) {
-      const ch = row[x];
-      if (ch === undefined || ch === '.') continue;
-      const color = def.palette[ch];
-      if (!color) continue;
-      ctx.fillStyle = override ?? color;
-      ctx.fillRect(x, y, 1, 1);
-    }
-  });
-  return canvas;
+function sheetFrom(normal: HTMLCanvasElement, flash: HTMLCanvasElement): SpriteSheet {
+  return { normal, flash, width: normal.width, height: normal.height };
 }
 
 const cache = new Map<string, SpriteSheet>();
@@ -110,15 +159,71 @@ const cache = new Map<string, SpriteSheet>();
 export function getSprite(key: string): SpriteSheet {
   const cached = cache.get(key);
   if (cached) return cached;
-  const def = SPRITES[key];
+  const def = STATIC_SPRITES[key];
   if (!def) throw new Error(`Unknown sprite: ${key}`);
-  const normal = renderGrid(def);
-  const sheet: SpriteSheet = {
-    normal,
-    flash: renderGrid(def, '#ffffff'),
-    width: normal.width,
-    height: normal.height,
-  };
+  const sheet = sheetFrom(gridToCanvas(def), gridToCanvas(def, '#ffffff'));
   cache.set(key, sheet);
   return sheet;
+}
+
+function layerDefs(appearance: Appearance, frame: AnimationFrame): GridDefinition[] {
+  const body = BODIES[appearance.body];
+  if (!body) throw new Error(`Unknown body: ${appearance.body}`);
+  const defs: GridDefinition[] = [{ palette: CHARACTER_PALETTE, rows: body[frame] }];
+  for (const slot of VISUAL_SLOT_ORDER) {
+    const id = appearance.layers[slot];
+    if (!id) continue;
+    const rows = LAYERS[id];
+    if (!rows) throw new Error(`Unknown layer: ${id}`);
+    defs.push({ palette: CHARACTER_PALETTE, rows });
+  }
+  return defs;
+}
+
+function composite(defs: GridDefinition[], override?: string): HTMLCanvasElement {
+  const canvas = createCanvas(CHARACTER_FRAME.width, CHARACTER_FRAME.height);
+  const ctx = context2d(canvas);
+  for (const def of defs) paintGrid(ctx, def, 0, 0, override);
+  return canvas;
+}
+
+export function appearanceKey(appearance: Appearance): string {
+  return [appearance.body, ...VISUAL_SLOT_ORDER.map((s) => appearance.layers[s] ?? '-')].join('|');
+}
+
+/** Composes (and caches) a layered character sprite. */
+export function getCharacterSprite(appearance: Appearance, frame: AnimationFrame = 'idle'): SpriteSheet {
+  const key = `${appearanceKey(appearance)}#${frame}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const defs = layerDefs(appearance, frame);
+  const sheet = sheetFrom(composite(defs), composite(defs, '#ffffff'));
+  cache.set(key, sheet);
+  return sheet;
+}
+
+/** Solid-color silhouette, used for locked content previews. */
+export function getCharacterSilhouette(appearance: Appearance, color: string): HTMLCanvasElement {
+  return composite(layerDefs(appearance, 'idle'), color);
+}
+
+/** Returns ids referenced by `appearance` that have no art (empty = valid). */
+export function missingArt(appearance: Appearance): string[] {
+  const missing: string[] = [];
+  if (!BODIES[appearance.body]) missing.push(appearance.body);
+  for (const slot of VISUAL_SLOT_ORDER) {
+    const id = appearance.layers[slot];
+    if (id && !LAYERS[id]) missing.push(id);
+  }
+  return missing;
+}
+
+/** Every character grid (bodies + layers) for validation. */
+export function allCharacterGrids(): Array<{ id: string; rows: readonly string[] }> {
+  const grids: Array<{ id: string; rows: readonly string[] }> = [];
+  for (const [id, frames] of Object.entries(BODIES)) {
+    grids.push({ id: `${id}:idle`, rows: frames.idle }, { id: `${id}:walk`, rows: frames.walk });
+  }
+  for (const [id, rows] of Object.entries(LAYERS)) grids.push({ id, rows });
+  return grids;
 }

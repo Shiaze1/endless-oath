@@ -37,6 +37,16 @@ Objetivo: construir o primeiro loop jogável.
 
 Critério de conclusão: jogador consegue entrar, combater, vencer, perder e continuar jogando.
 
+## Adendo V1.1 — Direção visual ✅
+
+- ✅ Área de jogo persistente (faixa de combate fixa + dock).
+- ✅ HUD compacta integrada ao cenário.
+- ✅ Menus expansíveis (8) com ícones pixel art e tooltips.
+- ✅ Grade visual de inventário (vazia até a Fase 3).
+- ✅ Personagem composto por camadas de equipamento.
+- ✅ Fonte bitmap e ícones próprios; nenhum emoji.
+- ✅ Layout responsivo.
+
 ## Fase 2 — Personagem e progressão ⬜
 
 - 🔶 Sistema de nível (subida de nível automática já existe — ver GAME_BALANCE §3).
@@ -44,7 +54,7 @@ Critério de conclusão: jogador consegue entrar, combater, vencer, perder e con
 - 🔶 Atributos (estrutura completa; crescimento automático provisório por classe).
 - ⬜ Pontos de atributo.
 - ⬜ Melhorias.
-- ⬜ Interface de personagem (painel somente leitura já existe).
+- 🔶 Interface de personagem (menu Personagem existe, somente leitura).
 - ⬜ Salvamento local.
 - ⬜ Carregamento de progresso.
 - ⬜ Testes de progressão.
@@ -53,7 +63,7 @@ Critério de conclusão: personagem consegue evoluir e manter seu progresso apó
 
 ## Fase 3 — Equipamentos ⬜
 
-Categorias · raridades · geração de atributos · inventário · equipar · desequipar · comparação · venda · recompensas · interface visual.
+Categorias · raridades (tabela e cores prontas) · geração de atributos · inventário · equipar · desequipar · comparação · venda · recompensas · interface visual.
 
 Critério: equipamentos modificam corretamente os atributos do personagem e permanecem salvos.
 

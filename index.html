@@ -3,56 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120c16" />
     <title>Endless Dungeon</title>
   </head>
   <body>
     <div id="app">
-      <header class="topbar">
-        <h1 class="logo">ENDLESS <span>DUNGEON</span></h1>
-        <div class="top-stats">
-          <div class="chip"><small>Andar</small><strong data-floor>1</strong></div>
-          <div class="chip"><small>Recorde</small><strong data-record>1</strong></div>
-          <div class="chip"><small>Região</small><strong data-region>-</strong></div>
-          <div class="chip"><small>Inimigos</small><strong data-floor-progress>0/0</strong></div>
-          <div class="chip gold"><small>Ouro</small><strong data-gold>0</strong></div>
+      <main class="stage">
+        <div class="brand-wrap">
+          <div class="brand" data-logo aria-label="Endless Dungeon"></div>
+          <div class="tagline" data-tagline></div>
         </div>
-      </header>
 
-      <main class="layout">
-        <section class="panel combat-panel">
-          <div class="canvas-frame">
-            <canvas id="game-canvas" aria-label="Área de combate"></canvas>
-          </div>
-          <div class="combat-footer">
-            <div class="bars">
-              <div class="bar-row">
-                <span class="bar-label">HP</span>
-                <div class="bar hp"><div class="fill" data-hp-fill></div><span data-hp-text></span></div>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">XP</span>
-                <div class="bar xp"><div class="fill" data-xp-fill></div><span data-xp-text></span></div>
-              </div>
-            </div>
-            <div class="speed" data-speed aria-label="Velocidade do jogo"></div>
-          </div>
+        <section class="window" data-window hidden aria-live="polite">
+          <header class="window-bar">
+            <span class="window-icon" data-window-icon></span>
+            <h2 class="window-title" data-window-title></h2>
+            <button type="button" class="window-close" data-window-close aria-label="Fechar menu"></button>
+          </header>
+          <div class="window-body" data-window-body></div>
         </section>
-
-        <aside class="side">
-          <section class="panel">
-            <h2><span data-class>Guerreiro</span> · Nível <span data-level>1</span></h2>
-            <ul class="kv" data-stats></ul>
-          </section>
-          <section class="panel">
-            <h2>Estatísticas</h2>
-            <ul class="kv" data-run-stats></ul>
-          </section>
-          <section class="panel">
-            <h2>Recompensas recentes</h2>
-            <ul class="log" data-log></ul>
-          </section>
-        </aside>
       </main>
+
+      <footer class="game-bar">
+        <div class="strip" data-strip>
+          <canvas id="game-canvas" aria-label="Área de combate"></canvas>
+        </div>
+        <nav class="dock" aria-label="Menus">
+          <div class="menu-buttons" data-menu-buttons></div>
+          <div class="speed" data-speed aria-label="Velocidade do jogo"></div>
+        </nav>
+      </footer>
+
+      <div class="tooltip" data-tooltip hidden role="tooltip"></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -18,24 +18,26 @@ Dependências atuais (somente desenvolvimento): `typescript`, `vite`, `vitest`. 
 ## 3. Estrutura de pastas (estado atual)
 
 ```
-docs/                 Documentação oficial
+docs/                 Documentação oficial (inclui VISUAL_DIRECTION.md — Adendo V1.1)
 src/
   core/               GameEngine, GameClock, EventBus, GameConfig, GameState, GameEvents, Random
   combat/             CombatEngine, DamageCalculator, Combatant, CombatTypes
-  characters/         Stats (atributos compartilhados por todas as entidades)
-  classes/            ClassTypes, classData (catálogo de classes)
+  characters/         Stats, Appearance (corpo + camadas visuais), heroAppearance
+  classes/            ClassTypes, classData (classes jogáveis + prévias bloqueadas)
   enemies/            EnemyTypes, enemyData (catálogo), EnemyFactory (escalonamento)
-  dungeon/            Dungeon (andares, checkpoint), dungeonData (regiões)
+  equipment/          rarities (tabela de raridades — estrutura preparada para a Fase 3)
+  dungeon/            Dungeon (andares, checkpoint), dungeonData (regiões, marcos)
   progression/        Experience (fórmula de XP), HeroStats (atributos finais)
   economy/            Wallet (ouro)
-  rendering/          Renderer (Canvas), sprites (pixel art provisória), background
-  ui/                 Hud (painéis HTML), styles.css
-  main.ts             Inicialização e loop requestAnimationFrame
+  rendering/          Renderer (faixa de combate), CombatHud (HUD no canvas), sprites (camadas),
+                      icons, pixelFont (fonte bitmap), pixelGrid (grades → canvas), background
+  ui/                 MenuSystem, menus (8 menus), Tooltip, pixelText, dom, styles.css
+  main.ts             Inicialização, redimensionamento e loop requestAnimationFrame
 tests/                Testes Vitest
 index.html
 ```
 
-Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills/`, `equipment/`, `inventory/`, `prestige/`, `offline/`, `saves/`, `public/assets/`, `functions/api/`, `migrations/`, `wrangler.toml`.
+Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills/`, `inventory/`, `prestige/`, `offline/`, `saves/`, `public/assets/`, `functions/api/`, `migrations/`, `wrangler.toml`.
 
 ## 4. Responsabilidades dos módulos
 
@@ -68,11 +70,17 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 - O motor publica eventos (`GameEvents`) via `EventBus`. O `Renderer` apenas representa visualmente eventos já calculados.
 - RNG determinístico (mulberry32) com estado no `GameState`: mesma semente ⇒ mesmos resultados.
 
-## 7. Renderização
+## 7. Renderização e interface
 
-- Canvas 2D com resolução lógica 320×180, desenhado a 3× internamente com `imageSmoothingEnabled = false` e `image-rendering: pixelated` (pixels nítidos e texto legível).
-- Sprites provisórios definidos como grades de caracteres + paleta (`rendering/sprites.ts`), pré-renderizados em canvases (versão normal e "flash" de dano). Serão substituíveis por sprite sheets em `public/assets` mantendo a interface `SpriteSheet`.
-- Interface HTML/CSS para painéis. Lógica, renderização, entrada e estado separados.
+> Direção visual: [VISUAL_DIRECTION.md](VISUAL_DIRECTION.md) (Adendo V1.1).
+
+- **Faixa de combate persistente:** canvas fixo no rodapé, altura lógica 96 px, largura lógica 180–480 px conforme o contêiner, escala inteira de pixels (≥ 2×) multiplicada pelo `devicePixelRatio`. `computeViewport` é puro e testado.
+- **HUD no canvas** (`CombatHud.ts`): desenhada após as entidades, só lê o estado.
+- **Sprites por camadas:** `Appearance { body, layers: { armor, helmet, weapon, offhand } }`. Todas as camadas compartilham o quadro 16×18 e a paleta de personagem; o resultado composto (normal + flash) fica em cache por combinação. Animação de corpo por quadros (`idle`, `walk`).
+- **Arte em grade:** sprites, ícones e cenário são grades de caracteres + paleta (`pixelGrid.ts`), pré-renderizados em canvases. Substituíveis por sprite sheets mantendo as interfaces.
+- **Fonte bitmap** 3×5 própria para todo texto do canvas e títulos de menus.
+- **Menus HTML:** um `MenuView` por menu, construído sob demanda e mantido em cache; valores dinâmicos atualizados por `Bindings` (`data-bind`) sem recriar o DOM. Tooltips delegados em um único elemento.
+- Lógica, renderização, entrada e estado permanecem separados: Renderer e menus apenas leem o `GameState` e escutam eventos; a única ação de entrada atual é a velocidade do relógio.
 
 ## 8. Dados e configurações
 

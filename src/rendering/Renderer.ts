@@ -1,27 +1,29 @@
-import type { GameEngine } from '../core/GameEngine';
+import { heroAppearance } from '../characters/heroAppearance';
 import type { Combatant } from '../combat/CombatTypes';
-import { renderDungeonBackground } from './background';
-import { getSprite } from './sprites';
+import type { GameEngine } from '../core/GameEngine';
+import { BACKDROP_TILE_WIDTH, renderBackdropTile, TORCH_POSITIONS } from './background';
+import { drawCombatHud, REWARD_FEED_LIFE, type RewardFeedEntry } from './CombatHud';
+import { drawText } from './pixelFont';
+import { getCharacterSprite, getSprite, type AnimationFrame, type SpriteSheet } from './sprites';
 
-/** Logical resolution; everything is drawn in these units. */
-export const VIEW_WIDTH = 320;
-export const VIEW_HEIGHT = 180;
-const GROUND_Y = 132;
+/** Logical height of the combat strip. Width adapts to the container. */
+export const VIEW_HEIGHT = 96;
+const GROUND_Y = 82;
 const SPRITE_SCALE = 2;
-const HERO_X = 112;
-const ENEMY_X = 212;
-const PIXEL_RATIO = 3;
+const MIN_VIEW_WIDTH = 180;
+const MAX_VIEW_WIDTH = 480;
+const WALK_SPEED = 38;
 
 const ATTACK_TIME = 0.22;
 const HIT_TIME = 0.16;
 const DEATH_TIME = 0.7;
-const SPAWN_TIME = 0.45;
+const SPAWN_TIME = 0.5;
+const SLASH_TIME = 0.14;
 
 interface Visual {
   id: string;
-  sprite: string;
+  side: Combatant['side'];
   facing: 1 | -1;
-  baseX: number;
   attackT: number;
   hitT: number;
   deathT: number;
@@ -37,7 +39,7 @@ interface FloatingText {
   life: number;
   maxLife: number;
   color: string;
-  size: number;
+  scale: number;
 }
 
 interface Particle {
@@ -49,6 +51,13 @@ interface Particle {
   color: string;
 }
 
+interface Slash {
+  x: number;
+  y: number;
+  life: number;
+  crit: boolean;
+}
+
 interface Banner {
   text: string;
   sub: string;
@@ -56,42 +65,73 @@ interface Banner {
   color: string;
 }
 
+/** Picks an integer pixel scale and logical width for a container width. */
+export function computeViewport(cssWidth: number): { scale: number; width: number } {
+  const scale = Math.max(2, Math.ceil(cssWidth / MAX_VIEW_WIDTH));
+  const width = Math.max(MIN_VIEW_WIDTH, Math.min(MAX_VIEW_WIDTH, Math.floor(cssWidth / scale)));
+  return { scale, width };
+}
+
 /**
- * Draws the combat scene. It only *represents* events already resolved by the
- * engine: it never changes game state.
+ * Draws the persistent combat strip. It only represents events already
+ * resolved by the engine and never changes game state.
  */
 export class Renderer {
   private readonly ctx: CanvasRenderingContext2D;
-  private readonly background: HTMLCanvasElement;
+  private readonly backdrop: HTMLCanvasElement;
+  private width = 320;
+  private scale = 3;
   private hero: Visual;
   private enemy: Visual | null = null;
   private texts: FloatingText[] = [];
   private particles: Particle[] = [];
+  private slashes: Slash[] = [];
+  private feed: RewardFeedEntry[] = [];
   private banner: Banner | null = null;
   private time = 0;
+  private scroll = 0;
+  private walkTime = 0;
 
   constructor(
-    canvas: HTMLCanvasElement,
+    private readonly canvas: HTMLCanvasElement,
     private readonly engine: GameEngine,
   ) {
-    canvas.width = VIEW_WIDTH * PIXEL_RATIO;
-    canvas.height = VIEW_HEIGHT * PIXEL_RATIO;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('2D context unavailable');
     this.ctx = ctx;
-    this.background = renderDungeonBackground(VIEW_WIDTH, VIEW_HEIGHT, GROUND_Y);
-    this.hero = this.makeVisual(engine.state.hero.combatant, HERO_X, 1);
+    this.backdrop = renderBackdropTile(VIEW_HEIGHT, GROUND_Y);
+    this.hero = this.makeVisual(engine.state.hero.combatant, 1);
     this.hero.spawnT = 0;
     const enemy = engine.state.combat.enemy;
     if (enemy?.alive) {
-      this.enemy = this.makeVisual(enemy, ENEMY_X, -1);
+      this.enemy = this.makeVisual(enemy, -1);
       this.enemy.spawnT = 0;
     }
     this.subscribe();
   }
 
-  private makeVisual(c: Combatant, x: number, facing: 1 | -1): Visual {
-    return { id: c.id, sprite: c.sprite, facing, baseX: x, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false };
+  /** Adapts the strip to the available CSS width, keeping integer pixel scaling. */
+  resize(cssWidth: number): void {
+    const { scale, width } = computeViewport(cssWidth);
+    const dpr = window.devicePixelRatio || 1;
+    this.width = width;
+    this.scale = scale;
+    this.canvas.width = Math.round(width * scale * dpr);
+    this.canvas.height = Math.round(VIEW_HEIGHT * scale * dpr);
+    this.canvas.style.width = `${width * scale}px`;
+    this.canvas.style.height = `${VIEW_HEIGHT * scale}px`;
+  }
+
+  private get heroX(): number {
+    return Math.round(this.width * 0.32);
+  }
+
+  private get enemyX(): number {
+    return Math.round(this.width * 0.68);
+  }
+
+  private makeVisual(c: Combatant, facing: 1 | -1): Visual {
+    return { id: c.id, side: c.side, facing, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false };
   }
 
   private visualFor(id: string): Visual | null {
@@ -100,30 +140,37 @@ export class Renderer {
     return null;
   }
 
+  private xOf(v: Visual): number {
+    return v.side === 'hero' ? this.heroX : this.enemyX;
+  }
+
   private subscribe(): void {
     const ev = this.engine.events;
     ev.on('enemy:spawned', ({ enemy }) => {
-      this.enemy = this.makeVisual(enemy, ENEMY_X, -1);
+      this.enemy = this.makeVisual(enemy, -1);
     });
     ev.on('combat:attack', (r) => {
       const attacker = this.visualFor(r.attackerId);
       const target = this.visualFor(r.targetId);
       if (attacker) attacker.attackT = ATTACK_TIME;
       if (!target) return;
-      const x = target.baseX + (Math.random() * 10 - 5);
-      const y = GROUND_Y - 56;
+      const tx = this.xOf(target);
+      const x = tx + (Math.random() * 8 - 4);
+      const y = GROUND_Y - 46;
       if (r.dodged) {
-        this.addText('Esquiva!', x, y, '#9fd7ff', 8);
+        this.addText('ESQUIVA', x, y, '#9fd7ff', 1);
         return;
       }
       target.hitT = HIT_TIME;
       const heroHit = target === this.hero;
+      if (!heroHit) this.slashes.push({ x: tx, y: GROUND_Y - 16, life: SLASH_TIME, crit: r.crit });
+      else this.burst(tx + 6, GROUND_Y - 16, '#9be06a', 4);
       if (r.crit) {
-        this.addText(`${r.amount}!`, x, y - 4, '#ffd23f', 12);
-        this.addText('CRÍTICO', x, y + 6, '#ff9f1c', 6);
-        this.burst(target.baseX, GROUND_Y - 18, '#ffd23f', 8);
+        this.addText(String(r.amount), x, y - 6, '#ffd23f', 2);
+        this.addText('CRÍTICO!', x, y + 6, '#ff9f1c', 1);
+        this.burst(tx, GROUND_Y - 18, '#ffd23f', 8);
       } else {
-        this.addText(String(r.amount), x, y, heroHit ? '#ff6b6b' : '#ffffff', 9);
+        this.addText(String(r.amount), x, y, heroHit ? '#ff6b6b' : '#f2ead8', 1);
       }
     });
     ev.on('combat:death', ({ entityId }) => {
@@ -131,62 +178,70 @@ export class Renderer {
       if (!v) return;
       v.dying = true;
       v.deathT = DEATH_TIME;
-      this.burst(v.baseX, GROUND_Y - 12, v === this.hero ? '#c7372f' : '#4fb04a', 18);
+      this.burst(this.xOf(v), GROUND_Y - 10, v === this.hero ? '#c7372f' : '#4fb04a', 16);
     });
     ev.on('rewards:granted', ({ gold, xp }) => {
-      this.addText(`+${gold} ouro`, ENEMY_X, GROUND_Y - 30, '#ffd23f', 7, 1.4);
-      this.addText(`+${xp} XP`, ENEMY_X, GROUND_Y - 20, '#7bd389', 7, 1.4);
+      this.feed.push({ gold, xp, life: REWARD_FEED_LIFE });
+      if (this.feed.length > 4) this.feed.shift();
     });
     ev.on('hero:levelUp', ({ level }) => {
-      this.addText(`NÍVEL ${level}!`, HERO_X, GROUND_Y - 58, '#7bd389', 10, 1.6);
-      this.burst(HERO_X, GROUND_Y - 20, '#7bd389', 16);
+      this.addText(`NÍVEL ${level}!`, this.heroX, GROUND_Y - 58, '#7bd389', 1, 1.6);
+      this.burst(this.heroX, GROUND_Y - 18, '#7bd389', 14);
     });
     ev.on('floor:cleared', ({ newFloor }) => {
-      this.banner = { text: `ANDAR ${newFloor}`, sub: 'Andar concluído!', life: 1.8, color: '#ffd23f' };
+      this.banner = { text: `ANDAR ${newFloor}`, sub: 'ANDAR CONCLUÍDO', life: 1.8, color: '#ffd23f' };
     });
     ev.on('hero:defeated', () => {
-      this.banner = { text: 'DERROTADO', sub: 'Retornando ao início do andar...', life: 2.4, color: '#ff6b6b' };
+      this.banner = { text: 'DERROTADO', sub: 'VOLTANDO AO INÍCIO DO ANDAR', life: 2.4, color: '#ff6b6b' };
     });
     ev.on('hero:revived', () => {
-      this.hero = this.makeVisual(this.engine.state.hero.combatant, HERO_X, 1);
+      this.hero = this.makeVisual(this.engine.state.hero.combatant, 1);
       this.enemy = null;
     });
   }
 
-  private addText(text: string, x: number, y: number, color: string, size: number, life = 0.9): void {
-    this.texts.push({ text, x, y, vy: -22, life, maxLife: life, color, size });
+  private addText(text: string, x: number, y: number, color: string, scale: number, life = 0.9): void {
+    this.texts.push({ text, x, y, vy: -20, life, maxLife: life, color, scale });
   }
 
   private burst(x: number, y: number, color: string, count: number): void {
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 20 + Math.random() * 50;
-      this.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 30, life: 0.5 + Math.random() * 0.4, color });
+      const speed = 18 + Math.random() * 44;
+      this.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 26, life: 0.45 + Math.random() * 0.35, color });
     }
+  }
+
+  private isWalking(): boolean {
+    const phase = this.engine.state.combat.phase;
+    return (phase === 'spawning' || phase === 'victory') && !this.hero.dying && this.hero.spawnT <= 0;
   }
 
   /** `dt` is real seconds already multiplied by the game speed. */
   render(dt: number): void {
     this.time += dt;
-    this.updateVisuals(dt);
+    this.update(dt);
     const ctx = this.ctx;
-    ctx.setTransform(PIXEL_RATIO, 0, 0, PIXEL_RATIO, 0, 0);
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(this.scale * dpr, 0, 0, this.scale * dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(this.background, 0, 0);
-    this.drawTorch(48, 64);
-    this.drawTorch(272, 64);
 
-    const heroC = this.engine.state.hero.combatant;
-    this.drawEntity(this.hero, heroC);
-    const enemyC = this.engine.state.combat.enemy;
-    if (this.enemy && enemyC) this.drawEntity(this.enemy, enemyC);
-
+    this.drawBackdrop();
+    const state = this.engine.state;
+    this.drawEntity(this.hero);
+    if (this.enemy && state.combat.enemy) this.drawEntity(this.enemy);
+    this.drawSlashes();
     this.drawParticles();
     this.drawTexts();
+    drawCombatHud(ctx, state, this.width, VIEW_HEIGHT, this.feed);
     this.drawBanner();
   }
 
-  private updateVisuals(dt: number): void {
+  private update(dt: number): void {
+    if (this.isWalking()) {
+      this.scroll += WALK_SPEED * dt;
+      this.walkTime += dt;
+    }
     for (const v of [this.hero, this.enemy]) {
       if (!v) continue;
       v.attackT = Math.max(0, v.attackT - dt);
@@ -204,97 +259,111 @@ export class Renderer {
     for (const p of this.particles) {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      p.vy += 160 * dt;
+      p.vy += 150 * dt;
       p.life -= dt;
     }
-    this.particles = this.particles.filter((p) => p.life > 0 && p.y < GROUND_Y + 4);
+    this.particles = this.particles.filter((p) => p.life > 0 && p.y < GROUND_Y + 3);
+    for (const s of this.slashes) s.life -= dt;
+    this.slashes = this.slashes.filter((s) => s.life > 0);
+    for (const f of this.feed) f.life -= dt;
+    this.feed = this.feed.filter((f) => f.life > 0);
     if (this.banner) {
       this.banner.life -= dt;
       if (this.banner.life <= 0) this.banner = null;
     }
   }
 
-  private drawEntity(v: Visual, c: Combatant): void {
+  private drawBackdrop(): void {
     const ctx = this.ctx;
-    const sheet = getSprite(v.sprite);
-    const w = sheet.width * SPRITE_SCALE;
-    const h = sheet.height * SPRITE_SCALE;
-
-    let x = v.baseX;
-    let alpha = 1;
-    // Lunge towards the opponent while attacking.
-    if (v.attackT > 0) x += Math.sin((1 - v.attackT / ATTACK_TIME) * Math.PI) * 14 * v.facing;
-    // Recoil when hit.
-    if (v.hitT > 0) x -= (v.hitT / HIT_TIME) * 3 * v.facing;
-    // Slide in from outside when spawning (enemies) / fade in (hero).
-    if (v.spawnT > 0) {
-      const k = v.spawnT / SPAWN_TIME;
-      if (v.facing === -1) x += k * 80;
-      alpha = 1 - k;
+    const offset = Math.floor(this.scroll) % BACKDROP_TILE_WIDTH;
+    for (let x = -offset; x < this.width; x += BACKDROP_TILE_WIDTH) {
+      ctx.drawImage(this.backdrop, x, 0);
+      for (const tx of TORCH_POSITIONS) this.drawFlame(x + tx, 29);
     }
-    if (v.dying) alpha = v.deathT / DEATH_TIME;
-
-    const bob = v.dying ? 0 : Math.round(Math.sin(this.time * 4 + (v.facing === 1 ? 0 : 1.7)) * 1);
-    const sinkY = v.dying ? (1 - v.deathT / DEATH_TIME) * 6 : 0;
-    const drawX = Math.round(x - w / 2);
-    const drawY = Math.round(GROUND_Y - h + bob + sinkY + 2);
-
-    // Shadow
-    ctx.globalAlpha = 0.35 * alpha;
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.ellipse(Math.round(x), GROUND_Y + 2, w * 0.38, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.globalAlpha = alpha;
-    const img = v.hitT > HIT_TIME * 0.4 ? sheet.flash : sheet.normal;
-    ctx.drawImage(img, drawX, drawY, w, h);
-    ctx.globalAlpha = 1;
-
-    if (!v.dying && v.spawnT <= 0) this.drawHealthBar(Math.round(v.baseX), drawY - 8, c);
   }
 
-  private drawHealthBar(cx: number, y: number, c: Combatant): void {
+  private drawFlame(x: number, y: number): void {
+    if (x < -40 || x > this.width + 40) return;
     const ctx = this.ctx;
-    const width = 34;
-    const ratio = Math.max(0, Math.min(1, c.hp / Math.max(1, c.stats.maxHp)));
-    const x = cx - width / 2;
-    ctx.fillStyle = '#120c16';
-    ctx.fillRect(x - 1, y - 1, width + 2, 5);
-    ctx.fillStyle = '#3b2a35';
-    ctx.fillRect(x, y, width, 3);
-    ctx.fillStyle = ratio > 0.5 ? '#5bd15b' : ratio > 0.25 ? '#e8c547' : '#e2453c';
-    ctx.fillRect(x, y, Math.round(width * ratio), 3);
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.fillRect(x, y, Math.round(width * ratio), 1);
-
-    ctx.font = '5px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#d8cfe0';
-    ctx.fillText(c.name, cx, y - 3);
-  }
-
-  private drawTorch(x: number, y: number): void {
-    const ctx = this.ctx;
-    const flicker = 0.85 + Math.sin(this.time * 13 + x) * 0.08 + Math.sin(this.time * 7.3 + x * 2) * 0.07;
-    const glow = ctx.createRadialGradient(x, y - 4, 2, x, y - 4, 46 * flicker);
-    glow.addColorStop(0, 'rgba(255,170,70,0.35)');
+    const flicker = 0.85 + Math.sin(this.time * 13 + x * 0.3) * 0.08 + Math.sin(this.time * 7.3 + x) * 0.07;
+    const glow = ctx.createRadialGradient(x, y - 3, 1, x, y - 3, 34 * flicker);
+    glow.addColorStop(0, 'rgba(255,170,70,0.32)');
     glow.addColorStop(1, 'rgba(255,120,40,0)');
     ctx.fillStyle = glow;
-    ctx.fillRect(x - 50, y - 54, 100, 100);
-    // Bracket
-    ctx.fillStyle = '#3a2a1e';
-    ctx.fillRect(x - 1, y, 3, 10);
-    ctx.fillStyle = '#5b4030';
-    ctx.fillRect(x - 3, y, 7, 2);
-    // Flame
-    const fh = Math.round(5 + flicker * 3);
+    ctx.fillRect(x - 36, y - 38, 72, 72);
+    const fh = Math.round(4 + flicker * 3);
     ctx.fillStyle = '#ff7a1a';
     ctx.fillRect(x - 2, y - fh, 5, fh);
     ctx.fillStyle = '#ffd23f';
     ctx.fillRect(x - 1, y - fh + 2, 3, fh - 2);
     ctx.fillStyle = '#fff3c4';
-    ctx.fillRect(x, y - 3, 1, 2);
+    ctx.fillRect(x, y - 2, 1, 1);
+  }
+
+  private spriteFor(v: Visual): SpriteSheet {
+    if (v.side === 'hero') {
+      const frame: AnimationFrame = this.isWalking() && Math.floor(this.walkTime / 0.16) % 2 === 1 ? 'walk' : 'idle';
+      return getCharacterSprite(heroAppearance(this.engine.state.hero), frame);
+    }
+    return getSprite(this.engine.state.combat.enemy?.sprite ?? 'green_slime');
+  }
+
+  private drawEntity(v: Visual): void {
+    const ctx = this.ctx;
+    const sheet = this.spriteFor(v);
+    const w = sheet.width * SPRITE_SCALE;
+    let h = sheet.height * SPRITE_SCALE;
+    let x = this.xOf(v);
+    let alpha = 1;
+
+    if (v.attackT > 0) x += Math.sin((1 - v.attackT / ATTACK_TIME) * Math.PI) * 14 * v.facing;
+    if (v.hitT > 0) x -= (v.hitT / HIT_TIME) * 3 * v.facing;
+    if (v.spawnT > 0) {
+      const k = v.spawnT / SPAWN_TIME;
+      if (v.side === 'enemy') x += k * 70;
+      alpha = 1 - k;
+    }
+    if (v.dying) alpha = v.deathT / DEATH_TIME;
+
+    let bob = 0;
+    if (!v.dying) {
+      if (v.side === 'enemy') {
+        // Slimes squash rhythmically instead of bobbing.
+        h += Math.round(Math.sin(this.time * 5) * 1.5) * 2;
+      } else if (this.isWalking()) {
+        bob = Math.floor(this.walkTime / 0.16) % 2 === 0 ? 0 : -1;
+      } else {
+        bob = Math.round(Math.sin(this.time * 3.5)) * 0.5 > 0 ? -1 : 0;
+      }
+    }
+    const sinkY = v.dying ? (1 - v.deathT / DEATH_TIME) * 6 : 0;
+    const drawX = Math.round(x - w / 2);
+    const drawY = Math.round(GROUND_Y - h + bob + sinkY + 1);
+
+    ctx.globalAlpha = 0.35 * alpha;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(Math.round(x - w * 0.32), GROUND_Y, Math.round(w * 0.64), 2);
+    ctx.globalAlpha = alpha;
+    const img = v.hitT > HIT_TIME * 0.4 ? sheet.flash : sheet.normal;
+    ctx.drawImage(img, drawX, drawY, w, h);
+    ctx.globalAlpha = 1;
+  }
+
+  private drawSlashes(): void {
+    const ctx = this.ctx;
+    for (const s of this.slashes) {
+      const k = 1 - s.life / SLASH_TIME;
+      const len = s.crit ? 9 : 6;
+      ctx.globalAlpha = 1 - k * 0.6;
+      ctx.fillStyle = s.crit ? '#ffd23f' : '#f2ead8';
+      // Diagonal pixel arc that sweeps downwards.
+      for (let i = -len; i <= len; i++) {
+        const px = Math.round(s.x + i - 2 + k * 4);
+        const py = Math.round(s.y - i + Math.abs(i) * 0.35 * (s.crit ? 1 : 0.6));
+        ctx.fillRect(px, py, 2, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
   }
 
   private drawParticles(): void {
@@ -302,23 +371,20 @@ export class Renderer {
     for (const p of this.particles) {
       ctx.globalAlpha = Math.min(1, p.life * 2);
       ctx.fillStyle = p.color;
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2);
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
     }
     ctx.globalAlpha = 1;
   }
 
   private drawTexts(): void {
-    const ctx = this.ctx;
-    ctx.textAlign = 'center';
     for (const t of this.texts) {
-      ctx.globalAlpha = Math.min(1, (t.life / t.maxLife) * 2);
-      ctx.font = `bold ${t.size}px monospace`;
-      ctx.fillStyle = '#120c16';
-      ctx.fillText(t.text, t.x + 0.6, t.y + 0.6);
-      ctx.fillStyle = t.color;
-      ctx.fillText(t.text, t.x, t.y);
+      drawText(this.ctx, t.text, t.x, t.y, {
+        align: 'center',
+        color: t.color,
+        scale: t.scale,
+        alpha: Math.min(1, (t.life / t.maxLife) * 2),
+      });
     }
-    ctx.globalAlpha = 1;
   }
 
   private drawBanner(): void {
@@ -326,19 +392,12 @@ export class Renderer {
     const ctx = this.ctx;
     const b = this.banner;
     const alpha = Math.min(1, b.life * 2);
-    ctx.globalAlpha = alpha * 0.6;
+    const cx = this.width / 2;
+    ctx.globalAlpha = alpha * 0.7;
     ctx.fillStyle = '#0b0710';
-    ctx.fillRect(0, 34, VIEW_WIDTH, 30);
-    ctx.globalAlpha = alpha;
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 14px monospace';
-    ctx.fillStyle = '#120c16';
-    ctx.fillText(b.text, VIEW_WIDTH / 2 + 1, 52 + 1);
-    ctx.fillStyle = b.color;
-    ctx.fillText(b.text, VIEW_WIDTH / 2, 52);
-    ctx.font = '6px monospace';
-    ctx.fillStyle = '#d8cfe0';
-    ctx.fillText(b.sub, VIEW_WIDTH / 2, 60);
+    ctx.fillRect(0, 32, this.width, 22);
     ctx.globalAlpha = 1;
+    drawText(ctx, b.text, cx, 35, { align: 'center', color: b.color, scale: 2, alpha });
+    drawText(ctx, b.sub, cx, 47, { align: 'center', color: '#d8cfe0', alpha });
   }
 }
