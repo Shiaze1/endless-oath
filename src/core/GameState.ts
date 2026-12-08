@@ -1,0 +1,41 @@
+import type { Combatant } from '../combat/CombatTypes';
+import type { ClassId } from '../classes/ClassTypes';
+import type { DungeonState } from '../dungeon/Dungeon';
+import type { Wallet } from '../economy/Wallet';
+
+export type RunPhase = 'spawning' | 'fighting' | 'victory' | 'defeat';
+
+export interface HeroState {
+  classId: ClassId;
+  level: number;
+  xp: number;
+  combatant: Combatant;
+}
+
+export interface CombatState {
+  phase: RunPhase;
+  /** Seconds remaining in the current non-fighting phase. */
+  phaseTimer: number;
+  enemy: Combatant | null;
+}
+
+export interface Statistics {
+  enemiesDefeated: number;
+  deaths: number;
+  totalGoldEarned: number;
+  totalXpEarned: number;
+  playTimeSeconds: number;
+}
+
+/** Single typed source of truth. Mutated only by engine systems. */
+export interface GameState {
+  version: number;
+  hero: HeroState;
+  wallet: Wallet;
+  dungeon: DungeonState;
+  combat: CombatState;
+  statistics: Statistics;
+  rngState: number;
+}
+
+export const GAME_STATE_VERSION = 1;
