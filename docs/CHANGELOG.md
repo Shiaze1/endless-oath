@@ -3,6 +3,17 @@
 ## [Não lançado]
 
 ### Adicionado
+- **Contas de jogador:**
+  - "Entrar" e "Criar conta" com apelido e senha na primeira visita ou em Configurações → Conta;
+  - quem prefere pode jogar sem conta;
+  - ao criar a conta, o progresso do navegador vira o progresso da conta;
+  - o save sincroniza com o servidor a cada 30 s e ao sair.
+- **Painel do administrador** em `/admin`:
+  - lista todos os jogadores, com busca e ordenação;
+  - edita conta, progresso, atributos, masmorra e estatísticas, ou o save inteiro em JSON;
+  - "Redefinir progresso" e "Excluir jogador" pedem a senha de redefinição, separada da senha do painel;
+  - o jogo do jogador adota a edição e avisa.
+- Servidor no mesmo Worker: API `/api/*`, Durable Object com SQLite, senhas com PBKDF2 e sessões com hash. Exige os segredos `ADMIN_PASSWORD` e `RESET_PASSWORD` (ver `docs/DEPLOY.md`).
 - **Tiros e golpes saindo dos personagens:**
   - a Nyra dispara a flecha do arco no quadro em que a corda solta;
   - o Dárion lança uma onda de corte dourada no arco da espada;

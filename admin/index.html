@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Endless Oath — Painel do administrador</title>
+  </head>
+  <body>
+    <main id="admin" class="adm">
+      <header class="adm-top">
+        <h1>Endless Oath <span>Painel do administrador</span></h1>
+        <div class="adm-top-actions" data-when="in" hidden>
+          <span class="adm-count" data-count></span>
+          <button type="button" data-logout>Sair</button>
+        </div>
+      </header>
+
+      <section class="adm-login" data-when="out">
+        <form data-login class="adm-card">
+          <h2>Entrar no painel</h2>
+          <label>Senha de administrador<input type="password" name="password" autocomplete="current-password" required /></label>
+          <p class="adm-error" role="alert" data-login-error></p>
+          <button type="submit" class="primary">Entrar</button>
+        </form>
+      </section>
+
+      <section class="adm-body" data-when="in" hidden>
+        <div class="adm-list adm-card">
+          <div class="adm-tools">
+            <input type="search" placeholder="Buscar apelido ou id" data-search aria-label="Buscar jogador" />
+            <button type="button" data-refresh>Atualizar</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="username">Apelido</th>
+                  <th data-sort="level">Nível</th>
+                  <th data-sort="highestFloor">Andar / recorde</th>
+                  <th data-sort="gold">Ouro</th>
+                  <th data-sort="enemiesDefeated">Abates</th>
+                  <th data-sort="deaths">Mortes</th>
+                  <th data-sort="playTimeSeconds">Tempo</th>
+                  <th data-sort="lastSeenAt">Visto por último</th>
+                </tr>
+              </thead>
+              <tbody data-rows></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adm-detail adm-card" data-detail hidden></div>
+      </section>
+
+      <dialog class="adm-dialog" data-danger>
+        <form method="dialog" data-danger-form>
+          <h2 data-danger-title></h2>
+          <p data-danger-text></p>
+          <label>Senha de redefinição<input type="password" name="resetPassword" autocomplete="off" required /></label>
+          <p class="adm-error" role="alert" data-danger-error></p>
+          <div class="adm-row">
+            <button type="button" data-danger-cancel>Cancelar</button>
+            <button type="submit" class="danger" data-danger-confirm>Confirmar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="/src/admin/main.ts"></script>
+  </body>
+</html>

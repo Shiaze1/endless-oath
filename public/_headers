@@ -9,6 +9,12 @@
 # Pacotes gerados pelo Vite têm hash no nome: cache longo e imutável.
 /assets/index-*
   Cache-Control: public, max-age=31536000, immutable
+/assets/main-*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/admin-*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/client-*
+  Cache-Control: public, max-age=31536000, immutable
 
 # Imagens do jogo (sem hash no nome): cache de 1 dia, revalidado depois.
 /assets/ui/*
@@ -22,3 +28,6 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

@@ -1830,3 +1830,128 @@ body {font-size:13px; background:#09080c;}
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------ Online account */
+.ed-account-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #07050add;
+}
+
+.ed-account-card {
+  display: grid;
+  gap: 10px;
+  width: min(380px, 100%);
+  padding: 20px 22px;
+  color: var(--ink);
+  background: linear-gradient(#211a22, #120e14);
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 30px #000c, inset 0 0 0 1px #00000080;
+}
+
+.ed-account-card > strong {
+  font-family: var(--title);
+  font-size: 19px;
+  color: var(--gold);
+  text-align: center;
+}
+
+.ed-account-lead,
+.ed-account-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ed-account-note {
+  font-size: 12px;
+}
+
+.ed-account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--edge-dark);
+}
+
+.ed-account-tabs button {
+  cursor: pointer;
+  padding: 8px;
+  font-family: var(--title);
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.ed-account-tabs button[aria-selected='true'] {
+  color: var(--gold-hi);
+  border-bottom-color: var(--crimson-hi);
+}
+
+.ed-account-card label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ed-account-card label[hidden],
+.ed-account-card [hidden] {
+  display: none;
+}
+
+.ed-account-card input {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: #0d0a0f;
+  border: 1px solid var(--edge-dark);
+  border-radius: var(--radius);
+}
+
+.ed-account-card input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.ed-account-error {
+  min-height: 1em;
+  margin: 0;
+  font-size: 13px;
+  color: var(--crimson-hi);
+}
+
+.ed-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.opt-btn.primary {
+  background: linear-gradient(#7e202c, #320e18);
+  border-color: var(--crimson-hi);
+  color: #fff0cc;
+}
+
+.ed-notice {
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  z-index: 70;
+  transform: translateX(-50%);
+  max-width: min(520px, 92vw);
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--ink);
+  background: linear-gradient(#2a1f26, #150f15);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 24px #000b;
+  cursor: pointer;
+}

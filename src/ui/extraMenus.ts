@@ -9,6 +9,7 @@ export interface SettingsHooks {
   ambient?: { levels: ReadonlyArray<{ id: string; label: string }>; get(): string; set(id: string): void };
   compact?: { get(): boolean; set(on: boolean): void };
   save?: { status(): string; saveNow(): void; reset(): void };
+  account?: { status(): string; signedIn(): boolean; open(): void; signOut(): void };
 }
 export const settingsHooks: SettingsHooks = {};
 
@@ -96,6 +97,10 @@ function buildSettings(): MenuView {
     <h3>Interface</h3>
     <div class="opt-row"><button type="button" class="opt-btn" data-compact-opt aria-pressed="false">Modo compacto</button></div>
     <p class="note">O modo compacto mostra só a área de combate, a barra de recursos e os menus.</p>
+    <h3>Conta</h3>
+    <p class="ed-muted" data-bind="account"></p>
+    <div class="opt-row"><button type="button" class="opt-btn" data-account-open>Entrar ou criar conta</button><button type="button" class="opt-btn" data-account-out hidden>Sair da conta</button></div>
+    <p class="note">Com conta, o progresso também fica salvo no servidor e pode ser jogado em outro aparelho.</p>
     <h3>Save local</h3>
     <p class="ed-muted" data-bind="save"></p>
     <div class="opt-row"><button type="button" class="opt-btn" data-save-now ${settingsHooks.save ? '' : 'disabled'}>Salvar agora</button><button type="button" class="opt-btn danger" data-save-reset ${settingsHooks.save ? '' : 'disabled'}>Apagar save e recomeçar</button></div>
@@ -119,9 +124,19 @@ function buildSettings(): MenuView {
   }
   const compactBtn = el.querySelector<HTMLButtonElement>('[data-compact-opt]');
   compactBtn?.addEventListener('click', () => settingsHooks.compact?.set(!settingsHooks.compact.get()));
+  const accountOpen = el.querySelector<HTMLButtonElement>('[data-account-open]');
+  const accountOut = el.querySelector<HTMLButtonElement>('[data-account-out]');
+  if (!settingsHooks.account) accountOpen?.setAttribute('disabled', '');
+  accountOpen?.addEventListener('click', () => settingsHooks.account?.open());
+  accountOut?.addEventListener('click', () => {
+    if (window.confirm('Sair da conta? O progresso continua neste navegador, mas deixa de ser enviado ao servidor.')) settingsHooks.account?.signOut();
+  });
   el.querySelector('[data-save-now]')?.addEventListener('click', () => settingsHooks.save?.saveNow());
   el.querySelector('[data-save-reset]')?.addEventListener('click', () => {
-    if (window.confirm('Apagar o save local e recomeçar do andar 1? Esta ação não pode ser desfeita.')) settingsHooks.save?.reset();
+    const text = settingsHooks.account?.signedIn()
+      ? 'Apagar o progresso e recomeçar do andar 1? Isso vale também para a sua conta no servidor e não pode ser desfeito.'
+      : 'Apagar o save local e recomeçar do andar 1? Esta ação não pode ser desfeita.';
+    if (window.confirm(text)) settingsHooks.save?.reset();
   });
   const b = new Bindings(el);
   return {
@@ -129,6 +144,10 @@ function buildSettings(): MenuView {
     update() {
       compactBtn?.setAttribute('aria-pressed', String(settingsHooks.compact?.get() ?? false));
       b.text('save', settingsHooks.save?.status() ?? 'Save local indisponível.');
+      b.text('account', settingsHooks.account?.status() ?? 'Contas indisponíveis.');
+      const signed = settingsHooks.account?.signedIn() ?? false;
+      if (accountOpen) accountOpen.hidden = signed;
+      if (accountOut) accountOut.hidden = !signed;
     },
   };
 }

@@ -10,6 +10,11 @@ import { CharacterSheetLibrary } from './characters/sheets/CharacterSheetLibrary
 import { Renderer } from './rendering/Renderer';
 import { formatDuration, offlineSeconds, runOffline, type OfflineSummary } from './save/offline';
 import { browserStorage, SaveManager, type SaveSettings } from './save/SaveManager';
+import { migrateState } from './save/migrations';
+import { validateGameState } from './save/validateState';
+import { GUEST_KEY, NOTICE_KEY, OnlineSync, resolveAtBoot } from './online/client';
+import type { ServerSave } from './online/protocol';
+import { openAccountDialog, showNotice } from './ui/accountDialog';
 import { EXTRA_MENUS, offlineReport, settingsHooks } from './ui/extraMenus';
 import { characterHooks } from './ui/menus';
 import type { EnvironmentSnapshot } from './ui/hud/HudViewModel';
@@ -53,6 +58,38 @@ function restoreSettings(settings: SaveSettings, storage: Storage | null): void 
   }
 }
 
+function readRaw(storage: { getItem(k: string): string | null } | null, key: string): string | null {
+  try {
+    return storage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function writeFlagRaw(storage: { setItem(k: string, v: string): void } | null, key: string, value: string): void {
+  try {
+    storage?.setItem(key, value);
+  } catch {
+    // storage blocked
+  }
+}
+
+function readNotice(storage: { getItem(k: string): string | null; removeItem(k: string): void } | null): string | null {
+  const n = readRaw(storage, NOTICE_KEY);
+  if (n) {
+    try {
+      storage?.removeItem(NOTICE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+  return n;
+}
+
+function writeNotice(storage: { setItem(k: string, v: string): void } | null, text: string): void {
+  writeFlagRaw(storage, NOTICE_KEY, text);
+}
+
 /** Runs the offline catch-up before the UI exists, with a small progress overlay. */
 async function catchUp(engine: GameEngine, seconds: number): Promise<OfflineSummary> {
   const overlay = document.createElement('div');
@@ -83,10 +120,28 @@ async function bootstrap(): Promise<void> {
   const loaded = saves.load();
   if (loaded.notes.length) console.warn('[save]', loaded.notes.join(' '));
   restoreSettings(loaded.settings, storage as Storage | null);
-  const state: GameState = loaded.state ?? createInitialState();
+  let state: GameState = loaded.state ?? createInitialState();
+  let savedAt = loaded.savedAt;
+
+  // ---- Online account: the server save wins after an admin change or when another device saved later.
+  const boot = await resolveAtBoot(storage, loaded.savedAt);
+  const notices: string[] = [];
+  const pendingNotice = readNotice(storage);
+  if (pendingNotice) notices.push(pendingNotice);
+  if (boot.adopt) {
+    const migrated = migrateState(boot.adopt.state);
+    if (validateGameState(migrated.state).length === 0) {
+      state = migrated.state as GameState;
+      savedAt = boot.adopt.savedAt;
+      restoreSettings(boot.adopt.settings, storage as Storage | null);
+      if (boot.reason === 'admin') notices.push('Seu progresso foi atualizado pelo administrador.');
+    }
+  }
+  if (boot.state === 'expired') notices.push('Sua sessão expirou. Entre de novo em Configurações → Conta (o progresso continua salvo neste navegador).');
+
   const engine = new GameEngine(state);
   let summary: OfflineSummary | null = null;
-  const away = offlineSeconds(loaded.savedAt, Date.now());
+  const away = offlineSeconds(savedAt, Date.now());
   if (away > 0) summary = await catchUp(engine, away);
 
   let quality = initialQuality();
@@ -143,10 +198,25 @@ async function bootstrap(): Promise<void> {
   // ---- Autosave: periodic, on milestones (throttled) and when the page is hidden or closed.
   let savingDisabled = false;
   let lastEventSave = 0;
-  const saveNow = (): void => {
+  const currentSettings = (): SaveSettings => ({ ambientQuality: quality, compact: root.classList.contains('compact') });
+  /** Writes a server save locally and restarts the page on it. */
+  const adoptAndReload = (save: ServerSave, notice: string): void => {
+    savingDisabled = true;
+    saves.save(save.state, save.settings);
+    sync.adopted(save);
+    writeNotice(storage, notice);
+    window.location.reload();
+  };
+  const sync = new OnlineSync(storage, boot.state, __APP_VERSION__, {
+    onAdminChanged: (save) => adoptAndReload(save, 'Seu progresso foi atualizado pelo administrador.'),
+    onExpired: () => showNotice('Sua sessão expirou. Entre de novo em Configurações → Conta. O progresso continua salvo neste navegador.'),
+  });
+  if (boot.adopt) sync.adopted(boot.adopt);
+  const saveNow = (force = false): void => {
     if (savingDisabled) return;
-    const result = saves.save(engine.state, { ambientQuality: quality, compact: root.classList.contains('compact') });
+    const result = saves.save(engine.state, currentSettings());
     if (!result.ok) console.warn('[save]', result.error);
+    void sync.push(engine.state, currentSettings(), force);
   };
   const saveSoon = (): void => {
     const now = Date.now();
@@ -158,23 +228,58 @@ async function bootstrap(): Promise<void> {
   saveNow();
   engine.events.on('floor:cleared', saveSoon);
   engine.events.on('hero:levelUp', saveSoon);
-  window.setInterval(saveNow, AUTOSAVE_SECONDS * 1000);
-  window.addEventListener('pagehide', saveNow);
+  window.setInterval(() => saveNow(), AUTOSAVE_SECONDS * 1000);
+  window.addEventListener('pagehide', () => saveNow(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') saveNow();
+    if (document.visibilityState === 'hidden') saveNow(true);
   });
-  characterHooks.onAttributesChanged = saveNow;
+  characterHooks.onAttributesChanged = () => saveNow(true);
   if (saves.available) {
     settingsHooks.save = {
       status: () => saves.status(),
-      saveNow,
+      saveNow: () => saveNow(true),
       reset: () => {
         savingDisabled = true;
         saves.clear();
-        window.location.reload();
+        // Signed in: the fresh game is sent on the next load, so the account restarts too.
+        const fresh = createInitialState();
+        if (sync.account()) void sync.push(fresh, currentSettings(), true).finally(() => window.location.reload());
+        else window.location.reload();
       },
     };
   }
+
+  const openAccount = (welcome: boolean): void =>
+    openAccountDialog({
+      welcome,
+      localSave: () => ({ state: engine.state, settings: currentSettings(), gameVersion: __APP_VERSION__ }),
+      onGuest: () => writeFlagRaw(storage, GUEST_KEY, '1'),
+      onSuccess: (auth, mode) => {
+        sync.signIn(auth);
+        if (mode === 'login' && auth.save) {
+          adoptAndReload(auth.save, `Bem-vindo de volta, ${auth.player.username}! Progresso da conta carregado.`);
+          return;
+        }
+        // New account (or one without a save yet): this browser's progress becomes the account's.
+        if (!auth.save) void sync.push(engine.state, currentSettings(), true);
+        showNotice(mode === 'register' ? `Conta criada: ${auth.player.username}. Seu progresso agora fica salvo no servidor.` : `Conectado como ${auth.player.username}.`);
+      },
+    });
+  settingsHooks.account = {
+    status: () => {
+      const a = sync.account();
+      if (!a) return sync.state === 'expired' ? 'Sessão expirada: entre de novo.' : 'Sem conta: o progresso fica só neste navegador.';
+      const link = sync.state === 'offline' ? ' (sem conexão: sincroniza quando o servidor voltar)' : '';
+      return `Conectado como ${a.username}${link}.`;
+    },
+    signedIn: () => !!sync.account(),
+    open: () => openAccount(false),
+    signOut: () => {
+      void sync.signOut();
+    },
+  };
+  for (const n of notices) showNotice(n);
+  if (boot.state === 'guest' && readRaw(storage, GUEST_KEY) !== '1') openAccount(true);
 
   const tooltip = new Tooltip(root, required(root, '[data-tooltip]'));
   const menus = new MenuSystem(root, engine, tooltip, EXTRA_MENUS);

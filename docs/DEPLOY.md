@@ -9,9 +9,44 @@
 > 1. Libere o repositório no app "Cloudflare Workers and Pages", em GitHub → Settings → Applications.
 > 2. Se não bastar, desconecte e conecte o repositório de novo no Cloudflare.
 >
-> A seção sobre Pages abaixo continua valendo como alternativa.
+> A seção sobre Pages abaixo é histórica: o Pages só serve os arquivos estáticos, sem as contas nem o painel.
 
-O jogo é um site estático (Vite → `dist/`), sem backend nesta fase. O save fica no navegador do jogador (localStorage). Ranking, contas e sincronização só chegam na Fase 7 (Workers/D1).
+## Contas de jogador e painel do administrador
+
+O mesmo Worker serve o jogo e a API em `/api/*` (`server/index.ts`). Contas, sessões e saves ficam num Durable Object `GameStore` com SQLite. Ele é criado sozinho no primeiro deploy pela migração `v1` do `wrangler.jsonc`, sem banco para configurar.
+
+**Antes de usar o painel, crie as duas senhas** no Cloudflare: **Workers & Pages** → `endless-oath` → **Settings** → **Variables and Secrets** → **Add** → tipo **Secret**:
+
+| Nome | Para quê |
+|---|---|
+| `ADMIN_PASSWORD` | entrar no painel em `/admin` |
+| `RESET_PASSWORD` | confirmar "Redefinir progresso" e "Excluir jogador" (pedida a cada vez) |
+
+- Use senhas longas e diferentes entre si.
+- Sem elas, o painel responde "não configurado" (503), e o jogo e as contas de jogador funcionam normalmente.
+- Também dá para criar pela linha de comando: `npx wrangler secret put ADMIN_PASSWORD`.
+- Nunca coloque as senhas no repositório.
+
+**O que o painel faz:**
+- lista todos os jogadores, com busca e ordenação;
+- edita apelido, senha do jogador, nível, XP, ouro, vida, pontos e atributos, andar, recorde e estatísticas;
+- edita o save inteiro em JSON, validado pelo servidor;
+- redefine o progresso ou exclui a conta, com a senha de redefinição.
+
+O jogo do jogador recebe a edição na próxima sincronização (até 30 s com o jogo aberto) ou ao abrir de novo, e mostra um aviso.
+
+**Segurança:**
+- senhas de jogador com PBKDF2-SHA256 (20 000 iterações, ajustado ao limite de CPU do plano gratuito);
+- sessões com token aleatório, das quais só o hash é guardado: 60 dias para jogador, 12 h para o painel;
+- limite de tentativas de login por IP.
+
+**Testar localmente:**
+1. Crie `.dev.vars` (fora do Git) com `ADMIN_PASSWORD=...` e `RESET_PASSWORD=...`.
+2. Rode `npm run build`.
+3. Rode `npx wrangler dev`.
+4. Abra `http://127.0.0.1:8787/` (jogo) e `http://127.0.0.1:8787/admin` (painel).
+
+Com `npm run dev`, o Vite repassa `/api` para o `wrangler dev` na porta 8787.
 
 ## Configuração do projeto no Cloudflare Pages
 
@@ -68,4 +103,5 @@ Requer login (`npx wrangler login`) ou um token de API com permissão "Cloudflar
 - [ ] `npm run build` passou
 - [ ] Abrir a URL publicada: jogo carrega, combate roda, menus abrem, rodapé mostra "Salvo agora"
 - [ ] Recarregar a página: o progresso continua
+- [ ] Criar uma conta no jogo; ela aparece em `/admin`
 - [ ] Testar no celular (vertical e deitado)

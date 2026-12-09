@@ -1,12 +1,22 @@
-// Cloudflare Workers (static assets). Used by the dashboard's deploy command `npx wrangler deploy`.
-// - dist/ is produced by `npm run build`; dist/_headers (from public/) keeps the CSP and cache rules.
-// - Missing files answer 404 instead of the page, so a missing sprite falls back cleanly
-//   (the game draws the procedural character) and shows up in the browser's network log.
+// Cloudflare Worker: the game and the admin panel as static assets, plus the /api of the
+// online accounts. Used by the dashboard's deploy command `npx wrangler deploy`.
+// - dist/ is produced by `npm run build` (game at /, panel at /admin); dist/_headers keeps the CSP.
+// - Missing files answer 404 (a missing sprite falls back to the procedural character).
+// - Accounts and saves live in the "GameStore" Durable Object (SQLite): created by the deploy,
+//   nothing to set up in the dashboard except the two secrets ADMIN_PASSWORD and RESET_PASSWORD.
 {
   "name": "endless-oath",
+  "main": "server/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "none"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "GAME", "class_name": "GameStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameStore"] }],
+  "observability": { "enabled": true }
 }

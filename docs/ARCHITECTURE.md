@@ -106,9 +106,27 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 - **Progresso offline** (`offline.ts`) roda antes de a interface existir, no mesmo `GameEngine.step`, então o renderer não recebe uma enxurrada de eventos.
 - Preferências (qualidade, modo compacto) seguem nas chaves próprias; o envelope guarda uma cópia que só é restaurada se o navegador as perder.
 
-## 10. Backend Cloudflare (Fase 7)
+## 10. Backend Cloudflare (Fase 7, parcial)
 
-Workers (API), D1 (usuários, progresso, rankings, histórico), R2 (assets). O servidor valida operações sensíveis; não confiar em ouro, XP, recompensas ou equipamentos enviados pelo cliente; não expor segredos; rankings com dados validados.
+**Estrutura**
+- `server/index.ts`: o Worker repassa `/api/*` a um único Durable Object (`GameStore`, nome `global`) com SQLite. O resto vem dos assets estáticos.
+- `server/service.ts` (`GameService`): toda a regra; não depende do Cloudflare e é testado em `tests/online.test.ts` com um repositório em memória.
+- `server/sqlRepo.ts`: as tabelas `players` (conta, hash da senha, save, colunas de resumo para a lista) e `sessions` (hash do token).
+- `src/online/protocol.ts`: regras e tipos compartilhados por cliente e servidor.
+
+**Rotas**
+- Jogador: `POST /api/auth/register|login|logout`, `GET /api/me`, `PUT /api/save`.
+- Administrador: `POST /api/admin/login`, `GET /api/admin/players?q=`, `GET|PUT /api/admin/players/:id`, `POST /api/admin/players/:id/reset|delete`. Reset e delete exigem o `RESET_PASSWORD` no corpo.
+
+**Sincronização** (`src/online/client.ts`)
+- O jogo continua local-first e envia o save a cada 30 s, ao salvar à força e ao sair.
+- Cada edição do administrador incrementa `adminRevision`. Um envio com revisão antiga recebe 409 `admin-changed` com o save do servidor, e o jogo adota esse save e recarrega.
+- Ao abrir, o jogo adota o save do servidor se a revisão do administrador mudou ou se o do servidor é mais novo.
+- O servidor migra e valida todo save recebido (`validateGameState`) e recusa saves acima de 64 KB.
+
+**Ainda não feito**
+- O servidor ainda não recalcula a economia: ouro e XP enviados pelo cliente são aceitos se o save for válido.
+- Rankings com dados validados.
 
 ## 11. Regras de código
 

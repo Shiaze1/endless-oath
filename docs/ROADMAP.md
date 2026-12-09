@@ -96,9 +96,21 @@ Prestígio · moeda especial · melhorias permanentes · especializações · eq
 
 Critério: o jogo possui sistemas de longo prazo além da progressão básica.
 
-## Fase 7 — Cloudflare ⬜
+## Fase 7 — Cloudflare 🟨
 
 Pages · Workers · D1 · autenticação · API de salvamento · sincronização · validação de dados · rankings · domínio · testes de segurança.
+
+Feito:
+- Worker com Durable Object SQLite no lugar do D1;
+- contas com apelido e senha;
+- save sincronizado e validado;
+- painel do administrador em `/admin`, com edição completa e redefinir/excluir protegidos por senha.
+
+Falta:
+- checagem de economia no servidor;
+- rankings;
+- domínio;
+- testes de segurança.
 
 Critério: jogadores conseguem acessar suas contas e manter o progresso na nuvem.
 

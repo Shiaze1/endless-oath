@@ -1,0 +1,300 @@
+:root {
+  --bg: #0d0b10;
+  --panel: #18131a;
+  --edge: #7a5939;
+  --edge-dark: #3b2d22;
+  --gold: #e8c789;
+  --ink: #eee5d8;
+  --muted: #a99b8f;
+  --crimson: #9f2432;
+  --crimson-hi: #dd6a56;
+  --ok: #7bd389;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top, #2a1520 0%, var(--bg) 55%);
+}
+
+.adm {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.adm-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font: 700 24px Georgia, 'Times New Roman', serif;
+  color: var(--gold);
+}
+
+h1 span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font: 700 18px Georgia, serif;
+  color: var(--gold);
+}
+
+.adm-top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.adm-count {
+  color: var(--muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.adm-card {
+  padding: 14px;
+  background: linear-gradient(#1e171f, #130f15);
+  border: 1px solid var(--edge-dark);
+  border-radius: 4px;
+}
+
+.adm-login {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+
+.adm-login form {
+  display: grid;
+  gap: 10px;
+  width: min(360px, 100%);
+}
+
+label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 8px;
+  font: inherit;
+  color: var(--ink);
+  background: #0b090d;
+  border: 1px solid var(--edge-dark);
+  border-radius: 3px;
+}
+
+textarea {
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+tr:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+button {
+  cursor: pointer;
+  min-height: 34px;
+  padding: 5px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: linear-gradient(#30252c, #18141a);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.primary {
+  background: linear-gradient(#7e202c, #320e18);
+  border-color: var(--crimson-hi);
+}
+
+button.danger {
+  border-color: #a33a3a;
+  color: #ffb4a8;
+}
+
+.adm-error {
+  min-height: 1em;
+  margin: 0;
+  color: var(--crimson-hi);
+}
+
+.adm-ok {
+  margin: 0;
+  color: var(--ok);
+}
+
+.adm-muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .adm-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.adm-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 7px 8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #2a2027;
+}
+
+th {
+  cursor: pointer;
+  user-select: none;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+th[aria-sort='ascending']::after {
+  content: ' ▲';
+}
+
+th[aria-sort='descending']::after {
+  content: ' ▼';
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover,
+tbody tr.sel {
+  background: #2a1a22;
+}
+
+.adm-detail {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+
+.adm-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+fieldset {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid var(--edge-dark);
+  border-radius: 3px;
+}
+
+legend {
+  padding: 0 6px;
+  color: var(--gold);
+}
+
+fieldset > label {
+  margin-bottom: 6px;
+}
+
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+details {
+  margin: 10px 0;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+
+.adm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.adm-dialog {
+  width: min(420px, 92vw);
+  padding: 18px;
+  color: var(--ink);
+  background: linear-gradient(#211a22, #120e14);
+  border: 1px solid var(--crimson-hi);
+  border-radius: 4px;
+}
+
+.adm-dialog::backdrop {
+  background: #000a;
+}
+
+.adm-dialog form {
+  display: grid;
+  gap: 10px;
+}

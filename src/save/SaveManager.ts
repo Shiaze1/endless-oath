@@ -21,10 +21,8 @@ export const BACKUP_KEY = 'ed.save.backup';
 /** Unreadable main save kept aside (never deleted automatically) for manual recovery. */
 export const CORRUPT_KEY = 'ed.save.corrupt';
 
-export interface SaveSettings {
-  ambientQuality?: string;
-  compact?: boolean;
-}
+import type { SaveSettings } from './settings';
+export type { SaveSettings } from './settings';
 
 export interface SaveEnvelope {
   format: typeof SAVE_FORMAT;
