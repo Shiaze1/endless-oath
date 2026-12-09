@@ -36,13 +36,15 @@ Definidos em `src/characters/sheets/characterSheets.config.ts`.
 
 | Id | Personagem | Estado | Plano mínimo de quadros |
 |---|---|---|---|
-| `hero.warrior` | Guerreiro (inicial) | planejado | idle 6, walk 8, run 8, attack 6, skill 8, block 4, dodge 5, hurt 3, death 7 |
-| `hero.archer.ceifadora` | Arqueira — Ceifadora das Sombras | conceito | idle 6, walk 8, run 8, attack 5, shoot 7, skill 8, block 4, dodge 5, hurt 3, death 7 |
-| `hero.mage` | Mago | planejado | idle 6, walk 8, run 8, attack 6, cast 8, skill 8, block 4, dodge 5, hurt 3, death 7 |
+| `hero.warrior` | **Dárion** — Cavaleiro (classe inicial, hoje "Guerreiro" no jogo) | planejado | idle 6, walk 8, run 8, attack 6, skill 8, block 4, dodge 5, hurt 3, death 7 |
+| `hero.archer.ceifadora` | **Nyra** — Ceifadora das Sombras (Arqueira) | conceito | idle 6, walk 8, run 8, attack 5, shoot 7, skill 8, block 4, dodge 5, hurt 3, death 7 |
+| `hero.mage` | **Selene** — Maga | planejado | idle 6, walk 8, run 8, attack 6, cast 8, skill 8, block 4, dodge 5, hurt 3, death 7 |
 | `hero.assassin` | Assassino | planejado | igual ao Guerreiro |
 | `enemy.green_slime` | Slime Verde | planejado | idle 6, walk 6, attack 6, hurt 3, death 6 (corpo 96 px) |
 
-Notas sobre a Ceifadora:
+Os personagens atuais (Guerreiro e Slime procedurais) são provisórios.
+
+Notas sobre Nyra, a Ceifadora:
 - É a direção visual aprovada da futura classe arqueira (Fase 4), não uma skin do Guerreiro.
 - As pranchas conceituais do pacote V1.6 (`referencias/personagens/ceifadora_*.png`) não são atlas técnicos: têm fundo ornamentado e poses soltas. Não devem ser recortadas automaticamente.
 - Ela precisa ser redesenhada na prancha padrão.

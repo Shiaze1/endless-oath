@@ -30,7 +30,7 @@ const HERO_PLAN = standardAnimations({ idle: 6, walk: 8, run: 8, attack: 6, bloc
 export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
   {
     id: 'hero.warrior',
-    label: 'Guerreiro',
+    label: 'Dárion — Cavaleiro',
     kind: 'hero',
     target: 'warrior',
     status: 'planned',
@@ -39,11 +39,11 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     ...STANDARD,
     bodyHeight: 144,
     animations: HERO_PLAN,
-    notes: 'Classe inicial. O sprite em camadas atual continua até a prancha ser aprovada; equipamento futuro em camadas.',
+    notes: 'Dárion, o Cavaleiro (herói da classe inicial, hoje chamada Guerreiro no jogo). O sprite em camadas atual é provisório e continua até a prancha ser aprovada; equipamento futuro em camadas.',
   },
   {
     id: 'hero.archer.ceifadora',
-    label: 'Arqueira — Ceifadora das Sombras',
+    label: 'Nyra — Ceifadora das Sombras (Arqueira)',
     kind: 'hero',
     target: 'archer',
     status: 'concept',
@@ -53,11 +53,11 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     bodyHeight: 144,
     animations: standardAnimations({ idle: 6, walk: 8, run: 8, attack: 5, shoot: 7, skill: 8, block: 4, dodge: 5, hurt: 3, death: 7 }),
     references: ['referencias/personagens/ceifadora_completa.png', 'referencias/personagens/ceifadora_animacoes.png'],
-    notes: 'Conceito aprovado: prata, capuz preto/carmesim, arco sombrio, efeitos violetas. Classe futura (Fase 4), não skin do Guerreiro. As pranchas conceituais não são atlas técnicos e não devem ser recortadas automaticamente.',
+    notes: 'Nyra. Conceito aprovado: cabelo prata, capuz preto/carmesim, arco sombrio, efeitos violetas. Classe futura (Fase 4), não skin do Guerreiro. As pranchas conceituais não são atlas técnicos e não devem ser recortadas automaticamente.',
   },
   {
     id: 'hero.mage',
-    label: 'Mago',
+    label: 'Selene — Maga',
     kind: 'hero',
     target: 'mage',
     status: 'planned',
