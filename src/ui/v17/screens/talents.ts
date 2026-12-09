@@ -1,4 +1,5 @@
 import { HERO_NAMES, type HeroId } from '../../../rpg/items';
+import { talentArt } from '../../../rpg/visual/nodeArt';
 import { skillAtRank, skillDef } from '../../../rpg/skills';
 import { ACTIVE_SKILL_SLOTS } from '../../../rpg/state';
 import {
@@ -213,7 +214,7 @@ function buildTalents(ctx: ScreenContext): ScreenView {
         const el = h(
           'button',
           { type: 'button', class: `tl-node k-${n.kind}`, style: `left:${p.x}px;top:${p.y}px`, 'data-id': n.id },
-          img(n.icon + '.png', ''),
+          img(talentArt(n), ''),
           h('span.tl-rank', {}),
         );
         el.addEventListener('click', () => {
@@ -375,7 +376,7 @@ function buildTalents(ctx: ScreenContext): ScreenView {
       h(
         'div.tl-dhead',
         {},
-        h('div', { class: `tl-node big k-${n.kind}${r ? ' on' : ''}`, style: `--bc:${br.color}`, 'aria-hidden': 'true' }, img(n.icon + '.png', '')),
+        h('div', { class: `tl-node big k-${n.kind}${r ? ' on' : ''}`, style: `--bc:${br.color}`, 'aria-hidden': 'true' }, img(talentArt(n), '')),
         h(
           'div',
           {},

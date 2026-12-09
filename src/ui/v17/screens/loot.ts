@@ -12,7 +12,7 @@ import {
 } from '../../../rpg/loot';
 import { difficultyById } from '../../../rpg/portals';
 import { freeSlots, INVENTORY_SIZE } from '../../../rpg/state';
-import { button, CHECK_SVG, fmt, h, img, itemIcon, LOCK_SVG, panel, pct, sectionHead } from '../kit';
+import { asset, button, CHECK_SVG, fmt, h, img, itemIcon, LOCK_SVG, panel, pct, sectionHead } from '../kit';
 import type { ScreenContext, ScreenDef, ScreenView } from '../ScreenManager';
 import './loot.css';
 
@@ -53,7 +53,7 @@ function buildLoot(ctx: ScreenContext): ScreenView {
   );
 
   // ---------------------------------------------------------------- left: floor rewards
-  const left = panel({ title: 'Recompensas do Andar', left: true, icon: 'chests/common.png', cls: 'lt-left', attrs: { 'data-mpane': 'info' } });
+  const left = panel({ title: 'Recompensas do Andar', left: true, icon: 'rpg/chests/common/closed', cls: 'lt-left', attrs: { 'data-mpane': 'info' } });
   const leftBody = h('div.lt-lbody', {});
   left.body.append(leftBody);
 
@@ -63,7 +63,11 @@ function buildLoot(ctx: ScreenContext): ScreenView {
   const cards: HTMLElement[] = CARDS.map(([x, y, r]) => h('div', { class: 'lt-card', style: `left:${x}px;top:${y}px;--rot:${r}deg` }));
   scene.append(...cards);
   const sceneMsg = h('div.lt-msg', { role: 'status', 'aria-live': 'polite' });
-  scene.append(sceneMsg);
+  // V1.8: baú da raridade aberta, fechado → aberto, com clarão procedural (pulável)
+  const fxClosed = img('rpg/chests/common/closed', '', 'lt-fx-closed');
+  const fxOpen = img('rpg/chests/common/open', '', 'lt-fx-open');
+  const chestFx = h('div', { class: 'lt-chestfx', hidden: true, 'aria-hidden': 'true' }, h('div.lt-fx-burst', {}), fxClosed, fxOpen);
+  scene.append(chestFx, sceneMsg);
   stagePanel.body.append(h('div.lt-ribbon', {}, h('span', {}, 'Abertura do Baú')), scene);
 
   const possible = panel({ title: 'Recompensas Possíveis (por raridade)', left: true, icon: 'icons/stat_atk.png', cls: 'lt-possible', attrs: { 'data-mpane': 'info' } });
@@ -84,10 +88,10 @@ function buildLoot(ctx: ScreenContext): ScreenView {
   const sortSel = h('select', { class: 'v17-select', 'aria-label': 'Ordenar baús' }, h('option', { value: 'rarity' }, 'Raridade'), h('option', { value: 'old' }, 'Mais antigos'));
   const invGrid = h('div.lt-grid', { role: 'listbox', 'aria-label': 'Baús por raridade' });
   const invList = h('div.lt-list', {});
-  const openSel = button('Abrir Selecionados', 'gold', { icon: 'chests/rare.png' });
-  const openAll = button('Abrir Todos', 'red', { icon: 'chests/legendary.png' });
+  const openSel = button('Abrir Selecionados', 'gold', { icon: 'rpg/chests/rare/closed' });
+  const openAll = button('Abrir Todos', 'red', { icon: 'rpg/chests/legendary/closed' });
   inv.body.append(
-    h('div.lt-invhead', {}, img('chests/legendary.png', ''), h('div', {}, h('b', {}, 'Inventário de Baús '), invCount, h('span', {}, 'Os baús guardam o conteúdo sorteado quando foram ganhos.'))),
+    h('div.lt-invhead', {}, img('rpg/chests/legendary/closed', ''), h('div', {}, h('b', {}, 'Inventário de Baús '), invCount, h('span', {}, 'Os baús guardam o conteúdo sorteado quando foram ganhos.'))),
     h('div.lt-invtools', {}, h('span', {}, 'Ordenar por:'), sortSel),
     invGrid,
     invList,
@@ -96,12 +100,12 @@ function buildLoot(ctx: ScreenContext): ScreenView {
 
   // ---------------------------------------------------------------- bottom bar
   const avail = h('b', {});
-  const open1 = button('Abrir Baú (1)', 'red', { icon: 'chests/rare.png', size: 'big' });
-  const open10 = button('Abrir x10', 'blue', { icon: 'chests/epic.png' });
+  const open1 = button('Abrir Baú (1)', 'red', { icon: 'rpg/chests/rare/closed', size: 'big' });
+  const open10 = button('Abrir x10', 'blue', { icon: 'rpg/chests/epic/closed' });
   const skip = h('input', { type: 'checkbox', checked: skipAnim ? true : undefined, 'aria-label': 'Pular animação' });
   const bottom = h(
     'div', { class: 'lt-bottom', 'data-mpane': 'open' },
-    h('div.lt-avail', {}, img('chests/common.png', ''), h('span', {}, 'Baús Disponíveis:'), avail),
+    h('div.lt-avail', {}, img('rpg/chests/common/closed', ''), h('span', {}, 'Baús Disponíveis:'), avail),
     open1,
     open10,
     h('label.lt-skip', {}, skip, h('span', {}, 'Pular Animação')),
@@ -129,7 +133,10 @@ function buildLoot(ctx: ScreenContext): ScreenView {
   const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   async function doOpen(count: number, ids?: string[]): Promise<void> {
     if (animating) return;
-    const r = rpg.openChests(count, ids ?? queueFor(count));
+    const chosen = ids ?? queueFor(count);
+    const toOpen = chosen ? loot().chests.filter((c) => chosen.includes(c.id)) : loot().chests.slice(0, count);
+    const top = toOpen.reduce<Rarity | null>((best, c) => (!best || RARITIES[c.rarity].index > RARITIES[best].index ? c.rarity : best), null);
+    const r = rpg.openChests(count, chosen);
     if (!r.ok) {
       ctx.toast(r.reason, true);
       return;
@@ -139,10 +146,18 @@ function buildLoot(ctx: ScreenContext): ScreenView {
     revealed = [...items].sort((a, b) => RARITIES[b.rarity].index - RARITIES[a.rarity].index || b.itemLevel - a.itemLevel);
     if (!skipAnim && !reducedMotion()) {
       animating = true;
-      scene.classList.add('shaking');
       cards.forEach((c) => c.classList.remove('flip'));
-      await new Promise((res) => setTimeout(res, 850));
-      scene.classList.remove('shaking');
+      const rar = top ?? 'common';
+      fxClosed.src = asset(`rpg/chests/${rar}/closed`);
+      fxOpen.src = asset(`rpg/chests/${rar}/open`);
+      chestFx.style.setProperty('--glow', RARITIES[rar].color);
+      chestFx.className = 'lt-chestfx shake';
+      chestFx.hidden = false;
+      await new Promise((res) => setTimeout(res, 620));
+      chestFx.className = 'lt-chestfx opened';
+      await new Promise((res) => setTimeout(res, 520));
+      chestFx.hidden = true;
+      chestFx.className = 'lt-chestfx';
       animating = false;
     }
     renderCards(true);
@@ -185,7 +200,7 @@ function buildLoot(ctx: ScreenContext): ScreenView {
         const node = h(
           'div',
           { class: `lt-tier${i === top ? ' cur' : ''}${i > top ? ' locked' : ''}`, style: `--r:${r.color}`, title: i > top ? `Chance liberada ao concluir o andar ${t.unlockFloor}` : `Liberado · peso ${t.weight}` },
-          img(`chests/${t.rarity}.png`, ''),
+          img(`rpg/chests/${t.rarity}/closed`, ''),
           h('b', {}, r.chestName),
           h('span', {}, RANGE(i)),
         );
@@ -209,16 +224,16 @@ function buildLoot(ctx: ScreenContext): ScreenView {
       sectionHead('Situação do Saque', true),
       h(
         'div.lt-tiles', {},
-        tile('chests/common.png', pct(chance, 0), 'Chance de baú ao concluir o próximo andar (30% + 5 p.p. por andar sem baú, máx. 75%)'),
+        tile('rpg/chests/common/closed', pct(chance, 0), 'Chance de baú ao concluir o próximo andar (30% + 5 p.p. por andar sem baú, máx. 75%)'),
         tile('icons/mk_star.png', String(l.chestMisses), 'Andares seguidos sem baú'),
-        tile('chests/epic.png', String(Math.max(0, PITY_EPIC - l.pityEpic)), `Baús até um Épico ou melhor garantido (proteção a cada ${PITY_EPIC})`),
-        tile('chests/legendary.png', String(Math.max(0, PITY_LEGENDARY - l.pityLegendary)), `Baús até um Lendário ou melhor garantido (proteção a cada ${PITY_LEGENDARY})`),
+        tile('rpg/chests/epic/closed', String(Math.max(0, PITY_EPIC - l.pityEpic)), `Baús até um Épico ou melhor garantido (proteção a cada ${PITY_EPIC})`),
+        tile('rpg/chests/legendary/closed', String(Math.max(0, PITY_LEGENDARY - l.pityLegendary)), `Baús até um Lendário ou melhor garantido (proteção a cada ${PITY_LEGENDARY})`),
       ),
       sectionHead('Próximos Marcos de Desbloqueio', true),
       h(
         'div.lt-miles', {},
-        h('div.lt-mile', {}, h('span.lt-dia', { 'aria-hidden': 'true' }), h('b', {}, `Andar ${nextBoss}`), h('span', {}, `Chefe: baú bônus da 1ª vitória (${RARITIES[rarityAt(bossBonusTier(nextBoss))].chestName})`), img(`chests/${rarityAt(bossBonusTier(nextBoss))}.png`, '')),
-        ...milestones.map(({ t }) => h('div.lt-mile', {}, h('span.lt-dia', { 'aria-hidden': 'true' }), h('b', {}, `Andar ${t.unlockFloor}`), h('span', {}, `Libera a chance de Baú ${RARITIES[t.rarity].chestName} (não garante)`), img(`chests/${t.rarity}.png`, ''))),
+        h('div.lt-mile', {}, h('span.lt-dia', { 'aria-hidden': 'true' }), h('b', {}, `Andar ${nextBoss}`), h('span', {}, `Chefe: baú bônus da 1ª vitória (${RARITIES[rarityAt(bossBonusTier(nextBoss))].chestName})`), img(`rpg/chests/${rarityAt(bossBonusTier(nextBoss))}/closed`, '')),
+        ...milestones.map(({ t }) => h('div.lt-mile', {}, h('span.lt-dia', { 'aria-hidden': 'true' }), h('b', {}, `Andar ${t.unlockFloor}`), h('span', {}, `Libera a chance de Baú ${RARITIES[t.rarity].chestName} (não garante)`), img(`rpg/chests/${t.rarity}/closed`, ''))),
       ),
     );
   }
@@ -231,7 +246,7 @@ function buildLoot(ctx: ScreenContext): ScreenView {
         return h(
           'div', { class: 'lt-pcol', style: `--r:${r.color}` },
           h('div.lt-phead', {}, r.chestName),
-          img(`chests/${t.rarity}.png`, ''),
+          img(`rpg/chests/${t.rarity}/closed`, ''),
           h('p', {}, n, h('br'), `mín. ${RARITIES[rarityAt(t.minItemTier)].name}`),
         );
       }),
@@ -275,7 +290,7 @@ function buildLoot(ctx: ScreenContext): ScreenView {
       const b = h(
         'button',
         { type: 'button', role: 'option', class: `lt-cell${n ? '' : ' empty'}${on ? ' on' : ''}`, 'aria-selected': String(on), style: `--r:${RARITIES[r].color}`, title: `${n} baú(s) ${RARITIES[r].chestName}`, disabled: n ? undefined : true },
-        img(`chests/${r}.png`, ''),
+        img(`rpg/chests/${r}/closed`, ''),
         h('b', {}, `x${n}`),
       );
       b.addEventListener('click', () => {

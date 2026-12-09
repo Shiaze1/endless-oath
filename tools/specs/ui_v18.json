@@ -48,7 +48,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     469,
@@ -104,7 +104,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1040,
@@ -188,7 +188,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     449,
@@ -244,7 +244,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1021,
@@ -328,7 +328,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     459,
@@ -384,7 +384,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1040,
@@ -468,7 +468,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     455,
@@ -524,7 +524,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1029,
@@ -549,7 +549,7 @@
   },
   {
    "id": "rpg/equipment/boots/boots_10",
-   "status": "candidate",
+   "status": "rejected",
    "category": "equipment",
    "rarity": "ancestral",
    "family": "legado_infinito",
@@ -559,7 +559,8 @@
     401,
     1412,
     469
-   ]
+   ],
+   "variant": "rejeitado: recolor de boots_09"
   },
   {
    "id": "rpg/equipment/ring/ring_01",
@@ -608,7 +609,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     466,
@@ -664,7 +665,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1045,
@@ -748,7 +749,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     464,
@@ -804,7 +805,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1042,
@@ -888,7 +889,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     451,
@@ -944,7 +945,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1031,
@@ -1028,7 +1029,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "rare",
-   "family": "guardiao_raizes",
+   "family": "guarda_dourada",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     462,
@@ -1084,7 +1085,7 @@
    "status": "candidate",
    "category": "equipment",
    "rarity": "mythic",
-   "family": "abismo_profundo",
+   "family": "lua_abissal",
    "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
    "box": [
     1045,
@@ -1135,20 +1136,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    8,
-    774,
-    68,
-    842
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_01",
    "status": "candidate",
    "category": "weapon",
@@ -1159,33 +1146,6 @@
     923,
     54,
     969
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    744,
-    924,
-    792,
-    968
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    8,
-    1029,
-    50,
-    1076
    ]
   },
   {
@@ -1202,6 +1162,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    10,
+    974,
+    56,
+    1021
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_02",
    "status": "candidate",
    "category": "weapon",
@@ -1215,20 +1188,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    74,
-    776,
-    144,
-    850
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_02",
    "status": "candidate",
    "category": "weapon",
@@ -1239,33 +1198,6 @@
     920,
     135,
     972
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    817,
-    921,
-    869,
-    970
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    79,
-    1029,
-    124,
-    1078
    ]
   },
   {
@@ -1282,6 +1214,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    80,
+    976,
+    130,
+    1022
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_03",
    "status": "candidate",
    "category": "weapon",
@@ -1295,20 +1240,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    157,
-    775,
-    226,
-    850
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_03",
    "status": "candidate",
    "category": "weapon",
@@ -1319,33 +1250,6 @@
     921,
     216,
     974
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    901,
-    920,
-    953,
-    968
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    155,
-    1028,
-    203,
-    1078
    ]
   },
   {
@@ -1362,6 +1266,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    163,
+    975,
+    214,
+    1023
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_04",
    "status": "candidate",
    "category": "weapon",
@@ -1375,20 +1292,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    233,
-    775,
-    300,
-    852
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_04",
    "status": "candidate",
    "category": "weapon",
@@ -1399,33 +1302,6 @@
     921,
     293,
     975
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    980,
-    917,
-    1037,
-    970
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    238,
-    1030,
-    284,
-    1078
    ]
   },
   {
@@ -1442,6 +1318,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    240,
+    976,
+    292,
+    1023
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_05",
    "status": "candidate",
    "category": "weapon",
@@ -1455,20 +1344,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_05",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    320,
-    775,
-    393,
-    852
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_05",
    "status": "candidate",
    "category": "weapon",
@@ -1479,33 +1354,6 @@
     921,
     379,
     975
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_05",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1064,
-    923,
-    1116,
-    972
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_05",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    318,
-    1030,
-    368,
-    1078
    ]
   },
   {
@@ -1522,6 +1370,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    325,
+    976,
+    379,
+    1024
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_06",
    "status": "candidate",
    "category": "weapon",
@@ -1535,20 +1396,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_06",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    395,
-    776,
-    466,
-    853
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_06",
    "status": "candidate",
    "category": "weapon",
@@ -1559,33 +1406,6 @@
     921,
     459,
     975
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_06",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1140,
-    921,
-    1191,
-    971
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_06",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    395,
-    1029,
-    446,
-    1078
    ]
   },
   {
@@ -1602,6 +1422,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    406,
+    977,
+    460,
+    1024
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_07",
    "status": "candidate",
    "category": "weapon",
@@ -1615,20 +1448,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_07",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    477,
-    776,
-    548,
-    853
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_07",
    "status": "candidate",
    "category": "weapon",
@@ -1639,33 +1458,6 @@
     923,
     541,
     975
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_07",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1221,
-    922,
-    1276,
-    973
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_07",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    479,
-    1030,
-    528,
-    1078
    ]
   },
   {
@@ -1682,6 +1474,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    487,
+    977,
+    541,
+    1025
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_08",
    "status": "candidate",
    "category": "weapon",
@@ -1695,20 +1500,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_08",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    559,
-    779,
-    637,
-    853
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_08",
    "status": "candidate",
    "category": "weapon",
@@ -1719,33 +1510,6 @@
     923,
     628,
     976
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_08",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1304,
-    922,
-    1358,
-    974
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_08",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    561,
-    1028,
-    609,
-    1078
    ]
   },
   {
@@ -1762,6 +1526,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    574,
+    976,
+    627,
+    1024
+   ]
+  },
+  {
    "id": "rpg/weapons/sword/sword_09",
    "status": "candidate",
    "category": "weapon",
@@ -1775,20 +1552,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/greatsword/greatsword_09",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    644,
-    777,
-    719,
-    853
-   ],
-   "variant": "lâmina alargada da espada da prancha"
-  },
-  {
    "id": "rpg/weapons/staff/staff_09",
    "status": "candidate",
    "category": "weapon",
@@ -1799,33 +1562,6 @@
     921,
     709,
     976
-   ]
-  },
-  {
-   "id": "rpg/weapons/wand/wand_09",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1379,
-    922,
-    1434,
-    974
-   ],
-   "variant": "haste curta"
-  },
-  {
-   "id": "rpg/weapons/scepter/scepter_09",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    636,
-    1031,
-    685,
-    1080
    ]
   },
   {
@@ -1842,6 +1578,19 @@
    ]
   },
   {
+   "id": "rpg/weapons/grimoire/grimoire_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    652,
+    976,
+    713,
+    1028
+   ]
+  },
+  {
    "id": "rpg/weapons/quiver/quiver_01",
    "status": "candidate",
    "category": "weapon",
@@ -1852,19 +1601,6 @@
     856,
     60,
     908
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    10,
-    974,
-    56,
-    1021
    ]
   },
   {
@@ -1881,19 +1617,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    80,
-    976,
-    130,
-    1022
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_03",
    "status": "candidate",
    "category": "weapon",
@@ -1904,19 +1627,6 @@
     855,
     216,
     911
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    163,
-    975,
-    214,
-    1023
    ]
   },
   {
@@ -1933,19 +1643,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    240,
-    976,
-    292,
-    1023
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_05",
    "status": "candidate",
    "category": "weapon",
@@ -1956,19 +1653,6 @@
     855,
     377,
     911
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_05",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    325,
-    976,
-    379,
-    1024
    ]
   },
   {
@@ -1985,19 +1669,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_06",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    406,
-    977,
-    460,
-    1024
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_07",
    "status": "candidate",
    "category": "weapon",
@@ -2008,19 +1679,6 @@
     855,
     540,
     913
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_07",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    487,
-    977,
-    541,
-    1025
    ]
   },
   {
@@ -2037,19 +1695,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_08",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    574,
-    976,
-    627,
-    1024
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_09",
    "status": "candidate",
    "category": "weapon",
@@ -2060,19 +1705,6 @@
     855,
     708,
     915
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_09",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    652,
-    976,
-    713,
-    1028
    ]
   },
   {
@@ -2089,19 +1721,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_10",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    740,
-    972,
-    788,
-    1020
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_11",
    "status": "candidate",
    "category": "weapon",
@@ -2112,19 +1731,6 @@
     854,
     866,
     910
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_11",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    821,
-    974,
-    870,
-    1020
    ]
   },
   {
@@ -2141,19 +1747,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_12",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    904,
-    975,
-    957,
-    1023
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_13",
    "status": "candidate",
    "category": "weapon",
@@ -2164,19 +1757,6 @@
     854,
     1040,
     911
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_13",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    985,
-    975,
-    1039,
-    1023
    ]
   },
   {
@@ -2193,19 +1773,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_14",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1065,
-    975,
-    1120,
-    1022
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_15",
    "status": "candidate",
    "category": "weapon",
@@ -2216,19 +1783,6 @@
     855,
     1198,
     911
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_15",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1143,
-    975,
-    1195,
-    1023
    ]
   },
   {
@@ -2245,19 +1799,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_16",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1223,
-    975,
-    1279,
-    1024
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_17",
    "status": "candidate",
    "category": "weapon",
@@ -2271,19 +1812,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/grimoire/grimoire_17",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1304,
-    976,
-    1358,
-    1024
-   ]
-  },
-  {
    "id": "rpg/weapons/quiver/quiver_18",
    "status": "candidate",
    "category": "weapon",
@@ -2294,19 +1822,6 @@
     854,
     1437,
     913
-   ]
-  },
-  {
-   "id": "rpg/weapons/grimoire/grimoire_18",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1377,
-    976,
-    1436,
-    1025
    ]
   },
   {
@@ -2375,184 +1890,6 @@
    ]
   },
   {
-   "id": "rpg/weapons/recurve/recurve_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    897,
-    779,
-    965,
-    851
-   ]
-  },
-  {
-   "id": "rpg/weapons/recurve/recurve_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    987,
-    778,
-    1050,
-    852
-   ]
-  },
-  {
-   "id": "rpg/weapons/recurve/recurve_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1295,
-    777,
-    1356,
-    852
-   ]
-  },
-  {
-   "id": "rpg/weapons/recurve/recurve_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1371,
-    777,
-    1436,
-    849
-   ]
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_01",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "common",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    731,
-    778,
-    799,
-    846
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_02",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "uncommon",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    815,
-    778,
-    877,
-    849
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_03",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    897,
-    779,
-    965,
-    851
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_04",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "mythic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    987,
-    778,
-    1050,
-    852
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_05",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "rare",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1062,
-    778,
-    1135,
-    853
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_06",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "epic",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1141,
-    777,
-    1203,
-    849
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_07",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1212,
-    778,
-    1279,
-    849
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_08",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "ancestral",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1295,
-    777,
-    1356,
-    852
-   ],
-   "variant": "arco reduzido"
-  },
-  {
-   "id": "rpg/weapons/shortbow/shortbow_09",
-   "status": "candidate",
-   "category": "weapon",
-   "rarity": "legendary",
-   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
-   "box": [
-    1371,
-    777,
-    1436,
-    849
-   ],
-   "variant": "arco reduzido"
-  },
-  {
    "id": "rpg/weapons/shield/shield_01",
    "status": "candidate",
    "category": "weapon",
@@ -2562,6 +1899,46 @@
   },
   {
    "id": "rpg/weapons/mace/mace_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_01",
    "status": "candidate",
    "category": "weapon",
    "rarity": "common",
@@ -2585,6 +1962,46 @@
    "variant": "autoral (fora das pranchas)"
   },
   {
+   "id": "rpg/weapons/greatsword/greatsword_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
    "id": "rpg/weapons/shield/shield_03",
    "status": "candidate",
    "category": "weapon",
@@ -2594,6 +2011,46 @@
   },
   {
    "id": "rpg/weapons/mace/mace_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_03",
    "status": "candidate",
    "category": "weapon",
    "rarity": "rare",
@@ -2617,6 +2074,46 @@
    "variant": "autoral (fora das pranchas)"
   },
   {
+   "id": "rpg/weapons/greatsword/greatsword_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
    "id": "rpg/weapons/shield/shield_05",
    "status": "candidate",
    "category": "weapon",
@@ -2626,6 +2123,46 @@
   },
   {
    "id": "rpg/weapons/mace/mace_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_05",
    "status": "candidate",
    "category": "weapon",
    "rarity": "legendary",
@@ -2649,6 +2186,46 @@
    "variant": "autoral (fora das pranchas)"
   },
   {
+   "id": "rpg/weapons/greatsword/greatsword_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
    "id": "rpg/weapons/shield/shield_07",
    "status": "candidate",
    "category": "weapon",
@@ -2658,6 +2235,46 @@
   },
   {
    "id": "rpg/weapons/mace/mace_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/wand/wand_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_07",
    "status": "candidate",
    "category": "weapon",
    "rarity": "ancestral",
@@ -2942,7 +2559,7 @@
   },
   {
    "id": "rpg/runes/account/montanha",
-   "status": "candidate",
+   "status": "rejected",
    "category": "rune",
    "src": "atlas_de_runas_da_conta.png",
    "box": [
@@ -2950,7 +2567,8 @@
     185,
     560,
     305
-   ]
+   ],
+   "variant": "rejeitado: rocha apagada, sobram neve e bandeira"
   },
   {
    "id": "rpg/runes/account/placa",
@@ -3734,7 +3352,7 @@
   },
   {
    "id": "rpg/talents/selene/atomo",
-   "status": "candidate",
+   "status": "rejected",
    "category": "talent",
    "src": "atlas_de_talentos_em_pixel_art.png",
    "box": [
@@ -3742,7 +3360,8 @@
     386,
     1236,
     462
-   ]
+   ],
+   "variant": "rejeitado: símbolo científico moderno, anacrônico"
   },
   {
    "id": "rpg/talents/selene/tomo_aberto",
@@ -4202,7 +3821,7 @@
   },
   {
    "id": "rpg/talents/shared/setas",
-   "status": "candidate",
+   "status": "rejected",
    "category": "talent",
    "src": "atlas_de_talentos_em_pixel_art.png",
    "box": [
@@ -4211,7 +3830,7 @@
     942,
     1027
    ],
-   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+   "variant": "rejeitado: só setas: emoji de upgrade"
   },
   {
    "id": "rpg/talents/shared/grupo",

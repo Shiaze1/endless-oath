@@ -4,8 +4,8 @@ As pranchas são referência (ilustrações "estilo pixel", sem grade). Nada del
 servido inteiro: cada peça é redesenhada numa grade nativa pequena por
 tools/art/pixelize.py (32 px para itens, runas e talentos; 48 px para baús) e
 exportada em escala inteira. Escudo e maça, que as pranchas não trazem, são
-desenhados por tools/art/forge.py; o espadão deriva das espadas da prancha
-(lâmina alargada antes de pixelizar).
+desenhados por tools/art/forge.py; espadão, varinha, cetro, arco curto e
+recurvo também são autorais (a revisão rejeitou as versões derivadas da prancha).
 
     python3 -I tools/art/v18_build.py            # escreve public/assets/rpg e tools/specs/ui_v18.json
     python3 -I tools/art/v18_build.py --sheet X  # também uma folha de revisão em X.png
@@ -24,7 +24,7 @@ from scipy import ndimage as nd
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from forge import mace, rarity_frame, shield  # noqa: E402
+from forge import greatsword, mace, rarity_frame, recurve, scepter, shield, shortbow, wand  # noqa: E402
 from pixelize import drop_border_bits, drop_corner_marks, largest_parts, object_mask_alpha, pixelize, seg_tile, upscale  # noqa: E402
 
 ROOT = HERE.parents[1]
@@ -48,13 +48,17 @@ TOP_ROWS = [('helmet', 120, 223), ('armor', 233, 324), ('gloves', 326, 396), ('b
             ('ring', 480, 543), ('amulet', 549, 631), ('bracelet', 638, 690), ('earring', 697, 759)]
 TOP_COLS = [68, 217, 359, 504, 642, 790, 934, 1082, 1225, 1372]
 TOP_RARITY = ['common', 'uncommon', 'rare', 'rare', 'legendary', 'mythic', 'epic', 'mythic', 'epic', 'ancestral']
-TOP_FAMILY = ['errante', 'ferro_juramento', 'vigilia_ruinas', 'guardiao_raizes', 'ordem_carmesim',
-              'reliquias_abissais', 'cristal_veu', 'abismo_profundo', 'cristal_gelido', 'legado_infinito']
+TOP_FAMILY = ['errante', 'ferro_juramento', 'vigilia_ruinas', 'guarda_dourada', 'ordem_carmesim',
+              'reliquias_abissais', 'cristal_veu', 'lua_abissal', 'cristal_gelido', 'legado_infinito']
+# rejeitados pela revisão de direção de arte (ficam no manifesto como 'rejected' e nunca vão para a tela)
+REJECTED = {'equipment/boots/boots_10': 'recolor de boots_09',
+            'runes/account/montanha': 'rocha apagada, sobram neve e bandeira',
+            'talents/selene/atomo': 'símbolo científico moderno, anacrônico',
+            'talents/shared/setas': 'só setas: emoji de upgrade'}
 # grade de baixo: 5 linhas × 18 peças (conjuntos de 9, da mais simples à mais ornamentada)
 BOTTOM_Y = [810, 882, 942, 999, 1050]
 SET9 = ['common', 'uncommon', 'rare', 'rare', 'legendary', 'mythic', 'epic', 'epic', 'ancestral']
 BOW_RARITY = {10: 'common', 11: 'uncommon', 12: 'epic', 13: 'mythic', 14: 'rare', 15: 'epic', 16: 'legendary', 17: 'ancestral', 18: 'legendary'}
-RECURVE = [12, 13, 17, 18]  # pontas enroladas
 LONGBOW = [10, 11, 14, 15, 16]
 
 CHEST_BOXES = {  # (y0, y1, x0, x1) fechado / aberto
@@ -80,7 +84,7 @@ RUNE_NAMES = [
 # setinhas amarelas de "aumento" pintadas no canto do ladrilho (indicador de interface, não símbolo):
 # retângulo apagado antes da segmentação, em frações do ladrilho (x0, y0, x1, y1)
 ARROW_BOX = (0.66, 0.5, 1.0, 1.0)
-RUNE_ARROWS = {'moedas': ARROW_BOX, 'moeda': ARROW_BOX, 'espada': ARROW_BOX, 'mira': ARROW_BOX, 'impacto': ARROW_BOX,
+RUNE_ARROWS = {'coroa': ARROW_BOX, 'moedas': ARROW_BOX, 'moeda': ARROW_BOX, 'espada': ARROW_BOX, 'mira': ARROW_BOX, 'impacto': ARROW_BOX,
                'impacto_duplo': ARROW_BOX, 'torre': ARROW_BOX, 'ampulheta': ARROW_BOX, 'lingotes': (0.7, 0.1, 1.0, 0.6)}
 RUNE_TUNE = {'bussola': dict(tol=18, dark=0.7), 'portal': dict(tol=18, dark=0.7)}
 
@@ -111,7 +115,10 @@ class Out:
         p = OUT / f'{rel}.png'
         p.parent.mkdir(parents=True, exist_ok=True)
         upscale(im, k).save(p, optimize=True)
-        self.items.append({'id': f'rpg/{rel}', 'status': 'candidate', **meta})
+        status = 'rejected' if rel in REJECTED else 'candidate'
+        if rel in REJECTED:
+            meta = {**meta, 'variant': f"rejeitado: {REJECTED[rel]}"}
+        self.items.append({'id': f'rpg/{rel}', 'status': status, **meta})
         self.sheet.append((rel, im))
 
 
@@ -133,16 +140,6 @@ def components(rgba: np.ndarray):
 
 def union_box(cs) -> list[int]:
     return [min(c['box'][0] for c in cs), min(c['box'][1] for c in cs), max(c['box'][2] for c in cs), max(c['box'][3] for c in cs)]
-
-
-def widen_blade(rgba: np.ndarray, mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Espadão: gira a espada (diagonal) para a vertical, alarga a lâmina e devolve à diagonal."""
-    pre = np.dstack([rgba[..., :3], np.where(mask, 255, 0).astype(np.uint8)])
-    im = Image.fromarray(pre, 'RGBA').rotate(-45, resample=Image.BICUBIC, expand=True)
-    w, h = im.size
-    im = im.resize((int(w * 1.7), int(h * 1.12)), Image.BICUBIC).rotate(45, resample=Image.BICUBIC, expand=True)
-    a = np.array(im)
-    return a, a[..., 3] > 128
 
 
 def build_equipment(o: Out) -> None:
@@ -167,10 +164,7 @@ def build_equipment(o: Out) -> None:
     def put(kind: str, idx: int, c: dict, rarity: str, n: int, **kw) -> None:
         m = lab == c['id']
         variant = kw.pop('variant', None)
-        if kind == 'greatsword':
-            src, m = widen_blade(a, m)
-        else:
-            src = a
+        src = a
         meta = {'category': 'weapon', 'rarity': rarity, 'src': EQUIP, 'box': c['box']}
         if variant:
             meta['variant'] = variant
@@ -178,24 +172,19 @@ def build_equipment(o: Out) -> None:
 
     for i in range(9):
         put('sword', i, rows[0][i], SET9[i], i + 1)
-        put('greatsword', i, rows[0][i], SET9[i], i + 1, variant='lâmina alargada da espada da prancha')
         put('staff', i, rows[2][i], SET9[i], i + 1)
-        put('wand', i, rows[2][9 + i], SET9[i], i + 1, margin=5, variant='haste curta')
-        put('scepter', i, rows[4][i], SET9[i], i + 1)
         put('orb', i, rows[4][9 + i], SET9[i], i + 1, margin=3)
+        put('grimoire', i, rows[3][i], SET9[i], i + 1)  # 10–18 eram duplicatas de 01–09: fora
     for i in range(18):
         put('quiver', i, rows[1][i], SET9[i % 9], i + 1)
-        put('grimoire', i, rows[3][i], SET9[i % 9], i + 1)
     for n, col in enumerate(LONGBOW):
         put('longbow', 0, rows[0][col - 1], BOW_RARITY[col], n + 1)
-    for n, col in enumerate(RECURVE):
-        put('recurve', 0, rows[0][col - 1], BOW_RARITY[col], n + 1)
-    for n, col in enumerate(range(10, 19)):
-        put('shortbow', 0, rows[0][col - 1], BOW_RARITY[col], n + 1, margin=5, variant='arco reduzido')
+    # arquétipos que as pranchas não trazem (ou que eram só a mesma silhueta reduzida): desenho autoral
     for i, r in enumerate(RAR):
         meta = {'category': 'weapon', 'rarity': r, 'src': 'tools/art/forge.py', 'variant': 'autoral (fora das pranchas)'}
-        o.save(f'weapons/shield/shield_{i + 1:02d}', shield(r), ICON_K, dict(meta))
-        o.save(f'weapons/mace/mace_{i + 1:02d}', mace(r), ICON_K, dict(meta))
+        for kind, fn in (('shield', shield), ('mace', mace), ('greatsword', greatsword), ('wand', wand),
+                         ('scepter', scepter), ('shortbow', shortbow), ('recurve', recurve)):
+            o.save(f'weapons/{kind}/{kind}_{i + 1:02d}', fn(r), ICON_K, dict(meta))
 
 
 def build_frames(o: Out) -> None:

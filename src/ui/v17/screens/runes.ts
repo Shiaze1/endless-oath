@@ -18,6 +18,7 @@ import {
   type RuneBonus,
   type RuneNode,
 } from '../../../rpg/runes';
+import { runeArt } from '../../../rpg/visual/nodeArt';
 import { ARROW_SVG, button, CHECK_SVG, CYCLE_SVG, fmt, h, img, LOCK_SVG, note, panel, pct, resource, sectionHead } from '../kit';
 import { DESIGN_H, DESIGN_W, type ScreenContext, type ScreenDef, type ScreenView } from '../ScreenManager';
 import './runes.css';
@@ -86,7 +87,7 @@ function buildRunes(ctx: ScreenContext): ScreenView {
   }
   for (const n of RUNE_NODES) {
     const b = runeBranch(n.branch)!;
-    const el = h('button', { type: 'button', class: `rn-node k-${n.kind}`, style: `left:${n.x}px;top:${n.y}px;--bc:${b.color}`, 'data-id': n.id }, img(n.icon + '.png', ''), h('span.rn-rank', {}));
+    const el = h('button', { type: 'button', class: `rn-node k-${n.kind}`, style: `left:${n.x}px;top:${n.y}px;--bc:${b.color}`, 'data-id': n.id }, img(runeArt(n), ''), h('span.rn-rank', {}));
     el.addEventListener('click', () => {
       selectedId = n.id;
       mode = 'detail';
@@ -343,7 +344,7 @@ function buildRunes(ctx: ScreenContext): ScreenView {
       h(
         'div.rn-dhead',
         {},
-        h('div', { class: `rn-node big k-${n.kind}${r ? ' on' : ''}${b.locked ? ' locked' : ''}`, style: `--bc:${b.color}`, 'aria-hidden': 'true' }, img(n.icon + '.png', '')),
+        h('div', { class: `rn-node big k-${n.kind}${r ? ' on' : ''}${b.locked ? ' locked' : ''}`, style: `--bc:${b.color}`, 'aria-hidden': 'true' }, img(runeArt(n), '')),
         h('div', {}, h('div.rn-dname', {}, n.name), h('span', { class: 'rn-chip', style: `--bc:${b.color}` }, img(b.emblem + '.png', ''), b.name), h('div.rn-dlevel', {}, `${info.label} · Nível: ${r} / ${info.ranks}`)),
       ),
       h('p.rn-desc', {}, n.description),

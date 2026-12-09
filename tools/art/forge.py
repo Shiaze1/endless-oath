@@ -201,9 +201,10 @@ def mace(rarity: str) -> Image.Image:
             band = c.mask(lambda d, o=off: d.line([(16 + o, 17 - o), (23 + o, 5 - o + 3)], fill=1, width=2)) & head
             c.fill(band, IRON, shade=False)
         return c.image()
-    if rarity == 'uncommon':  # maça de flanges de ferro, cabo com couro
+    if rarity == 'uncommon':  # maça de seis flanges de ferro, cabo com couro
         _handle(c, IRON, WOOD)
-        fl = c.mask(lambda d: d.polygon([(cx, cy - 8), (cx + 8, cy), (cx, cy + 8), (cx - 8, cy)], fill=1))
+        fl = c.mask(lambda d: [d.polygon([(cx + 7.5 * np.cos(t), cy + 7.5 * np.sin(t)), (cx + 3 * np.cos(t + 0.5), cy + 3 * np.sin(t + 0.5)),
+                                           (cx + 3 * np.cos(t - 0.5), cy + 3 * np.sin(t - 0.5))], fill=1) for t in np.linspace(0, 2 * np.pi, 7)[:-1]])
         c.fill(fl, IRON)
         core = c.mask(lambda d: d.ellipse((cx - 4, cy - 4, cx + 4, cy + 4), fill=1))
         c.fill(core, STEEL)
@@ -226,14 +227,15 @@ def mace(rarity: str) -> Image.Image:
             cr = c.mask(lambda d, p=poly: d.polygon(p, fill=1))
             c.fill(cr, GEMS['violet'])
         return c.image()
-    if rarity == 'legendary':  # estrela-da-manhã de ouro com rubi
+    if rarity == 'legendary':  # estrela-da-manhã maciça: bola de aço com cravos e cintas de ouro, cabo carmesim
         _handle(c, GOLD, CRIMSON)
-        spikes = c.mask(lambda d: [d.polygon([(cx + 9 * np.cos(t), cy + 9 * np.sin(t)), (cx + 4 * np.cos(t + 0.35), cy + 4 * np.sin(t + 0.35)),
-                                               (cx + 4 * np.cos(t - 0.35), cy + 4 * np.sin(t - 0.35))], fill=1) for t in np.linspace(0, 2 * np.pi, 7)[:-1]])
+        spikes = c.mask(lambda d: [d.polygon([(cx + 9.5 * np.cos(t), cy + 9.5 * np.sin(t)), (cx + 5 * np.cos(t + 0.3), cy + 5 * np.sin(t + 0.3)),
+                                               (cx + 5 * np.cos(t - 0.3), cy + 5 * np.sin(t - 0.3))], fill=1) for t in np.linspace(0, 2 * np.pi, 11)[:-1]])
         c.fill(spikes, GOLD)
-        ball = c.mask(lambda d: d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=1))
-        c.fill(ball, GOLD)
-        c.fill(c.mask(lambda d: d.polygon([(cx, cy - 3), (cx + 3, cy), (cx, cy + 3), (cx - 3, cy)], fill=1)), GEMS['red'])
+        ball = c.mask(lambda d: d.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=1))
+        c.fill(ball, STEEL)
+        bands = ball & c.mask(lambda d: (d.line([(cx - 6, cy), (cx + 6, cy)], fill=1, width=2), d.line([(cx, cy - 6), (cx, cy + 6)], fill=1, width=2)))
+        c.fill(bands, GOLD, shade=False)
         return c.image()
     if rarity == 'mythic':  # maça abissal: garras de ferro negro em volta de um núcleo violeta
         _handle(c, ABYSS, IRON)
@@ -325,3 +327,175 @@ def rarity_frame(rarity: str) -> Image.Image:
         for (cx, cy), a, b in zip(corners, sx, sy):
             put([(cx + 2 * a, cy + b), (cx + a, cy + 2 * b), (cx + 2 * a, cy + 2 * b), (cx + 3 * a, cy + 2 * b), (cx + 2 * a, cy + 3 * b)], gold)
     return Image.fromarray(px, 'RGBA')
+
+
+# ------------------------------------------------------------------ armas diagonais autorais
+# Eixo da arma: do pomo (embaixo à esquerda) à ponta (em cima à direita), como as armas da prancha.
+_DIR = np.array([0.7071, -0.7071])
+_NRM = np.array([0.7071, 0.7071])
+
+
+def _P(a: np.ndarray, u: float, v: float) -> tuple[float, float]:
+    p = a + u * _DIR + v * _NRM
+    return float(p[0]), float(p[1])
+
+
+def _poly(c: Canvas, a: np.ndarray, pts, pal, shade=True) -> np.ndarray:
+    m = c.mask(lambda d: d.polygon([_P(a, u, v) for u, v in pts], fill=1))
+    c.fill(m, pal, shade)
+    return m
+
+
+OUT = '#0a0608'
+
+BLADE = {  # lâmina, guarda, empunhadura, gema
+    'common': (IRON, IRON, WOOD, None),
+    'uncommon': (STEEL, BRONZE, WOOD, 'green'),
+    'rare': (STEEL, GOLD, NAVY, 'blue'),
+    'epic': (STEEL, VIOLET, IRON, 'magenta'),
+    'legendary': (GOLD, CRIMSON, CRIMSON, 'red'),
+    'mythic': (ABYSS, IRON, ABYSS, 'violet'),
+    'ancestral': (IVORY, GOLD, NAVY, 'cyan'),
+}
+
+
+def greatsword(rarity: str) -> Image.Image:
+    """Espadão de duas mãos: lâmina larga (6–7 px), guarda longa, empunhadura comprida; a forma da guarda
+    e do gume muda por raridade (reta, curva, alada; gume reto, serrilhado, flamejante)."""
+    c = Canvas()
+    blade, guard, grip, gem = BLADE[rarity]
+    a = np.array([4.5, 27.5])
+    L = 33.0
+    hw = 3.4
+    # lâmina
+    if rarity in ('legendary',):  # flamberge: gume ondulado
+        edge = [(L * t, hw + (0.9 if i % 2 else -0.3)) for i, t in enumerate(np.linspace(0.36, 0.86, 7))]
+        pts = [(L * 0.34, -hw)] + [(u, -v) for u, v in edge[1:]] + [(L, 0)] + edge[::-1][:-1] + [(L * 0.34, hw)]
+    elif rarity == 'mythic':  # serrilhado
+        teeth = [(L * t, hw + (1.2 if i % 2 else 0)) for i, t in enumerate(np.linspace(0.36, 0.86, 9))]
+        pts = [(L * 0.34, -hw), (L * 0.88, -hw * 0.9), (L, 0)] + teeth[::-1] + [(L * 0.34, hw)]
+    else:
+        pts = [(L * 0.34, -hw), (L * 0.86, -hw), (L, 0), (L * 0.86, hw), (L * 0.34, hw)]
+    _poly(c, a, pts, blade)
+    # sulco central
+    fuller = c.mask(lambda d: d.line([_P(a, L * 0.38, 0), _P(a, L * 0.8, 0)], fill=1))
+    c.fill(fuller, [blade[0]] * 4, shade=False)
+    if rarity in ('epic', 'mythic', 'ancestral'):
+        g = GEMS[gem]
+        for t in (0.48, 0.6, 0.72):
+            c.dot([tuple(int(round(x)) for x in _P(a, L * t, 0))], g[2])
+    # guarda
+    gw = 7.5 if rarity not in ('common',) else 6.0
+    if rarity in ('ancestral',):  # alada
+        _poly(c, a, [(L * 0.3, -gw), (L * 0.36, -gw - 1.5), (L * 0.36, gw + 1.5), (L * 0.3, gw), (L * 0.27, 0)], guard)
+    elif rarity in ('rare', 'legendary', 'mythic'):  # curva para a ponta
+        _poly(c, a, [(L * 0.28, -gw), (L * 0.36, -gw - 0.5), (L * 0.33, 0), (L * 0.36, gw + 0.5), (L * 0.28, gw), (L * 0.31, 0)], guard)
+    else:
+        _poly(c, a, [(L * 0.29, -gw), (L * 0.34, -gw), (L * 0.34, gw), (L * 0.29, gw)], guard)
+    # empunhadura longa (duas mãos) e pomo
+    _poly(c, a, [(L * 0.08, -1.3), (L * 0.29, -1.3), (L * 0.29, 1.3), (L * 0.08, 1.3)], grip)
+    for t in (0.13, 0.19, 0.25):
+        c.dot([tuple(int(round(x)) for x in _P(a, L * t, 0))], grip[0])
+    pm = c.mask(lambda d: d.ellipse([_P(a, L * 0.04, 0)[0] - 2, _P(a, L * 0.04, 0)[1] - 2, _P(a, L * 0.04, 0)[0] + 2, _P(a, L * 0.04, 0)[1] + 2], fill=1))
+    c.fill(pm, guard)
+    if gem:
+        cx, cy = _P(a, L * 0.315, 0)
+        c.fill(c.mask(lambda d: d.ellipse([cx - 1.2, cy - 1.2, cx + 1.2, cy + 1.2], fill=1)), GEMS[gem])
+    return c.image(OUT)
+
+
+TIP = {'common': ('#6e5a3e', WOOD, None), 'uncommon': (None, WOOD, 'green'), 'rare': (None, STEEL, 'blue'), 'epic': (None, VIOLET, 'magenta'),
+       'legendary': (None, GOLD, 'red'), 'mythic': (None, ABYSS, 'violet'), 'ancestral': (None, IVORY, 'cyan')}
+
+
+def wand(rarity: str) -> Image.Image:
+    """Varinha: haste curta e grossa (3 px) com pegada de couro e ponteira de cristal grande; ocupa ~70% do quadro."""
+    c = Canvas()
+    _, shaft, gem = TIP[rarity]
+    a = np.array([7.0, 25.0])
+    L = 24.0
+    _poly(c, a, [(0, -1.5), (L * 0.66, -1.2), (L * 0.66, 1.2), (0, 1.5)], shaft)
+    _poly(c, a, [(L * 0.06, -1.8), (L * 0.3, -1.8), (L * 0.3, 1.8), (L * 0.06, 1.8)], WOOD if rarity != 'common' else IRON)
+    collar = GOLD if rarity in ('rare', 'legendary', 'ancestral') else (IRON if rarity != 'epic' else VIOLET)
+    _poly(c, a, [(L * 0.6, -2.6), (L * 0.68, -2.6), (L * 0.68, 2.6), (L * 0.6, 2.6)], collar)
+    g = GEMS[gem] if gem else ['#3a3026', '#6e5a3e', '#9a8058', '#c8b088']
+    if rarity in ('mythic',):  # cristal partido em duas pontas
+        _poly(c, a, [(L * 0.66, -2.5), (L * 0.9, -3.5), (L * 0.8, 0), (L * 1.02, 1.5), (L * 0.66, 2.5)], g)
+    elif rarity == 'ancestral':  # estrela de quatro pontas
+        _poly(c, a, [(L * 0.66, -2), (L * 0.8, -5), (L * 0.86, -1.5), (L * 1.04, 0), (L * 0.86, 1.5), (L * 0.8, 5), (L * 0.66, 2)], g)
+    else:
+        w = 2.2 if rarity == 'common' else 3.0
+        _poly(c, a, [(L * 0.66, -w), (L * 0.84, -w), (L * 1.0, 0), (L * 0.84, w), (L * 0.66, w)], g)
+    return c.image(OUT)
+
+
+def scepter(rarity: str) -> Image.Image:
+    """Cetro: haste média (60% do cajado) com cabeça coroada — orbe engastado entre garras ou flanges."""
+    c = Canvas()
+    _, metal, gem = TIP[rarity]
+    metal = {'common': IRON, 'uncommon': BRONZE, 'rare': STEEL, 'epic': VIOLET, 'legendary': GOLD, 'mythic': ABYSS, 'ancestral': IVORY}[rarity]
+    trim = GOLD if rarity in ('rare', 'epic', 'legendary', 'ancestral') else IRON
+    a = np.array([5.5, 26.5])
+    L = 30.0
+    _poly(c, a, [(0, -1.2), (L * 0.62, -1.2), (L * 0.62, 1.2), (0, 1.2)], metal)
+    pm = _P(a, 0.5, 0)
+    c.fill(c.mask(lambda d: d.ellipse([pm[0] - 2, pm[1] - 2, pm[0] + 2, pm[1] + 2], fill=1)), trim)
+    _poly(c, a, [(L * 0.56, -3), (L * 0.64, -3), (L * 0.64, 3), (L * 0.56, 3)], trim)
+    # garras da coroa
+    prongs = 3 if rarity in ('common', 'uncommon') else 5
+    for v in np.linspace(-4.5, 4.5, prongs):
+        _poly(c, a, [(L * 0.62, v - 0.9), (L * 0.88, v * 1.25 - 0.4), (L * 0.88, v * 1.25 + 0.6), (L * 0.62, v + 0.9)], trim, shade=False)
+    o = _P(a, L * 0.78, 0)
+    r = 3.2 if rarity in ('common', 'uncommon') else 3.8
+    g = GEMS[gem] if gem else ['#2a2a30', '#5a5a64', '#9a9aa4', '#e0e0e8']
+    c.fill(c.mask(lambda d: d.ellipse([o[0] - r, o[1] - r, o[0] + r, o[1] + r], fill=1)), g)
+    if rarity in ('legendary', 'ancestral'):
+        t = _P(a, L * 0.98, 0)
+        c.fill(c.mask(lambda d: d.polygon([(t[0] - 1.5, t[1] + 1.5), (t[0] + 1, t[1] - 1), (t[0] + 1.5, t[1] + 1.5)], fill=1)), trim)
+    return c.image(OUT)
+
+
+LIMB = {'common': WOOD, 'uncommon': WOOD, 'rare': NAVY, 'epic': VIOLET, 'legendary': CRIMSON, 'mythic': ABYSS, 'ancestral': IVORY}
+STRING = {'common': '#c8b890', 'uncommon': '#d8d0b0', 'rare': '#c8dcff', 'epic': '#f0c8ff', 'legendary': '#ffe0a0', 'mythic': '#d090ff', 'ancestral': '#d8fff8'}
+
+
+def _bow(c: Canvas, rarity: str, height: float, curl: bool) -> None:
+    cx, cy = 13.0, 15.5
+    top, bot = cy - height / 2, cy + height / 2
+    depth = 8.5 if not curl else 10.0
+    ys = np.linspace(top, bot, 40)
+    t = (ys - cy) / (height / 2)
+    xs = cx - 2 + depth * (1 - t ** 2)
+    if curl:  # pontas viradas para a frente (recurvo): a curva inverte no último quarto do braço
+        k = np.clip((np.abs(t) - 0.62) / 0.38, 0, None)
+        xs = xs + 5.5 * k ** 1.6
+    limb = c.mask(lambda d: d.line(list(zip(xs, ys)), fill=1, width=3))
+    c.fill(limb, LIMB[rarity])
+    # empunhadura e reforços
+    grip = c.mask(lambda d: d.rectangle([xs[20] - 2, cy - 3, xs[20] + 1, cy + 3], fill=1))
+    c.fill(grip, BRONZE if rarity in ('common', 'uncommon') else GOLD if rarity in ('legendary', 'ancestral') else IRON)
+    for k in (0, -1):
+        tip = (xs[k], ys[k])
+        cap = c.mask(lambda d, p=tip: d.ellipse([p[0] - 1.5, p[1] - 1.5, p[0] + 1.5, p[1] + 1.5], fill=1))
+        c.fill(cap, GOLD if rarity in ('rare', 'legendary', 'ancestral') else IRON)
+    # corda clara de 1 px, sempre visível
+    s = c.mask(lambda d: d.line([(xs[0] - 0.5, ys[0] + 1), (xs[-1] - 0.5, ys[-1] - 1)], fill=1, width=1))
+    c.rgb[s & ~c.a] = _hex(STRING[rarity])
+    c.a |= s
+    if rarity in ('epic', 'mythic', 'ancestral'):
+        g = GEMS[{'epic': 'magenta', 'mythic': 'violet', 'ancestral': 'cyan'}[rarity]]
+        c.dot([(int(xs[20]) - 1, int(cy))], g[2])
+
+
+def shortbow(rarity: str) -> Image.Image:
+    """Arco curto: 3/4 da altura do longo, curvatura mais fechada, traço da mesma espessura e corda visível."""
+    c = Canvas()
+    _bow(c, rarity, 21.0, curl=False)
+    return c.image(OUT)
+
+
+def recurve(rarity: str) -> Image.Image:
+    """Arco recurvo: altura cheia, pontas viradas para fora, punho reforçado e corda."""
+    c = Canvas()
+    _bow(c, rarity, 27.0, curl=True)
+    return c.image(OUT)

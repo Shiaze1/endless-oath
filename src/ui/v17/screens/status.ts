@@ -1,4 +1,5 @@
 import { computeBuild, type HeroBuild, type StatSource } from '../../../rpg/heroBuild';
+import { skillArt } from '../../../rpg/visual/nodeArt';
 import { HERO_CLASS_NAMES, HERO_NAMES, HERO_TITLES, ITEM_STAT_LABELS, itemPower, itemStats, RARITIES, type HeroId, type ItemStat, type SlotId } from '../../../rpg/items';
 import { LEVEL_CAP, recommendedLevel } from '../../../rpg/balance';
 import { actOf, difficultyById, PRESTIGE_FLOOR, prestigeStatBonus } from '../../../rpg/portals';
@@ -208,7 +209,7 @@ function buildStatus(ctx: ScreenContext): ScreenView {
     for (const s of b.skills) {
       const { cooldown } = skillAtRank(s.def, s.rank, s.coefBonus);
       rows.push(
-        h('div', { class: 'st-skill', title: s.def.description }, img(`${s.def.icon}.png`, ''), h('span.l', {}, s.def.name), h('span.r', {}, `R${s.rank}`), h('b.v', {}, `${fmt1(cooldown * (1 - b.extras.cdr))} s`), h('span.m', {}, `${s.def.mana} mana`)),
+        h('div', { class: 'st-skill', title: s.def.description }, img(skillArt(s.def), ''), h('span.l', {}, s.def.name), h('span.r', {}, `R${s.rank}`), h('b.v', {}, `${fmt1(cooldown * (1 - b.extras.cdr))} s`), h('span.m', {}, `${s.def.mana} mana`)),
       );
     }
     return box('Arma e Habilidades', 'st-skills', ...rows);
@@ -343,7 +344,7 @@ function buildStatus(ctx: ScreenContext): ScreenView {
           const at = skillAtRank(d, Math.max(1, s?.rank ?? 1), s?.coefBonus ?? 0);
           return h(
             'div', { class: `st-scard${s ? ' on' : learned ? '' : ' off'}` },
-            img(`${d.icon}.png`, ''),
+            img(skillArt(d), ''),
             h(
               'div', {},
               h('div.st-sname', {}, d.name, s ? h('span.st-srank', {}, `Rank ${s.rank}`) : h('span', { class: 'st-srank off' }, learned ? 'Fora da barra' : 'Não aprendida')),
@@ -375,9 +376,9 @@ function buildStatus(ctx: ScreenContext): ScreenView {
         tile('icons/mk_star.png', 'Recorde de andar', fmt(rpg.record)),
         tile('icons/mk_crown.png', 'Andar mais alto alcançado', fmt(engine.state.dungeon.highestFloor)),
         tile('runes/emblem_prestigio.png', 'Prestígios', fmt(rpg.prestige)),
-        tile('chests/common.png', 'Baús abertos', fmt(totalOpened)),
+        tile('rpg/chests/common/closed', 'Baús abertos', fmt(totalOpened)),
       ),
-      h('div.st-opened', {}, ...(Object.keys(RARITIES) as (keyof typeof RARITIES)[]).map((r) => h('div', { class: 'st-oc', title: RARITIES[r].name }, img(`chests/${r}.png`, ''), h('b', { style: `color:${RARITIES[r].color}` }, fmt(opened[r] ?? 0))))),
+      h('div.st-opened', {}, ...(Object.keys(RARITIES) as (keyof typeof RARITIES)[]).map((r) => h('div', { class: 'st-oc', title: RARITIES[r].name }, img(`rpg/chests/${r}/closed`, ''), h('b', { style: `color:${RARITIES[r].color}` }, fmt(opened[r] ?? 0))))),
       h('div.st-foot', {}, 'Totais da conta desde o início da jornada.'),
     );
   }

@@ -89,7 +89,7 @@ function buildPortals(ctx: ScreenContext): ScreenView {
   const modeRepeat = button('Repetir', 'dark', { size: 'sm', icon: CYCLE_SVG, title: 'Ao concluir um andar, joga o mesmo de novo' });
   const travelBtn = h('button', { type: 'button', class: 'pt-big green' }, img('scenes/portal_arch.webp', ''), h('span', {}, 'Viajar'));
   const frontierBtn = h('button', { type: 'button', class: 'pt-big blue' }, h('span', { html: CYCLE_SVG, class: 'pt-ico', 'aria-hidden': 'true' }), h('span', {}, 'Fronteira'));
-  const chestsBtn = h('button', { type: 'button', class: 'pt-big brown' }, img('chests/rare.png', ''), h('span', {}, 'Ver baús'));
+  const chestsBtn = h('button', { type: 'button', class: 'pt-big brown' }, img('rpg/chests/rare/closed', ''), h('span', {}, 'Ver baús'));
   side.append(
     h('span', { class: 'v17-corner tl', 'aria-hidden': 'true' }),
     h('span', { class: 'v17-corner tr', 'aria-hidden': 'true' }),
@@ -221,7 +221,7 @@ function buildPortals(ctx: ScreenContext): ScreenView {
     scroll.replaceChildren(h('b', {}, `Ato ${ROMAN[a.index - 1]}`), h('span', {}, a.name));
     const total = (a.maxFloor ?? a.lastFloor) - a.minFloor + 1;
     const done = Math.max(0, Math.min(total, frontier() - a.minFloor));
-    progress.replaceChildren(h('div', {}, `Progresso do Ato ${ROMAN[a.index - 1]}`), meter(done / total, `${done} / ${a.maxFloor ? total : '∞'}`, 'green'), img('chests/rare.png', '', 'pt-pchest'));
+    progress.replaceChildren(h('div', {}, `Progresso do Ato ${ROMAN[a.index - 1]}`), meter(done / total, `${done} / ${a.maxFloor ? total : '∞'}`, 'green'), img('rpg/chests/rare/closed', '', 'pt-pchest'));
     const next = acts(frontier())[a.index];
     portalLabel.replaceChildren(h('b', {}, next ? 'Portal do Próximo Ato' : 'Portal do Infinito'), h('span', {}, next ? `${next.name} · andar ${next.minFloor}` : 'Abre com o prestígio'));
     portalLabel.onclick = next ? () => selectAct(a.index) : () => ctx.toast('O Portal do Infinito abre com o prestígio.');
@@ -294,12 +294,12 @@ function buildPortals(ctx: ScreenContext): ScreenView {
       h('div.pt-row', {}, h('span', { class: `pt-sico ${f < fr ? 'ok' : ''}`, html: f <= fr ? CHECK_SVG : LOCK_SVG, 'aria-hidden': 'true' }), h('span', {}, 'Status do Andar:'), h('b', { class: `pt-status s-${status}` }, status)),
       h('div.pt-row', {}, img('icons/stat_atk.png', ''), h('span', {}, 'Nível Recomendado:'), h('b', {}, String(rec))),
       h('div.pt-row', {}, img('icons/stat_hp.png', ''), h('span', {}, 'Seu Nível:'), h('b', { class: lvl >= rec ? 'up' : 'down' }, `${lvl} (${lvl >= rec ? '▲' : '▼'} ${Math.abs(lvl - rec)})`)),
-      h('div.pt-row', {}, img(`chests/${rarityAt(tier)}.png`, ''), h('span', {}, 'Baú máximo:'), h('b', { style: `color:${RARITIES[rarityAt(tier)].color}` }, RARITIES[rarityAt(tier)].name)),
+      h('div.pt-row', {}, img(`rpg/chests/${rarityAt(tier)}/closed`, ''), h('span', {}, 'Baú máximo:'), h('b', { style: `color:${RARITIES[rarityAt(tier)].color}` }, RARITIES[rarityAt(tier)].name)),
       sectionHead('Recompensas do Andar', true),
       h(
         'div.pt-rewards', {},
-        rewardTile('chests/common.png', pct(chance, 0), 'Chance de baú ao concluir este andar agora (sobe 5 p.p. a cada andar sem baú)'),
-        ...table.map((p, i) => (p > 0 && i > 0 ? rewardTile(`chests/${rarityAt(i)}.png`, pct(p, p < 0.1 ? 1 : 0), `Se sair baú: ${pct(p, 1)} de ser ${RARITIES[rarityAt(i)].name}`) : null)).filter((x) => x !== null).slice(0, 4),
+        rewardTile('rpg/chests/common/closed', pct(chance, 0), 'Chance de baú ao concluir este andar agora (sobe 5 p.p. a cada andar sem baú)'),
+        ...table.map((p, i) => (p > 0 && i > 0 ? rewardTile(`rpg/chests/${rarityAt(i)}/closed`, pct(p, p < 0.1 ? 1 : 0), `Se sair baú: ${pct(p, 1)} de ser ${RARITIES[rarityAt(i)].name}`) : null)).filter((x) => x !== null).slice(0, 4),
       ),
       sectionHead('Detalhes', true),
       h('div.pt-obj', {}, h('span', { class: 'pt-sico ok', html: CHECK_SVG }), `${GameConfig.dungeon.enemiesPerFloor} inimigos${boss ? ' — o 5º é o chefe (vida ×4)' : ''}`),

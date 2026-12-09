@@ -800,3 +800,66 @@
   font-size: 15px;
   white-space: nowrap;
 }
+
+/* V1.8: abertura do baú — baú da raridade (pixel art 48 px ×4), tremor, troca para aberto e clarão */
+.lt-chestfx {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 58%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.78) 70%);
+  pointer-events: none;
+}
+.lt-chestfx[hidden] {
+  display: none;
+}
+.lt-chestfx > img {
+  grid-area: 1 / 1;
+  width: 192px;
+  height: 192px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.8));
+}
+.lt-chestfx .lt-fx-open {
+  opacity: 0;
+}
+.lt-fx-burst {
+  grid-area: 1 / 1;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow, #ffd36a) 85%, #fff) 0%, color-mix(in srgb, var(--glow, #ffd36a) 45%, transparent) 38%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.4);
+}
+.lt-chestfx.shake .lt-fx-closed {
+  animation: lt-chest-shake 0.62s steps(2) both;
+}
+.lt-chestfx.opened .lt-fx-closed {
+  opacity: 0;
+}
+.lt-chestfx.opened .lt-fx-open {
+  opacity: 1;
+  animation: lt-chest-pop 0.52s ease-out both;
+}
+.lt-chestfx.opened .lt-fx-burst {
+  animation: lt-chest-burst 0.52s ease-out both;
+}
+@keyframes lt-chest-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 0) rotate(-2deg); }
+  40% { transform: translate(4px, -2px) rotate(2deg); }
+  60% { transform: translate(-3px, 0) rotate(-1deg); }
+  80% { transform: translate(3px, -1px) rotate(1deg); }
+}
+@keyframes lt-chest-pop {
+  0% { transform: translateY(4px) scale(0.96); }
+  60% { transform: translateY(-4px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes lt-chest-burst {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
