@@ -1,5 +1,6 @@
 import { RARITIES, type Item, type Rarity } from '../../rpg/items';
 import { assetUrl } from '../../rpg/visual/assets';
+import { itemArtId, type ItemArtPick } from '../../rpg/visual/itemArt';
 import './kit.css';
 
 /**
@@ -43,7 +44,10 @@ export function append(el: Element, children: (Child | Child[])[]): void {
 }
 
 export function img(src: string, alt = '', cls = ''): HTMLImageElement {
-  return h('img', { src: src.startsWith('/') ? src : asset(src), alt, class: cls || undefined, loading: 'lazy', decoding: 'async', draggable: 'false' });
+  const url = src.startsWith('/') ? src : asset(src);
+  // V1.8: pixel art de verdade (grade nativa) nunca é suavizada ao escalar
+  const c = url.includes('/assets/rpg/') ? `${cls} v18-px`.trim() : cls;
+  return h('img', { src: url, alt, class: c || undefined, loading: 'lazy', decoding: 'async', draggable: 'false' });
 }
 
 // ---------------------------------------------------------------- formatting
@@ -133,7 +137,8 @@ export function note(text: string): HTMLElement {
 }
 
 // ---------------------------------------------------------------- items
-export const itemIcon = (item: Pick<Item, 'icon'>): string => asset(`items/${item.icon}`);
+/** V1.8: arte do item pelo manifesto (arquétipo + raridade + semente); o `icon` do save só é usado como último recurso. */
+export const itemIcon = (item: ItemArtPick): string => asset(itemArtId(item));
 
 export interface SlotOptions {
   size?: number | undefined;

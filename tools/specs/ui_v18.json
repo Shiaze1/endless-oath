@@ -1,0 +1,4256 @@
+{
+ "about": "V1.8: assets RPG redesenhados em pixel art a partir das pranchas (tools/art/v18_build.py). Gerado; não edite à mão.",
+ "items": [
+  {
+   "id": "rpg/equipment/helmet/helmet_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    39,
+    142,
+    110,
+    216
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    184,
+    142,
+    249,
+    219
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    326,
+    134,
+    400,
+    218
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    469,
+    142,
+    536,
+    219
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    595,
+    132,
+    688,
+    222
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    750,
+    133,
+    835,
+    220
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    895,
+    133,
+    976,
+    220
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1040,
+    140,
+    1122,
+    219
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1188,
+    132,
+    1262,
+    218
+   ]
+  },
+  {
+   "id": "rpg/equipment/helmet/helmet_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1314,
+    128,
+    1428,
+    223
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    24,
+    243,
+    113,
+    317
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    169,
+    240,
+    266,
+    319
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    307,
+    236,
+    411,
+    317
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    449,
+    236,
+    559,
+    323
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    592,
+    239,
+    692,
+    321
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    739,
+    239,
+    842,
+    320
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    877,
+    235,
+    992,
+    322
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1021,
+    236,
+    1144,
+    323
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1170,
+    233,
+    1281,
+    318
+   ]
+  },
+  {
+   "id": "rpg/equipment/armor/armor_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1311,
+    235,
+    1434,
+    324
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    31,
+    331,
+    102,
+    394
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    177,
+    328,
+    248,
+    394
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    319,
+    328,
+    392,
+    393
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    459,
+    329,
+    534,
+    395
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    603,
+    328,
+    681,
+    394
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    750,
+    329,
+    822,
+    394
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    894,
+    328,
+    978,
+    396
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1040,
+    329,
+    1117,
+    395
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1188,
+    328,
+    1264,
+    394
+   ]
+  },
+  {
+   "id": "rpg/equipment/gloves/gloves_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1333,
+    326,
+    1411,
+    392
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    26,
+    405,
+    102,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    171,
+    406,
+    246,
+    468
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    312,
+    405,
+    392,
+    468
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    455,
+    403,
+    538,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    598,
+    404,
+    681,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    746,
+    401,
+    824,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    890,
+    401,
+    975,
+    470
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1029,
+    401,
+    1120,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1181,
+    403,
+    1264,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/boots/boots_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1325,
+    401,
+    1412,
+    469
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    33,
+    485,
+    92,
+    537
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    182,
+    481,
+    245,
+    537
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    326,
+    482,
+    388,
+    537
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    466,
+    481,
+    532,
+    539
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    608,
+    480,
+    677,
+    541
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    755,
+    481,
+    823,
+    543
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    897,
+    481,
+    967,
+    543
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1045,
+    481,
+    1111,
+    543
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1194,
+    481,
+    1261,
+    543
+   ]
+  },
+  {
+   "id": "rpg/equipment/ring/ring_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1339,
+    482,
+    1408,
+    543
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    34,
+    554,
+    98,
+    624
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    181,
+    549,
+    240,
+    624
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    325,
+    549,
+    383,
+    624
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    464,
+    549,
+    528,
+    625
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    611,
+    549,
+    676,
+    630
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    753,
+    550,
+    827,
+    628
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    896,
+    551,
+    965,
+    629
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1042,
+    551,
+    1114,
+    623
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1190,
+    550,
+    1263,
+    628
+   ]
+  },
+  {
+   "id": "rpg/equipment/amulet/amulet_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1334,
+    551,
+    1413,
+    632
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    27,
+    643,
+    109,
+    683
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    169,
+    644,
+    254,
+    688
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    310,
+    642,
+    399,
+    683
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    451,
+    643,
+    541,
+    688
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    596,
+    638,
+    691,
+    691
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    746,
+    640,
+    835,
+    689
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    887,
+    640,
+    980,
+    689
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1031,
+    642,
+    1127,
+    688
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1178,
+    638,
+    1276,
+    689
+   ]
+  },
+  {
+   "id": "rpg/equipment/bracelet/bracelet_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1327,
+    640,
+    1421,
+    690
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_01",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "common",
+   "family": "errante",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    43,
+    698,
+    93,
+    752
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_02",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "uncommon",
+   "family": "ferro_juramento",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    179,
+    697,
+    234,
+    753
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_03",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "vigilia_ruinas",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    318,
+    697,
+    385,
+    754
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_04",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "rare",
+   "family": "guardiao_raizes",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    462,
+    697,
+    531,
+    755
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_05",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "legendary",
+   "family": "ordem_carmesim",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    604,
+    697,
+    681,
+    758
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_06",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "reliquias_abissais",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    761,
+    697,
+    820,
+    759
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_07",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_veu",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    901,
+    698,
+    963,
+    757
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_08",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "mythic",
+   "family": "abismo_profundo",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1045,
+    698,
+    1110,
+    757
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_09",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "epic",
+   "family": "cristal_gelido",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1198,
+    698,
+    1257,
+    758
+   ]
+  },
+  {
+   "id": "rpg/equipment/earring/earring_10",
+   "status": "candidate",
+   "category": "equipment",
+   "rarity": "ancestral",
+   "family": "legado_infinito",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1337,
+    698,
+    1413,
+    758
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    8,
+    774,
+    68,
+    842
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    8,
+    774,
+    68,
+    842
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    8,
+    923,
+    54,
+    969
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    744,
+    924,
+    792,
+    968
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    8,
+    1029,
+    50,
+    1076
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    746,
+    1033,
+    785,
+    1071
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    74,
+    776,
+    144,
+    850
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    74,
+    776,
+    144,
+    850
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    82,
+    920,
+    135,
+    972
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    817,
+    921,
+    869,
+    970
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    79,
+    1029,
+    124,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    823,
+    1030,
+    867,
+    1073
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    157,
+    775,
+    226,
+    850
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    157,
+    775,
+    226,
+    850
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    161,
+    921,
+    216,
+    974
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    901,
+    920,
+    953,
+    968
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    155,
+    1028,
+    203,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    903,
+    1029,
+    950,
+    1074
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    233,
+    775,
+    300,
+    852
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    233,
+    775,
+    300,
+    852
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    241,
+    921,
+    293,
+    975
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    980,
+    917,
+    1037,
+    970
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    238,
+    1030,
+    284,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    989,
+    1032,
+    1032,
+    1073
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    320,
+    775,
+    393,
+    852
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    320,
+    775,
+    393,
+    852
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    324,
+    921,
+    379,
+    975
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1064,
+    923,
+    1116,
+    972
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    318,
+    1030,
+    368,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1068,
+    1029,
+    1116,
+    1075
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    395,
+    776,
+    466,
+    853
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    395,
+    776,
+    466,
+    853
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    401,
+    921,
+    459,
+    975
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1140,
+    921,
+    1191,
+    971
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    395,
+    1029,
+    446,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1152,
+    1030,
+    1198,
+    1074
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    477,
+    776,
+    548,
+    853
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    477,
+    776,
+    548,
+    853
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    485,
+    923,
+    541,
+    975
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1221,
+    922,
+    1276,
+    973
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    479,
+    1030,
+    528,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1231,
+    1031,
+    1278,
+    1076
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    559,
+    779,
+    637,
+    853
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    559,
+    779,
+    637,
+    853
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    572,
+    923,
+    628,
+    976
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1304,
+    922,
+    1358,
+    974
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    561,
+    1028,
+    609,
+    1078
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1307,
+    1029,
+    1356,
+    1077
+   ]
+  },
+  {
+   "id": "rpg/weapons/sword/sword_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    644,
+    777,
+    719,
+    853
+   ]
+  },
+  {
+   "id": "rpg/weapons/greatsword/greatsword_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    644,
+    777,
+    719,
+    853
+   ],
+   "variant": "lâmina alargada da espada da prancha"
+  },
+  {
+   "id": "rpg/weapons/staff/staff_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    652,
+    921,
+    709,
+    976
+   ]
+  },
+  {
+   "id": "rpg/weapons/wand/wand_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1379,
+    922,
+    1434,
+    974
+   ],
+   "variant": "haste curta"
+  },
+  {
+   "id": "rpg/weapons/scepter/scepter_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    636,
+    1031,
+    685,
+    1080
+   ]
+  },
+  {
+   "id": "rpg/weapons/orb/orb_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1382,
+    1029,
+    1433,
+    1077
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    10,
+    856,
+    60,
+    908
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    10,
+    974,
+    56,
+    1021
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    81,
+    856,
+    134,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    80,
+    976,
+    130,
+    1022
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    162,
+    855,
+    216,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    163,
+    975,
+    214,
+    1023
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    242,
+    856,
+    293,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    240,
+    976,
+    292,
+    1023
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    326,
+    855,
+    377,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    325,
+    976,
+    379,
+    1024
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    403,
+    855,
+    458,
+    914
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    406,
+    977,
+    460,
+    1024
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    489,
+    855,
+    540,
+    913
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    487,
+    977,
+    541,
+    1025
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    569,
+    856,
+    625,
+    915
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    574,
+    976,
+    627,
+    1024
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    649,
+    855,
+    708,
+    915
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    652,
+    976,
+    713,
+    1028
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_10",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    740,
+    854,
+    783,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_10",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    740,
+    972,
+    788,
+    1020
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_11",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    819,
+    854,
+    866,
+    910
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_11",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    821,
+    974,
+    870,
+    1020
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_12",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    902,
+    854,
+    953,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_12",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    904,
+    975,
+    957,
+    1023
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_13",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    991,
+    854,
+    1040,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_13",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    985,
+    975,
+    1039,
+    1023
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_14",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1074,
+    854,
+    1124,
+    913
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_14",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1065,
+    975,
+    1120,
+    1022
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_15",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1152,
+    855,
+    1198,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_15",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1143,
+    975,
+    1195,
+    1023
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_16",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1222,
+    855,
+    1268,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_16",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1223,
+    975,
+    1279,
+    1024
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_17",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1298,
+    858,
+    1339,
+    911
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_17",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1304,
+    976,
+    1358,
+    1024
+   ]
+  },
+  {
+   "id": "rpg/weapons/quiver/quiver_18",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1383,
+    854,
+    1437,
+    913
+   ]
+  },
+  {
+   "id": "rpg/weapons/grimoire/grimoire_18",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1377,
+    976,
+    1436,
+    1025
+   ]
+  },
+  {
+   "id": "rpg/weapons/longbow/longbow_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    731,
+    778,
+    799,
+    846
+   ]
+  },
+  {
+   "id": "rpg/weapons/longbow/longbow_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    815,
+    778,
+    877,
+    849
+   ]
+  },
+  {
+   "id": "rpg/weapons/longbow/longbow_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1062,
+    778,
+    1135,
+    853
+   ]
+  },
+  {
+   "id": "rpg/weapons/longbow/longbow_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1141,
+    777,
+    1203,
+    849
+   ]
+  },
+  {
+   "id": "rpg/weapons/longbow/longbow_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1212,
+    778,
+    1279,
+    849
+   ]
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    897,
+    779,
+    965,
+    851
+   ]
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    987,
+    778,
+    1050,
+    852
+   ]
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1295,
+    777,
+    1356,
+    852
+   ]
+  },
+  {
+   "id": "rpg/weapons/recurve/recurve_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1371,
+    777,
+    1436,
+    849
+   ]
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    731,
+    778,
+    799,
+    846
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    815,
+    778,
+    877,
+    849
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    897,
+    779,
+    965,
+    851
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    987,
+    778,
+    1050,
+    852
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1062,
+    778,
+    1135,
+    853
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1141,
+    777,
+    1203,
+    849
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1212,
+    778,
+    1279,
+    849
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_08",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1295,
+    777,
+    1356,
+    852
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shortbow/shortbow_09",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "equipamentos_do_juramento_eterno_em_pixel_art.png",
+   "box": [
+    1371,
+    777,
+    1436,
+    849
+   ],
+   "variant": "arco reduzido"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_01",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_02",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_03",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_04",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_05",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_06",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/shield/shield_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/weapons/mace/mace_07",
+   "status": "candidate",
+   "category": "weapon",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "autoral (fora das pranchas)"
+  },
+  {
+   "id": "rpg/frames/rarity_common",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "common",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_uncommon",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "uncommon",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_rare",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "rare",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_epic",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "epic",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_legendary",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "legendary",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_mythic",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "mythic",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/frames/rarity_ancestral",
+   "status": "candidate",
+   "category": "ui",
+   "rarity": "ancestral",
+   "src": "tools/art/forge.py",
+   "variant": "moldura de raridade (componente independente)"
+  },
+  {
+   "id": "rpg/chests/common/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "common",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    95,
+    240,
+    330,
+    401
+   ]
+  },
+  {
+   "id": "rpg/chests/common/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "common",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    95,
+    402,
+    330,
+    572
+   ]
+  },
+  {
+   "id": "rpg/chests/uncommon/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "uncommon",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    428,
+    236,
+    676,
+    400
+   ]
+  },
+  {
+   "id": "rpg/chests/uncommon/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "uncommon",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    428,
+    400,
+    676,
+    573
+   ]
+  },
+  {
+   "id": "rpg/chests/rare/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "rare",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    766,
+    234,
+    1024,
+    397
+   ]
+  },
+  {
+   "id": "rpg/chests/rare/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "rare",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    766,
+    397,
+    1024,
+    575
+   ]
+  },
+  {
+   "id": "rpg/chests/epic/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "epic",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    1102,
+    228,
+    1370,
+    394
+   ]
+  },
+  {
+   "id": "rpg/chests/epic/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "epic",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    1102,
+    394,
+    1370,
+    575
+   ]
+  },
+  {
+   "id": "rpg/chests/legendary/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "legendary",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    124,
+    650,
+    451,
+    840
+   ]
+  },
+  {
+   "id": "rpg/chests/legendary/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "legendary",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    124,
+    842,
+    451,
+    1080
+   ]
+  },
+  {
+   "id": "rpg/chests/mythic/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "mythic",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    534,
+    652,
+    895,
+    844
+   ]
+  },
+  {
+   "id": "rpg/chests/mythic/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "mythic",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    534,
+    844,
+    895,
+    1080
+   ]
+  },
+  {
+   "id": "rpg/chests/ancestral/closed",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "ancestral",
+   "variant": "fechado",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    971,
+    650,
+    1336,
+    836
+   ]
+  },
+  {
+   "id": "rpg/chests/ancestral/open",
+   "status": "candidate",
+   "category": "chest",
+   "rarity": "ancestral",
+   "variant": "aberto",
+   "src": "baús_das_sete_raridades_do_juramento.png",
+   "box": [
+    971,
+    836,
+    1336,
+    1080
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bussola",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    185,
+    242,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/mapa",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    185,
+    402,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/montanha",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    423,
+    185,
+    560,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/placa",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    580,
+    185,
+    716,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/luneta",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    185,
+    874,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/portal_marco",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    185,
+    1031,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/camadas",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    185,
+    1189,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/portal",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    185,
+    1350,
+    305
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bau_gema",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    330,
+    242,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bau_aberto",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    330,
+    402,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bau_mais",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    423,
+    330,
+    560,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bolsa",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    580,
+    330,
+    716,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/espadas_louro",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    330,
+    874,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/caveira_coroada",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    330,
+    1031,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/estrela_louro",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    330,
+    1189,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/demonio",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    330,
+    1350,
+    450
+   ]
+  },
+  {
+   "id": "rpg/runes/account/moedas",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    475,
+    242,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/moeda",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    475,
+    402,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/coroa",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    475,
+    874,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/infinito",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    475,
+    1031,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/ampulheta",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    475,
+    1189,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/acampamento",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    475,
+    1350,
+    595
+   ]
+  },
+  {
+   "id": "rpg/runes/account/espada",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    615,
+    242,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/mira",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    615,
+    402,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/impacto",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    423,
+    615,
+    560,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/impacto_duplo",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    580,
+    615,
+    716,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/espada_fogo",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    615,
+    874,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/flecha_arcana",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    615,
+    1031,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/grimorio",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    615,
+    1189,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/triade",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    615,
+    1350,
+    735
+   ]
+  },
+  {
+   "id": "rpg/runes/account/cruz_vida",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    750,
+    242,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/coracao",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    750,
+    402,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/escudo_cruz",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    423,
+    750,
+    560,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/divisa",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    580,
+    750,
+    716,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/cupula",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    750,
+    874,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/torre",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    750,
+    1031,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/cura",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    750,
+    1189,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/escudo_orbita",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    750,
+    1350,
+    870
+   ]
+  },
+  {
+   "id": "rpg/runes/account/mochila",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    101,
+    885,
+    242,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/lingotes",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    263,
+    885,
+    402,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/bigorna",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    423,
+    885,
+    560,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/cubo",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    580,
+    885,
+    716,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/engrenagens",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    735,
+    885,
+    874,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/pedra_runica",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    893,
+    885,
+    1031,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/constelacao",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1052,
+    885,
+    1189,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/runes/account/cristal",
+   "status": "candidate",
+   "category": "rune",
+   "src": "atlas_de_runas_da_conta.png",
+   "box": [
+    1211,
+    885,
+    1350,
+    1005
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/corte_juramento",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    268,
+    148,
+    352,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/escudo_sagrado",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    416,
+    148,
+    500,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/investida",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    564,
+    148,
+    648,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/muralha",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    712,
+    148,
+    796,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/machado",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    860,
+    148,
+    944,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/prece",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1008,
+    148,
+    1092,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/estandarte",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1156,
+    148,
+    1240,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/elmo_aureo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1304,
+    148,
+    1388,
+    232
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/contra_ataque",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    268,
+    263,
+    352,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/parede_escudos",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    416,
+    263,
+    500,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/couraca_viva",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    564,
+    263,
+    648,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/ira_justa",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    712,
+    263,
+    796,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/martelo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    860,
+    263,
+    944,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/portao_fortaleza",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1008,
+    263,
+    1092,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/cruz_sagrada",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1156,
+    263,
+    1240,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/darion/tropa",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1304,
+    263,
+    1388,
+    347
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/raio_arcano",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    272,
+    386,
+    348,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/vortice_agua",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    420,
+    386,
+    496,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/cupula_veu",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    568,
+    386,
+    644,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/relogio",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    716,
+    386,
+    792,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/meteoros",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    864,
+    386,
+    940,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/eclipse",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1012,
+    386,
+    1088,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/atomo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1160,
+    386,
+    1236,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/tomo_aberto",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1308,
+    386,
+    1384,
+    462
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/pentagrama",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    272,
+    496,
+    348,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/cristais",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    420,
+    496,
+    496,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/passo_fantasma",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    568,
+    496,
+    644,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/ampulheta",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    716,
+    496,
+    792,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/estrela_orbital",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    864,
+    496,
+    940,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/galaxia",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1012,
+    496,
+    1088,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/mente_estelar",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1160,
+    496,
+    1236,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/selene/mao_chama",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1308,
+    496,
+    1384,
+    572
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/flecha_sombria",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    271,
+    613,
+    350,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/olho_alvo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    419,
+    613,
+    498,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/corrida",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    567,
+    613,
+    646,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/marca_cervo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    715,
+    613,
+    794,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/tres_flechas",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    863,
+    613,
+    942,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/explosao_sombria",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1011,
+    613,
+    1090,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/capuz",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1159,
+    613,
+    1238,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/corvo_lunar",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1307,
+    613,
+    1386,
+    692
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/armadilha",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    271,
+    723,
+    350,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/passo_sombrio",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    419,
+    723,
+    498,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/caveira",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    567,
+    723,
+    646,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/chuva_flechas",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    715,
+    723,
+    794,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/duplo_sombrio",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    863,
+    723,
+    942,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/nevoa",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1011,
+    723,
+    1090,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/arvore_olho",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1159,
+    723,
+    1238,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/nyra/mira",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1307,
+    723,
+    1386,
+    802
+   ]
+  },
+  {
+   "id": "rpg/talents/shared/pocao_vida",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    273,
+    843,
+    347,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/pocao_mana",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    421,
+    843,
+    495,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/carne",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    569,
+    843,
+    643,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/bota_alada",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    717,
+    843,
+    791,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/mochila",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    865,
+    843,
+    939,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/moedas",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1013,
+    843,
+    1087,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/bigorna",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1161,
+    843,
+    1235,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/pergaminho",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1309,
+    843,
+    1383,
+    917
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/braco",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    271,
+    948,
+    350,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/coracao",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    419,
+    948,
+    498,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/trevo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    567,
+    948,
+    646,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/alvo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    715,
+    948,
+    794,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/setas",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    863,
+    948,
+    942,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/grupo",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1011,
+    948,
+    1090,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/fogueira",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1159,
+    948,
+    1238,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  },
+  {
+   "id": "rpg/talents/shared/lanterna",
+   "status": "candidate",
+   "category": "talent",
+   "src": "atlas_de_talentos_em_pixel_art.png",
+   "box": [
+    1307,
+    948,
+    1386,
+    1027
+   ],
+   "variant": "símbolo comum (mesmo desenho para os três heróis)"
+  }
+ ]
+}

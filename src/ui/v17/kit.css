@@ -1022,3 +1022,43 @@
   position: fixed;
   bottom: 24px;
 }
+
+/* V1.8: arte RPG em pixel art (grade nativa 32/48 px, exportada em escala inteira) */
+img.v18-px {
+  image-rendering: pixelated;
+}
+
+/* V1.8: moldura de raridade em pixel art, componente independente do ícone (rpg/frames/rarity_*).
+   A forma dos cantos muda por raridade; a cor da borda continua como reforço. */
+.v17-slot[data-rarity]:not(.empty) {
+  border-color: transparent;
+}
+.v17-slot[data-rarity]:not(.empty)::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: var(--rframe) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.v17-slot[data-rarity='common'] {
+  --rframe: url('/assets/rpg/frames/rarity_common.png');
+}
+.v17-slot[data-rarity='uncommon'] {
+  --rframe: url('/assets/rpg/frames/rarity_uncommon.png');
+}
+.v17-slot[data-rarity='rare'] {
+  --rframe: url('/assets/rpg/frames/rarity_rare.png');
+}
+.v17-slot[data-rarity='epic'] {
+  --rframe: url('/assets/rpg/frames/rarity_epic.png');
+}
+.v17-slot[data-rarity='legendary'] {
+  --rframe: url('/assets/rpg/frames/rarity_legendary.png');
+}
+.v17-slot[data-rarity='mythic'] {
+  --rframe: url('/assets/rpg/frames/rarity_mythic.png');
+}
+.v17-slot[data-rarity='ancestral'] {
+  --rframe: url('/assets/rpg/frames/rarity_ancestral.png');
+}
