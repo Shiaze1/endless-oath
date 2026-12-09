@@ -27,6 +27,7 @@ npm run build      # typecheck + build de produção em dist/
 - [Roadmap](docs/ROADMAP.md)
 - [Balanceamento](docs/GAME_BALANCE.md)
 - [Changelog](docs/CHANGELOG.md)
+- [Publicar no Cloudflare Pages](docs/DEPLOY.md)
 
 Status: Fases 0, 1 e 2 concluídas (save local, pontos de atributo, progresso offline), direção visual V1.1, ambiente V1.5 (Floresta Amazônica, andares 1–50) e interface V1.6.
 
