@@ -8,27 +8,48 @@ export const BASIC_ATTACK_MULTIPLIER = 1;
 /** Tolerance for floating point accumulation of fixed steps. */
 const TIMER_EPSILON = 1e-9;
 
-export function attackInterval(c: Combatant): number {
-  return 1 / Math.max(0.05, c.stats.attackSpeed);
+export function attackInterval(c: Combatant, speedMultiplier = 1): number {
+  return 1 / Math.max(0.05, c.stats.attackSpeed * speedMultiplier);
+}
+
+/**
+ * Optional rules layered on a duel (V1.7: weapons, skills, runes). Without
+ * hooks every function here behaves exactly as before.
+ */
+export interface CombatHooks {
+  /** Which stats an attack uses and its multiplier (weapon coefficient, marks, boss damage). */
+  attackProfile?(attacker: Combatant, target: Combatant): { attack: number; defense: number; multiplier: number };
+  /** Extra dodge chance of a target (temporary buffs). */
+  dodgeBonus?(target: Combatant): number;
+  /** Attack-speed multiplier (slows, stuns → 0). */
+  speedMultiplier?(c: Combatant): number;
+  /** Final damage a target takes after mitigation (barriers, damage reduction, block). */
+  incoming?(target: Combatant, attacker: Combatant, amount: number): number;
+  /** Called after a landed hit (life steal, retaliation). */
+  afterHit?(attacker: Combatant, target: Combatant, result: AttackResult): void;
 }
 
 /** Resolves one attack from `attacker` on `target`, mutating the target's HP. */
-export function performAttack(attacker: Combatant, target: Combatant, rng: Rng): AttackResult {
+export function performAttack(attacker: Combatant, target: Combatant, rng: Rng, hooks?: CombatHooks, skillMultiplier = BASIC_ATTACK_MULTIPLIER): AttackResult {
+  const profile = hooks?.attackProfile?.(attacker, target) ?? { attack: attacker.stats.attack, defense: target.stats.defense, multiplier: 1 };
   const outcome = calculateDamage(
     {
-      attack: attacker.stats.attack,
-      skillMultiplier: BASIC_ATTACK_MULTIPLIER,
-      targetDefense: target.stats.defense,
+      attack: profile.attack,
+      skillMultiplier: skillMultiplier * profile.multiplier,
+      targetDefense: profile.defense,
       critChance: attacker.stats.critChance,
       critMultiplier: attacker.stats.critMultiplier,
-      dodgeChance: target.stats.dodgeChance,
+      dodgeChance: target.stats.dodgeChance + (hooks?.dodgeBonus?.(target) ?? 0),
     },
     () => rng.next(),
   );
+  if (!outcome.dodged && hooks?.incoming) outcome.amount = Math.max(0, Math.round(hooks.incoming(target, attacker, outcome.amount)));
   target.hp = Math.max(0, target.hp - outcome.amount);
   const killed = target.hp <= 0;
   if (killed) target.alive = false;
-  return { attackerId: attacker.id, targetId: target.id, ...outcome, killed };
+  const result: AttackResult = { attackerId: attacker.id, targetId: target.id, ...outcome, killed };
+  if (!outcome.dodged) hooks?.afterHit?.(attacker, target, result);
+  return result;
 }
 
 /**
@@ -36,18 +57,20 @@ export function performAttack(attacker: Combatant, target: Combatant, rng: Rng):
  * attacks once its interval is reached. The hero acts first within a step.
  * Returns every attack resolved during the step, in order.
  */
-export function stepDuel(hero: Combatant, enemy: Combatant, dt: number, rng: Rng): AttackResult[] {
+export function stepDuel(hero: Combatant, enemy: Combatant, dt: number, rng: Rng, hooks?: CombatHooks): AttackResult[] {
   const results: AttackResult[] = [];
   for (const [attacker, target] of [
     [hero, enemy],
     [enemy, hero],
   ] as const) {
     if (!attacker.alive) continue;
+    const speed = hooks?.speedMultiplier?.(attacker) ?? 1;
+    if (speed <= 0) continue;
     attacker.attackTimer += dt;
-    const interval = attackInterval(attacker);
+    const interval = attackInterval(attacker, speed);
     while (attacker.attackTimer + TIMER_EPSILON >= interval && attacker.alive && target.alive) {
       attacker.attackTimer -= interval;
-      results.push(performAttack(attacker, target, rng));
+      results.push(performAttack(attacker, target, rng, hooks));
     }
   }
   return results;

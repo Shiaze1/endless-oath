@@ -1,0 +1,2140 @@
+{
+ "note": "V1.7: elementos individuais recortados das artes conceituais (provis\u00f3rio at\u00e9 os assets finais). Nunca telas inteiras.",
+ "items": [
+  {
+   "id": "runes/exp_book",
+   "src": "02_arvore_runas.png",
+   "box": [
+    212,
+    232,
+    253,
+    269
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_boots",
+   "src": "02_arvore_runas.png",
+   "box": [
+    291,
+    212,
+    333,
+    248
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_spyglass",
+   "src": "02_arvore_runas.png",
+   "box": [
+    376,
+    216,
+    418,
+    249
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_tent",
+   "src": "02_arvore_runas.png",
+   "box": [
+    448,
+    257,
+    489,
+    294
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_mountain",
+   "src": "02_arvore_runas.png",
+   "box": [
+    292,
+    284,
+    334,
+    321
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_lantern",
+   "src": "02_arvore_runas.png",
+   "box": [
+    376,
+    282,
+    418,
+    319
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/exp_signpost",
+   "src": "02_arvore_runas.png",
+   "box": [
+    449,
+    326,
+    490,
+    363
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_swords",
+   "src": "02_arvore_runas.png",
+   "box": [
+    557,
+    195,
+    597,
+    233
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_gauntlet",
+   "src": "02_arvore_runas.png",
+   "box": [
+    667,
+    196,
+    707,
+    233
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_target",
+   "src": "02_arvore_runas.png",
+   "box": [
+    757,
+    196,
+    797,
+    233
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_burst",
+   "src": "02_arvore_runas.png",
+   "box": [
+    618,
+    238,
+    658,
+    275
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_heart",
+   "src": "02_arvore_runas.png",
+   "box": [
+    708,
+    257,
+    749,
+    295
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_shield",
+   "src": "02_arvore_runas.png",
+   "box": [
+    812,
+    243,
+    852,
+    281
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_slash",
+   "src": "02_arvore_runas.png",
+   "box": [
+    557,
+    268,
+    597,
+    306
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_blades",
+   "src": "02_arvore_runas.png",
+   "box": [
+    643,
+    301,
+    683,
+    339
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/cmb_arm",
+   "src": "02_arvore_runas.png",
+   "box": [
+    768,
+    306,
+    808,
+    344
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_coins",
+   "src": "02_arvore_runas.png",
+   "box": [
+    944,
+    221,
+    984,
+    258
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_chest",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1033,
+    217,
+    1073,
+    256
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_bag",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1124,
+    228,
+    1165,
+    266
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_gemcrown",
+   "src": "02_arvore_runas.png",
+   "box": [
+    898,
+    272,
+    938,
+    308
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_key",
+   "src": "02_arvore_runas.png",
+   "box": [
+    985,
+    285,
+    1024,
+    320
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_gems",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1063,
+    283,
+    1102,
+    320
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/loot_treasure",
+   "src": "02_arvore_runas.png",
+   "box": [
+    898,
+    327,
+    938,
+    364
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_vortex",
+   "src": "02_arvore_runas.png",
+   "box": [
+    166,
+    438,
+    207,
+    476
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_potion",
+   "src": "02_arvore_runas.png",
+   "box": [
+    270,
+    421,
+    311,
+    459
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_crystal",
+   "src": "02_arvore_runas.png",
+   "box": [
+    384,
+    407,
+    426,
+    445
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_hourglass",
+   "src": "02_arvore_runas.png",
+   "box": [
+    233,
+    482,
+    273,
+    518
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_lotus",
+   "src": "02_arvore_runas.png",
+   "box": [
+    334,
+    471,
+    375,
+    507
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_lotus_blue",
+   "src": "02_arvore_runas.png",
+   "box": [
+    424,
+    480,
+    465,
+    517
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/ess_chalice",
+   "src": "02_arvore_runas.png",
+   "box": [
+    494,
+    437,
+    536,
+    476
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_jester",
+   "src": "02_arvore_runas.png",
+   "box": [
+    874,
+    437,
+    914,
+    475
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_demon",
+   "src": "02_arvore_runas.png",
+   "box": [
+    949,
+    407,
+    991,
+    445
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_crown",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1074,
+    424,
+    1115,
+    461
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_spike",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1165,
+    437,
+    1205,
+    475
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_demon2",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1013,
+    471,
+    1054,
+    509
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_skull",
+   "src": "02_arvore_runas.png",
+   "box": [
+    937,
+    491,
+    978,
+    527
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/boss_blood",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1098,
+    493,
+    1138,
+    530
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_crown",
+   "src": "02_arvore_runas.png",
+   "box": [
+    218,
+    616,
+    259,
+    654
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_banner",
+   "src": "02_arvore_runas.png",
+   "box": [
+    322,
+    605,
+    362,
+    643
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_star",
+   "src": "02_arvore_runas.png",
+   "box": [
+    437,
+    594,
+    478,
+    631
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_trophy",
+   "src": "02_arvore_runas.png",
+   "box": [
+    545,
+    616,
+    585,
+    654
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_laurel",
+   "src": "02_arvore_runas.png",
+   "box": [
+    287,
+    663,
+    328,
+    701
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_book",
+   "src": "02_arvore_runas.png",
+   "box": [
+    379,
+    663,
+    419,
+    700
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/pre_emblem",
+   "src": "02_arvore_runas.png",
+   "box": [
+    468,
+    663,
+    509,
+    701
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_leaf",
+   "src": "02_arvore_runas.png",
+   "box": [
+    836,
+    617,
+    876,
+    654
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_mushroom",
+   "src": "02_arvore_runas.png",
+   "box": [
+    907,
+    594,
+    945,
+    631
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_waterfall",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1005,
+    615,
+    1045,
+    653
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_crystals",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1085,
+    602,
+    1124,
+    640
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_wind",
+   "src": "02_arvore_runas.png",
+   "box": [
+    879,
+    680,
+    919,
+    716
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_sun",
+   "src": "02_arvore_runas.png",
+   "box": [
+    947,
+    663,
+    988,
+    701
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_snow",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1034,
+    680,
+    1074,
+    716
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/env_rock",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1113,
+    663,
+    1154,
+    701
+   ],
+   "mode": "keyout",
+   "tol": 24,
+   "outline": 26
+  },
+  {
+   "id": "runes/node_lock",
+   "src": "02_arvore_runas.png",
+   "box": [
+    186,
+    291,
+    237,
+    336
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "runes/emblem_exploracao",
+   "src": "02_arvore_runas.png",
+   "box": [
+    202,
+    151,
+    268,
+    214
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_combate",
+   "src": "02_arvore_runas.png",
+   "box": [
+    604,
+    131,
+    667,
+    194
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_saque",
+   "src": "02_arvore_runas.png",
+   "box": [
+    959,
+    155,
+    1025,
+    210
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_essencia",
+   "src": "02_arvore_runas.png",
+   "box": [
+    164,
+    362,
+    230,
+    422
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_chefes",
+   "src": "02_arvore_runas.png",
+   "box": [
+    1000,
+    361,
+    1062,
+    422
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_prestigio",
+   "src": "02_arvore_runas.png",
+   "box": [
+    225,
+    546,
+    287,
+    602
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/emblem_ambiente",
+   "src": "02_arvore_runas.png",
+   "box": [
+    956,
+    546,
+    1020,
+    600
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/root",
+   "src": "02_arvore_runas.png",
+   "box": [
+    628,
+    393,
+    792,
+    568
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "runes/gem_purple",
+   "src": "02_arvore_runas.png",
+   "box": [
+    569,
+    367,
+    605,
+    400
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "runes/gem_blue",
+   "src": "02_arvore_runas.png",
+   "box": [
+    570,
+    470,
+    602,
+    503
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22,
+   "ring": 1
+  },
+  {
+   "id": "talents/nyra_a_root",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    509,
+    342,
+    573,
+    398
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r1a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    422,
+    446,
+    476,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r1b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    512,
+    446,
+    568,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r1c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    603,
+    446,
+    657,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r2a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    422,
+    545,
+    476,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r2b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    512,
+    545,
+    568,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r2c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    603,
+    545,
+    657,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r3a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    422,
+    642,
+    476,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r3b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    512,
+    642,
+    568,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_r3c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    603,
+    642,
+    657,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_a_apex",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    514,
+    737,
+    568,
+    783
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_root",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    798,
+    342,
+    862,
+    398
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r1a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    711,
+    446,
+    765,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r1b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    801,
+    446,
+    857,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r1c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    892,
+    446,
+    946,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r2a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    711,
+    545,
+    765,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r2b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    801,
+    545,
+    857,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r2c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    892,
+    545,
+    946,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r3a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    711,
+    642,
+    765,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r3b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    801,
+    642,
+    857,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_r3c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    892,
+    642,
+    946,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_b_apex",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    803,
+    737,
+    857,
+    783
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_root",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1088,
+    342,
+    1152,
+    398
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r1a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1001,
+    446,
+    1055,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r1b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1091,
+    446,
+    1147,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r1c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1182,
+    446,
+    1236,
+    494
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r2a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1001,
+    545,
+    1055,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r2b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1091,
+    545,
+    1147,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r2c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1182,
+    545,
+    1236,
+    591
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r3a",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1001,
+    642,
+    1055,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r3b",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1091,
+    642,
+    1147,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_r3c",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1182,
+    642,
+    1236,
+    688
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/nyra_c_apex",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    1093,
+    737,
+    1147,
+    783
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "talents/arch_sombras",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    400,
+    118,
+    680,
+    236
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "talents/arch_precisao",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    693,
+    118,
+    968,
+    236
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "talents/arch_caca",
+   "src": "03_talentos_nyra.png",
+   "box": [
+    985,
+    118,
+    1262,
+    236
+   ],
+   "mode": "keep"
+  },
+  {
+   "grid": {
+    "xs": [
+     637,
+     711,
+     783,
+     857,
+     930,
+     1004,
+     1080,
+     1153,
+     1226
+    ],
+    "ys": [
+     238,
+     325,
+     408,
+     492,
+     576,
+     662
+    ],
+    "inset": 9
+   },
+   "src": "01_inventario.png",
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24,
+   "prefix": "items/",
+   "names": [
+    "sword_fire",
+    "shield_lion",
+    "mace_spiked",
+    "staff_moon",
+    "bow_long",
+    "wand_ice",
+    "staff_fire",
+    "spear_blood",
+    "boots_leather",
+    "helm_knight",
+    "helm_winged",
+    "hood_grey",
+    "crown_gold",
+    "hood_red",
+    "armor_gold",
+    "armor_steel",
+    "armor_light",
+    "armor_crimson",
+    "gloves_steel",
+    "gloves_gold",
+    "boots_bronze",
+    "boots_crimson",
+    "bracelet_gold",
+    "bracelet_ruby",
+    "ring_ruby",
+    "ring_sapphire",
+    "ring_amethyst",
+    "ring_garnet",
+    "amulet_ruby",
+    "amulet_star",
+    "amulet_amethyst",
+    "amulet_sun",
+    "earring_ruby",
+    "earring_sapphire",
+    "earring_emerald",
+    "emblem_tree",
+    "lantern",
+    "chalice",
+    "hourglass",
+    "grimoire"
+   ]
+  },
+  {
+   "id": "items/arch_sword_shield",
+   "src": "01_inventario.png",
+   "box": [
+    508,
+    312,
+    596,
+    372
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "items/arch_greatsword",
+   "src": "01_inventario.png",
+   "box": [
+    508,
+    432,
+    596,
+    492
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "items/arch_mace_shield",
+   "src": "01_inventario.png",
+   "box": [
+    508,
+    552,
+    596,
+    612
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "items/quiver",
+   "src": "01_inventario.png",
+   "box": [
+    371,
+    638,
+    419,
+    699
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
+   "id": "icons/gold",
+   "src": "01_inventario.png",
+   "box": [
+    540,
+    852,
+    590,
+    892
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22
+  },
+  {
+   "id": "icons/essence",
+   "src": "01_inventario.png",
+   "box": [
+    865,
+    852,
+    905,
+    892
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 22
+  },
+  {
+   "id": "chests/common",
+   "src": "06_camara_saque.png",
+   "box": [
+    304,
+    130,
+    430,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/uncommon",
+   "src": "06_camara_saque.png",
+   "box": [
+    491,
+    130,
+    616,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/rare",
+   "src": "06_camara_saque.png",
+   "box": [
+    676,
+    130,
+    804,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/epic",
+   "src": "06_camara_saque.png",
+   "box": [
+    864,
+    128,
+    994,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/legendary",
+   "src": "06_camara_saque.png",
+   "box": [
+    1058,
+    124,
+    1199,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/mythic",
+   "src": "06_camara_saque.png",
+   "box": [
+    1259,
+    126,
+    1389,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "chests/ancestral",
+   "src": "06_camara_saque.png",
+   "box": [
+    1456,
+    122,
+    1609,
+    207
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 2
+  },
+  {
+   "id": "scenes/chest_stage",
+   "src": "06_camara_saque.png",
+   "box": [
+    374,
+    360,
+    998,
+    692
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/floor_banner",
+   "src": "06_camara_saque.png",
+   "box": [
+    14,
+    362,
+    358,
+    488
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/cube_stage",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    296,
+    258,
+    1336,
+    705
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/cube_icon",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    18,
+    108,
+    278,
+    282
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/cube_gryphon_l",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    300,
+    728,
+    420,
+    836
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20
+  },
+  {
+   "id": "scenes/cube_gryphon_r",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    1214,
+    728,
+    1334,
+    836
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20
+  },
+  {
+   "id": "scenes/cube_side",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    1342,
+    690,
+    1662,
+    860
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/portal_map_act1",
+   "src": "05_portais.png",
+   "box": [
+    22,
+    300,
+    1312,
+    812
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/portal_arch",
+   "src": "05_portais.png",
+   "box": [
+    60,
+    86,
+    332,
+    210
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/floor_preview_act1",
+   "src": "05_portais.png",
+   "box": [
+    1345,
+    298,
+    1656,
+    400
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_1",
+   "src": "05_portais.png",
+   "box": [
+    70,
+    226,
+    140,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_2",
+   "src": "05_portais.png",
+   "box": [
+    254,
+    226,
+    324,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_3",
+   "src": "05_portais.png",
+   "box": [
+    426,
+    226,
+    496,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_4",
+   "src": "05_portais.png",
+   "box": [
+    598,
+    226,
+    668,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_5",
+   "src": "05_portais.png",
+   "box": [
+    770,
+    226,
+    840,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_6",
+   "src": "05_portais.png",
+   "box": [
+    944,
+    226,
+    1014,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "scenes/act_7",
+   "src": "05_portais.png",
+   "box": [
+    1119,
+    226,
+    1189,
+    290
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/header_left",
+   "src": "01_inventario.png",
+   "box": [
+    0,
+    0,
+    470,
+    96
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/header_right",
+   "src": "01_inventario.png",
+   "box": [
+    1214,
+    0,
+    1548,
+    96
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/banner",
+   "src": "01_inventario.png",
+   "box": [
+    440,
+    0,
+    540,
+    104
+   ],
+   "mode": "keyout",
+   "tol": 18,
+   "outline": 18
+  },
+  {
+   "id": "frame/plaque",
+   "src": "01_inventario.png",
+   "box": [
+    520,
+    6,
+    1150,
+    96
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/panel",
+   "src": "01_inventario.png",
+   "box": [
+    1236,
+    100,
+    1664,
+    852
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/panel_left",
+   "src": "01_inventario.png",
+   "box": [
+    6,
+    100,
+    614,
+    852
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/btn_square",
+   "src": "01_inventario.png",
+   "box": [
+    1556,
+    18,
+    1608,
+    66
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/divider",
+   "src": "01_inventario.png",
+   "box": [
+    1270,
+    592,
+    1640,
+    620
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "frame/bottom_gem",
+   "src": "01_inventario.png",
+   "box": [
+    800,
+    880,
+    870,
+    941
+   ],
+   "mode": "keyout",
+   "tol": 18,
+   "outline": 18
+  },
+  {
+   "id": "icons/stat_hp",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    352,
+    553,
+    375
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_atk",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    377,
+    553,
+    400
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_def",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    402,
+    553,
+    425
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_crit",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    427,
+    553,
+    450
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_critdmg",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    452,
+    553,
+    475
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_aspd",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    478,
+    553,
+    501
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_lifesteal",
+   "src": "07_status_heroi.png",
+   "box": [
+    527,
+    503,
+    553,
+    526
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_skill",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    351,
+    951,
+    374
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_aoe",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    376,
+    951,
+    399
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_boss",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    401,
+    951,
+    424
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_elite",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    426,
+    951,
+    449
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_troops",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    451,
+    951,
+    474
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_pen",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    477,
+    951,
+    500
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_cdr",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    502,
+    951,
+    525
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_cost",
+   "src": "07_status_heroi.png",
+   "box": [
+    925,
+    526,
+    951,
+    549
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_regen",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    352,
+    1327,
+    375
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_heal_in",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    377,
+    1327,
+    400
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_heal",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    402,
+    1327,
+    425
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_ls_eff",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    427,
+    1327,
+    450
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_shield",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    452,
+    1327,
+    475
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_shield_regen",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    478,
+    1327,
+    501
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  },
+  {
+   "id": "icons/stat_shield_dur",
+   "src": "07_status_heroi.png",
+   "box": [
+    1299,
+    503,
+    1327,
+    526
+   ],
+   "mode": "keyout",
+   "tol": 20,
+   "outline": 20,
+   "ring": 1
+  }
+ ]
+}
