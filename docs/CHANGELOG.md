@@ -2,7 +2,22 @@
 
 ## [Não lançado]
 
-### Adicionado — V1.8
+### Adicionado — V1.8 (arte RPG)
+- **319 assets em pixel art de verdade** (`public/assets/rpg/`), redesenhados a partir das 4 pranchas, que ficam guardadas em `art-source/rpg-v1.8/` e não são servidas:
+  - grade nativa de 32 px (baús em 48 px), exportada em escala inteira e exibida com `image-rendering: pixelated`;
+  - 80 equipamentos e 96 armas em 13 arquétipos (escudo, maça, espadão, varinha, cetro, arco curto e recurvo autorais);
+  - 14 baús (fechado e aberto), 46 runas, 64 talentos e 7 molduras de raridade.
+- **Inventário**: a arte do item vem do manifesto por arquétipo + raridade + semente, sem mudar o save nem os IDs.
+  - O mesmo item mostra sempre o mesmo desenho.
+  - Moldura de raridade com forma de canto própria por raridade.
+- **Câmara do Saque**:
+  - a abertura mostra o baú da raridade aberta, que treme, abre e solta um clarão;
+  - "Pular Animação" e movimento reduzido continuam valendo;
+  - todos os ícones de baú usam a arte nova.
+- **Talentos, 15 habilidades e runas da conta** com ícones novos, mapeados por ID em `src/rpg/visual/nodeArt.ts`. Os 39 nós sem desenho próprio seguem no legado e estão listados em `docs/V1_8_ICONES_FALTANTES.md`.
+- **Revisão do Diretor de Arte** aplicada (`docs/V1_8_DIRECAO_DE_ARTE.md` §10). Capturas e comparações antes/depois em `docs/screenshots/v1_8/`.
+
+### Adicionado — V1.8 (heróis)
 - **Nyra jogável e troca de herói** (menu **Heróis**, antes "Classes"):
   - Dárion e Nyra ficam desbloqueados, inclusive em saves antigos. Selene continua bloqueada até ter prancha de combate.
   - Cada herói guarda o próprio nível, XP, pontos de atributo, equipamento, talentos e habilidades.

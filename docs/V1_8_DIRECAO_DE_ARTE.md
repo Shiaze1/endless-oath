@@ -118,6 +118,24 @@ Famílias só de nome e arte. **Não dão bônus de conjunto.**
 | Ordem Carmesim | aço, ouro e tecido carmesim | Lendário |
 | Legado do Infinito | artefatos anteriores à Ruptura | Ancestral |
 
+**Colunas da prancha de equipamentos (V1.8, `TOP_FAMILY` em `tools/art/v18_build.py`):**
+
+| Coluna | Família | Raridade |
+|---|---|---|
+| 1 | errante | Comum |
+| 2 | ferro_juramento | Incomum |
+| 3 | vigilia_ruinas | Raro |
+| 4 | guarda_dourada | Raro |
+| 5 | ordem_carmesim | Lendário |
+| 6 | reliquias_abissais | Mítico |
+| 7 | cristal_veu | Épico |
+| 8 | lua_abissal | Mítico |
+| 9 | cristal_gelido | Épico |
+| 10 | legado_infinito | Ancestral |
+
+- A coluna 4 era "Guardião das Raízes", mas a prancha mostra ouro e capa vermelha, sem madeira: foi renomeada.
+- "Guardião das Raízes" segue sem arte. Está na lista de faltantes.
+
 **Nomes:** separar nome, raridade, nível, afixos e descrição narrativa. Evitar nomes longos ou combinações sem sentido.
 
 ## 9. O que reprovar
@@ -133,3 +151,15 @@ As listas completas estão no agente. Resumo:
 - texto pintado;
 - probabilidade ilustrativa;
 - o mesmo símbolo repetido em nós diferentes para preencher a árvore.
+
+## 10. Primeira revisão (V1.8, agente diretor-de-arte)
+
+Veredito: **aprovado com ajustes**.
+
+- **Candidatos aprovados para a tela:** equipamento, baús, runas e talentos.
+- **Rejeitados e já resolvidos.** As armas derivadas da prancha eram a mesma silhueta reduzida ou esticada:
+  - espadão, varinha, cetro, arco curto e recurvo foram redesenhados à mão em `forge.py`, com silhueta própria;
+  - os grimórios 10–18 (duplicatas) saíram;
+  - boots_10, a runa `montanha` e os talentos `atomo` e `setas` ficam como `rejected` no manifesto.
+- **Ajustes pendentes:** estão em `docs/V1_8_ICONES_FALTANTES.md`.
+- **Molduras de raridade** (`rpg/frames/rarity_*`): componente independente do ícone. Cada raridade tem uma forma de canto própria (lisa, pontos, colchetes, losangos, coroa, espinhos, asas), para a raridade não depender só de cor.

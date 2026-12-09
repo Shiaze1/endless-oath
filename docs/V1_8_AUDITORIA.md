@@ -14,14 +14,16 @@
 
 ## 2. Pranchas de referência da V1.8
 
-| Arquivo esperado | Situação |
+| Arquivo | Situação |
 |---|---|
-| `equipamentos_do_juramento_eterno_em_pixel_art.png` | **não recebido** |
-| `baús_das_sete_raridades_do_juramento.png` | **não recebido** |
-| `atlas_de_runas_da_conta.png` | **não recebido** |
-| `atlas_de_talentos_em_pixel_art.png` | **não recebido** |
+| `equipamentos_do_juramento_eterno_em_pixel_art.png` | recebido, guardado em `art-source/rpg-v1.8/` |
+| `baús_das_sete_raridades_do_juramento.png` | recebido, guardado em `art-source/rpg-v1.8/` |
+| `atlas_de_runas_da_conta.png` | recebido, guardado em `art-source/rpg-v1.8/` |
+| `atlas_de_talentos_em_pixel_art.png` | recebido, guardado em `art-source/rpg-v1.8/` |
 
-Os envios desta sessão só têm os pacotes anteriores (Parallax V1.4, V1.6, Dárion HD, Artes V1.7). As etapas A–F que dependem das pranchas (recortes, troca de ícones, baús, árvores) ficam bloqueadas até o envio. Nenhum asset foi inventado ou substituído por pacote externo.
+As pranchas são ilustrações "estilo pixel" geradas: traço borrado, fora de grade, com halo no alfa. Um recorte direto ficou ruim (avaliação do jogador). Por isso cada peça foi **redesenhada** numa grade nativa pequena por `tools/art/v18_build.py` + `tools/art/pixelize.py`: 32 px para itens, runas e talentos, 48 px para baús.
+
+O jogo nunca carrega as pranchas. O que elas não trazem, ou o que a revisão rejeitou, foi desenhado à mão em `tools/art/forge.py`: escudo, maça, espadão, varinha, cetro, arco curto, arco recurvo e as molduras de raridade.
 
 ## 3. Sistemas da V1.7 e onde ficam
 
