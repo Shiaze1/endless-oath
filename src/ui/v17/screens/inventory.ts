@@ -1,7 +1,5 @@
-import { buildForState } from '../../../rpg/heroBuild';
 import {
   archetypeForWeapon,
-  archetypesOf,
   CATEGORY_NAMES,
   ITEM_STAT_LABELS,
   ITEM_STAT_UNIT,
@@ -21,44 +19,15 @@ import {
   type SlotId,
 } from '../../../rpg/items';
 import { INVENTORY_SIZE, needsConfirmation, STASH_SIZE } from '../../../rpg/state';
-import { HERO_ART, heroIdentity, heroLevel, heroLocked, heroTabs } from '../heroes';
-import { button, fmt, fmt1, h, img, itemSlot, LOCK_SVG, meter, panel, pct, pp, rarityChip, resource, sectionHead, signed, statRow, TRASH_SVG } from '../kit';
+import { heroLevel, heroLocked } from '../heroes';
+import { heroEquipmentPanel } from '../heroPanel';
+import { button, fmt, fmt1, h, img, itemSlot, LOCK_SVG, meter, panel, pp, rarityChip, resource, sectionHead, signed, statRow, TRASH_SVG } from '../kit';
 import type { ScreenContext, ScreenDef, ScreenView } from '../ScreenManager';
 import './inventory.css';
 
 const PAGE = 48;
 
-/** Paperdoll layout (left panel coordinates, centre of each slot), following the approved art. */
-const DOLL: ReadonlyArray<{ slot: SlotId | 'cape' | 'belt' | 'relic'; x: number; y: number; size?: number; label: string }> = [
-  { slot: 'helmet', x: 268, y: 205, label: 'Elmo' },
-  { slot: 'earring1', x: 92, y: 268, label: 'Brinco\n(E)' },
-  { slot: 'earring2', x: 166, y: 268, label: 'Brinco\n(D)' },
-  { slot: 'amulet', x: 424, y: 268, label: 'Amuleto' },
-  { slot: 'bracelet1', x: 62, y: 362, label: 'Bracelete\n(E)' },
-  { slot: 'bracelet2', x: 146, y: 362, label: 'Bracelete\n(D)' },
-  { slot: 'cape', x: 430, y: 362, label: 'Capa' },
-  { slot: 'armor', x: 270, y: 380, label: 'Armadura' },
-  { slot: 'ring1', x: 62, y: 456, label: 'Anel (E)' },
-  { slot: 'ring2', x: 146, y: 456, label: 'Anel (D)' },
-  { slot: 'belt', x: 270, y: 470, label: 'Cinto' },
-  { slot: 'gloves', x: 430, y: 456, label: 'Luvas' },
-  { slot: 'mainhand', x: 64, y: 552, size: 78, label: 'Arma\nprincipal' },
-  { slot: 'offhand', x: 158, y: 552, size: 78, label: 'Arma\nsecundária' },
-  { slot: 'boots', x: 284, y: 566, label: 'Botas' },
-  { slot: 'relic', x: 420, y: 556, label: 'Relíquia /\nTalismã' },
-];
-const LOCKED_SLOT_NOTE = 'Capa, cinto e relíquia ficam bloqueados até uma decisão posterior (sem efeito nesta versão).';
-const PLACEHOLDER: Partial<Record<string, string>> = {
-  helmet: 'items/helm_knight', armor: 'items/armor_steel', gloves: 'items/gloves_steel', boots: 'items/boots_leather', amulet: 'items/amulet_ruby',
-  earring1: 'items/earring_ruby', earring2: 'items/earring_ruby', bracelet1: 'items/bracelet_gold', bracelet2: 'items/bracelet_gold',
-  ring1: 'items/ring_ruby', ring2: 'items/ring_ruby', mainhand: 'items/sword_fire', offhand: 'items/shield_lion', cape: 'items/hood_red', belt: 'items/bracelet_gold', relic: 'items/lantern',
-};
-const ARCH_ICON: Record<string, string> = {
-  sword_shield: 'items/arch_sword_shield', greatsword: 'items/arch_greatsword', mace_shield: 'items/arch_mace_shield',
-  staff: 'items/staff_fire', wand_grimoire: 'items/wand_ice', scepter_orb: 'items/staff_moon',
-  longbow: 'items/bow_long', shortbow: 'items/bow_long', recurve: 'items/bow_long',
-};
-const STAT_ICON: Partial<Record<ItemStat, string>> = {
+export const STAT_ICON: Partial<Record<ItemStat, string>> = {
   attack: 'icons/stat_atk.png', magicPower: 'icons/stat_skill.png', maxHp: 'icons/stat_hp.png', defense: 'icons/stat_def.png', magicDefense: 'icons/stat_shield.png',
   critChance: 'icons/stat_crit.png', critMultiplier: 'icons/stat_critdmg.png', attackSpeedPct: 'icons/stat_aspd.png', lifesteal: 'icons/stat_lifesteal.png',
   cdr: 'icons/stat_cdr.png', bossDamagePct: 'icons/stat_boss.png', manaRegenPct: 'icons/stat_regen.png', dodgeChance: 'icons/stat_aspd.png', maxMana: 'icons/stat_cost.png',
@@ -88,13 +57,36 @@ function buildInventory(ctx: ScreenContext): ScreenView {
 
   const root = h('div.v17-inv', {});
   // ---------------------------------------------------------------- left
-  const left = panel({ title: 'Herói e Equipamento', cls: 'inv-left', attrs: { 'data-mpane': 'hero' } });
-  const tabsHost = h('div.inv-tabs', {});
-  const identityHost = h('div.inv-identity', {});
-  const doll = h('div.inv-doll', {});
-  const archHost = h('div.inv-arch', {});
-  const attrsHost = h('div.inv-attrs', {});
-  left.body.append(tabsHost, identityHost, doll, archHost, attrsHost);
+  const left = heroEquipmentPanel({
+    ctx,
+    mpane: 'hero',
+    getHero: () => viewHero,
+    setHero: (hid) => {
+      viewHero = hid;
+      selectedId = null;
+      update();
+    },
+    selectedId: () => selectedId,
+    onItem: (item) => {
+      selectedId = item.id;
+      if (ctx.mobile()) setPane('detail');
+      update();
+    },
+    onEmpty: (label, slot) => {
+      // Empty slot: show the bag, ready for what fits there.
+      search = '';
+      archFilter = null;
+      source = 'inventory';
+      ctx.toast(`Itens para ${label}: ${CATEGORY_NAMES[SLOT_CATEGORY[slot]]}`);
+      update();
+    },
+    archActive: (w) => archFilter === w,
+    onArch: (w) => {
+      archFilter = archFilter === w ? null : w;
+      page = 0;
+      update();
+    },
+  });
 
   // ---------------------------------------------------------------- middle
   const countEl = h('span', {});
@@ -175,86 +167,6 @@ function buildInventory(ctx: ScreenContext): ScreenView {
   };
 
   // ---------------------------------------------------------------- renderers
-  function renderLeft(): void {
-    tabsHost.replaceChildren(heroTabs(engine, viewHero, (hid) => {
-      viewHero = hid;
-      selectedId = null;
-      update();
-    }));
-    const power = Object.values(equipment()).reduce((s, it) => s + (it ? itemPower(it) : 0), 0);
-    identityHost.replaceChildren(heroIdentity(engine, viewHero, h('div.inv-power', { title: 'Soma do poder dos equipamentos' }, h('span', {}, 'Poder'), h('b', {}, fmt(power)))));
-    const art = HERO_ART[viewHero].full;
-    const kids: Node[] = [h('div.inv-doll-ring', { 'aria-hidden': 'true' })];
-    kids.push(art ? img(art, '', 'inv-hero-art') : img(HERO_ART[viewHero].portrait, '', 'inv-hero-art pending'));
-    for (const d of DOLL) {
-      const isLockedSlot = d.slot === 'cape' || d.slot === 'belt' || d.slot === 'relic';
-      const item = isLockedSlot ? null : (equipment()[d.slot as SlotId] ?? null);
-      const two = d.slot === 'offhand' && equipment().mainhand?.twoHanded;
-      const slot = itemSlot(item, {
-        size: d.size ?? 64,
-        selected: !!item && item.id === selectedId,
-        placeholder: PLACEHOLDER[d.slot],
-        locked: isLockedSlot || !!two,
-        title: isLockedSlot ? `${d.label.replace('\n', ' ')} — bloqueado` : two ? 'Ocupado pela arma de duas mãos' : item ? undefined : `${d.label.replace('\n', ' ')} — vazio`,
-        onClick: () => {
-          if (isLockedSlot) return ctx.toast(LOCKED_SLOT_NOTE);
-          if (item) {
-            selectedId = item.id;
-            if (ctx.mobile()) setPane('detail');
-          } else {
-            // Empty slot: filter the bag to what fits here.
-            search = '';
-            archFilter = null;
-            source = 'inventory';
-            ctx.toast(`Itens para ${d.label.replace('\n', ' ')}: ${CATEGORY_NAMES[SLOT_CATEGORY[d.slot as SlotId]]}`);
-          }
-          update();
-        },
-      });
-      if (isLockedSlot) slot.append(h('span', { class: 'v17-lockmark', html: LOCK_SVG, 'aria-hidden': 'true' }));
-      const cell = h('div', { class: `inv-dslot${d.slot === 'armor' || d.slot === 'belt' ? ' chest' : ''}`, style: `left:${d.x}px;top:${d.y}px` }, slot, h('div.v17-slot-label', {}, d.label));
-      kids.push(cell);
-    }
-    doll.replaceChildren(...kids);
-
-    // archetypes
-    const cur = equipment().mainhand?.weapon ?? null;
-    archHost.replaceChildren(
-      h('div.inv-arch-title', {}, 'Arquétipos de arma', h('br'), `(${(viewHero === 'warrior' ? 'Dárion' : viewHero === 'mage' ? 'Selene' : 'Nyra')})`),
-      ...archetypesOf(viewHero).map((a) => {
-        const b = h(
-          'button',
-          { type: 'button', class: 'inv-arch-card', 'aria-pressed': String(cur === a.weapon || archFilter === a.weapon), title: `${a.name}\nDano ×${fmt1(a.damageCoef)} · Velocidade ×${fmt1(a.speedCoef)}\n${a.effect}` },
-          img(ARCH_ICON[a.id] ?? 'items/sword_fire', ''),
-          h('span', {}, a.name),
-        );
-        b.addEventListener('click', () => {
-          archFilter = archFilter === a.weapon ? null : a.weapon;
-          page = 0;
-          update();
-        });
-        return b;
-      }),
-      h('div.inv-arch-info', {}, h('span.i', {}, 'i'), 'A arma muda atributos e efeitos; o sprite de batalha não muda.'),
-    );
-
-    const b = viewHero === st().activeHero ? engine.build : buildForState({ hero: engine.state.hero, rpg: { ...st(), activeHero: viewHero } });
-    const s = b.stats;
-    attrsHost.replaceChildren(
-      sectionHead('Atributos do Herói', true),
-      h(
-        'div.inv-attr-grid',
-        {},
-        statRow('icons/stat_hp.png', 'Vida', fmt(s.maxHp)),
-        statRow('icons/stat_crit.png', 'Chance de Crítico', pct(s.critChance)),
-        statRow(b.offense === 'magicPower' ? 'icons/stat_skill.png' : 'icons/stat_atk.png', b.offense === 'magicPower' ? 'Poder mágico' : 'Ataque', fmt(s[b.offense])),
-        statRow('icons/stat_critdmg.png', 'Dano Crítico', pct(s.critMultiplier)),
-        statRow('icons/stat_def.png', 'Defesa', fmt(s.defense)),
-        statRow('icons/stat_aspd.png', 'Velocidade de Ataque', `${fmt1(s.attackSpeed)} /s`),
-      ),
-    );
-  }
-
   function renderMid(): void {
     countEl.textContent = `(${st().inventory.length} / ${INVENTORY_SIZE})`;
     stashCount.textContent = `(${st().stash.length} / ${STASH_SIZE})`;
@@ -457,7 +369,7 @@ function buildInventory(ctx: ScreenContext): ScreenView {
     const sig = JSON.stringify([viewHero, selectedId, source, page, [...filter], sort, search, archFilter, compareIndex, st().updatedAt, st().inventory.length, st().stash.length, engine.state.hero.level, engine.state.wallet.gold, st().essence, mpane]);
     if (sig === lastSig) return;
     lastSig = sig;
-    renderLeft();
+    left.render();
     renderMid();
     renderRight();
     renderBottom();

@@ -14,7 +14,10 @@ for (const [mode, viewport, scale] of [['desktop', { width: 1672, height: 941 },
   await ctx.addInitScript((s) => {
     if (!sessionStorage.getItem('seeded')) {
       localStorage.clear();
-      localStorage.setItem('ed.save', s);
+      // stamp the save as just written, so offline progress does not move the demo state
+      const env = JSON.parse(s);
+      env.savedAt = Date.now();
+      localStorage.setItem('ed.save', JSON.stringify(env));
       localStorage.setItem('ed.account.guest', '1');
       sessionStorage.setItem('seeded', '1');
     }

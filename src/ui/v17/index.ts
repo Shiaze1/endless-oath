@@ -5,9 +5,12 @@ import { inventoryScreen } from './screens/inventory';
 import { runesScreen } from './screens/runes';
 import { talentsScreen } from './screens/talents';
 import { cubeScreen } from './screens/cube';
+import { portalsScreen } from './screens/portals';
+import { lootScreen } from './screens/loot';
+import { statusScreen } from './screens/status';
 
 /** The seven V1.7 interfaces, in the order of the approved art. */
-export const SCREENS: readonly ScreenDef[] = [inventoryScreen, runesScreen, talentsScreen, cubeScreen];
+export const SCREENS: readonly ScreenDef[] = [inventoryScreen, runesScreen, talentsScreen, cubeScreen, portalsScreen, lootScreen, statusScreen];
 
 /**
  * Creates the screen host. Deep links: `#tela=inventory` (or runes, talents,

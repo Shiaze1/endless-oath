@@ -85,6 +85,9 @@ P = '05_portais.png'
 box('scenes/portal_map_act1', P, (22, 300, 1312, 812), 'keep')
 box('scenes/portal_arch', P, (60, 86, 332, 210), 'keep')
 box('scenes/floor_preview_act1', P, (1345, 298, 1656, 400), 'keep')
+for k, b in {'done': (74, 840, 122, 890), 'star': (265, 840, 313, 890), 'crown': (449, 838, 501, 890), 'boss': (684, 836, 734, 890),
+             'portal': (858, 840, 910, 890), 'lock': (1060, 840, 1104, 890)}.items():
+    box('icons/mk_' + k, P, b, 'keyout', tol=26, outline=28)
 for i, (x0, x1) in enumerate([(70, 140), (254, 324), (426, 496), (598, 668), (770, 840), (944, 1014), (1119, 1189)]):
     box(f'scenes/act_{i + 1}', P, (x0, 226, x1, 290), 'keep')
 # header art and frames
@@ -92,11 +95,7 @@ box('frame/header_left', I, (0, 0, 470, 96), 'keep')
 box('frame/header_right', I, (1214, 0, 1548, 96), 'keep')
 box('frame/banner', I, (440, 0, 540, 104), 'keyout', tol=18, outline=18)
 box('frame/plaque', I, (520, 6, 1150, 96), 'keep')
-box('frame/panel', I, (1236, 100, 1664, 852), 'keep')
-box('frame/panel_left', I, (6, 100, 614, 852), 'keep')
 box('frame/btn_square', I, (1556, 18, 1608, 66), 'keep')
-box('frame/divider', I, (1270, 592, 1640, 620), 'keep')
-box('frame/bottom_gem', I, (800, 880, 870, 941), 'keyout', tol=18, outline=18)
 # status icons
 S = '07_status_heroi.png'
 for k, y in zip(['hp', 'atk', 'def', 'crit', 'critdmg', 'aspd', 'lifesteal'], [352, 377, 402, 427, 452, 478, 503]):

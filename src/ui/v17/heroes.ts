@@ -1,5 +1,6 @@
 import type { GameEngine } from '../../core/GameEngine';
 import { HERO_CLASS_NAMES, HERO_IDS, HERO_NAMES, HERO_TITLES, type HeroId } from '../../rpg/items';
+import { computeBuild, type BuildInput, type HeroBuild } from '../../rpg/heroBuild';
 import { h, img } from './kit';
 
 /**
@@ -68,4 +69,26 @@ export function heroIdentity(engine: GameEngine, hero: HeroId, extra?: Node): HT
     ),
     extra ?? null,
   );
+}
+
+/** Build input of any hero: the active one uses the live level and attribute points; the others keep their own level. */
+export function heroBuildInput(engine: GameEngine, hero: HeroId): BuildInput {
+  const { rpg } = engine.state;
+  const hs = rpg.heroes[hero];
+  const active = hero === rpg.activeHero;
+  return {
+    hero,
+    level: heroLevel(engine, hero),
+    attributes: active ? engine.state.hero.attributes.allocated : {},
+    equipment: hs.equipment,
+    talents: hs.talents,
+    skillSlots: hs.skillSlots,
+    runes: rpg.runes,
+    prestige: rpg.prestige,
+  };
+}
+
+/** Current build of a hero (the engine's cached build for the active one). */
+export function heroBuild(engine: GameEngine, hero: HeroId): HeroBuild {
+  return hero === engine.state.rpg.activeHero ? engine.build : computeBuild(heroBuildInput(engine, hero));
 }

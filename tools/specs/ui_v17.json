@@ -1697,6 +1697,84 @@
    "mode": "keep"
   },
   {
+   "id": "icons/mk_done",
+   "src": "05_portais.png",
+   "box": [
+    74,
+    840,
+    122,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
+   "id": "icons/mk_star",
+   "src": "05_portais.png",
+   "box": [
+    265,
+    840,
+    313,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
+   "id": "icons/mk_crown",
+   "src": "05_portais.png",
+   "box": [
+    449,
+    838,
+    501,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
+   "id": "icons/mk_boss",
+   "src": "05_portais.png",
+   "box": [
+    684,
+    836,
+    734,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
+   "id": "icons/mk_portal",
+   "src": "05_portais.png",
+   "box": [
+    858,
+    840,
+    910,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
+   "id": "icons/mk_lock",
+   "src": "05_portais.png",
+   "box": [
+    1060,
+    840,
+    1104,
+    890
+   ],
+   "mode": "keyout",
+   "tol": 26,
+   "outline": 28
+  },
+  {
    "id": "scenes/act_1",
    "src": "05_portais.png",
    "box": [
@@ -1820,28 +1898,6 @@
    "mode": "keep"
   },
   {
-   "id": "frame/panel",
-   "src": "01_inventario.png",
-   "box": [
-    1236,
-    100,
-    1664,
-    852
-   ],
-   "mode": "keep"
-  },
-  {
-   "id": "frame/panel_left",
-   "src": "01_inventario.png",
-   "box": [
-    6,
-    100,
-    614,
-    852
-   ],
-   "mode": "keep"
-  },
-  {
    "id": "frame/btn_square",
    "src": "01_inventario.png",
    "box": [
@@ -1851,30 +1907,6 @@
     66
    ],
    "mode": "keep"
-  },
-  {
-   "id": "frame/divider",
-   "src": "01_inventario.png",
-   "box": [
-    1270,
-    592,
-    1640,
-    620
-   ],
-   "mode": "keep"
-  },
-  {
-   "id": "frame/bottom_gem",
-   "src": "01_inventario.png",
-   "box": [
-    800,
-    880,
-    870,
-    941
-   ],
-   "mode": "keyout",
-   "tol": 18,
-   "outline": 18
   },
   {
    "id": "icons/stat_hp",
