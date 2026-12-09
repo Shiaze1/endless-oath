@@ -1,0 +1,644 @@
+/* Inventário do Herói — layout on the 1672×941 stage (body 1648×821). */
+.v17-inv {
+  position: absolute;
+  inset: 0;
+}
+.v17-inv > .v17-panel {
+  position: absolute;
+  top: 0;
+  height: 736px;
+}
+.inv-left {
+  left: 0;
+  width: 598px;
+}
+.inv-mid {
+  left: 610px;
+  width: 610px;
+}
+.inv-right {
+  left: 1232px;
+  width: 416px;
+}
+.v17-inv .v17-pbody {
+  position: absolute;
+  inset: 46px 8px 8px;
+}
+.inv-right .v17-pbody {
+  inset: 10px 12px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* left: hero */
+.inv-left .v17-pbody {
+  inset: 0;
+}
+.inv-tabs {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 52px;
+}
+.v17-hero-tabs .v17-tab {
+  height: 50px;
+  padding: 0 8px 0 0;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.v17-hero-tabs .v17-tab span {
+  flex: 1;
+  text-align: center;
+}
+.inv-identity {
+  position: absolute;
+  left: 14px;
+  top: 112px;
+  width: 468px;
+  height: 92px;
+}
+.v17-identity {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  height: 100%;
+}
+.v17-identity-banner {
+  width: 54px;
+  height: 92px;
+  flex: none;
+  margin-top: -8px;
+  background: url('/assets/ui/v17/frame/banner.png') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #000);
+}
+.v17-identity-text {
+  padding-top: 4px;
+}
+.v17-identity-name {
+  font: 700 28px/1.05 var(--v-title);
+  color: var(--gold-hi);
+  text-shadow: 0 2px 0 #000;
+}
+.v17-identity-title {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+}
+.v17-identity-class {
+  margin-left: auto;
+  text-align: right;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.v17-identity-class img {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin-right: 6px;
+  image-rendering: pixelated;
+}
+.inv-power {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  min-width: 150px;
+  padding: 2px 14px 4px;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2b1d0b, #120c06);
+  box-shadow: 0 0 0 1px #000, 0 0 10px rgba(255, 190, 80, 0.3);
+  text-align: center;
+  line-height: 1.05;
+}
+.inv-power span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.inv-power b {
+  font: 700 24px var(--v-title);
+  color: var(--gold-hi);
+}
+
+.inv-doll {
+  position: absolute;
+  inset: 0 110px 0 0;
+  pointer-events: none;
+}
+.inv-doll > * {
+  pointer-events: auto;
+}
+.inv-doll-ring {
+  position: absolute;
+  left: 110px;
+  top: 190px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 54%, rgba(120, 90, 50, 0.18) 55%, transparent 57%, transparent 66%, rgba(120, 90, 50, 0.14) 67%, transparent 69%),
+    radial-gradient(circle, rgba(130, 30, 30, 0.25), transparent 65%);
+  pointer-events: none;
+}
+.inv-hero-art {
+  position: absolute;
+  left: 150px;
+  top: 214px;
+  width: 248px;
+  height: 420px;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+}
+.inv-hero-art.pending {
+  top: 250px;
+  height: 300px;
+  opacity: 0.85;
+  border-radius: 12px;
+}
+.inv-dslot {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.inv-dslot .v17-slot-label {
+  max-width: 96px;
+  font-size: 12px;
+}
+.inv-dslot.chest .v17-slot {
+  --s: 56px !important;
+}
+.inv-dslot.chest .v17-slot-label {
+  padding: 3px 8px;
+  border: 1px solid var(--gold-mid);
+  border-radius: 3px;
+  background: linear-gradient(#2a1d10, #120c07);
+  font-size: 13px;
+}
+
+.inv-arch {
+  position: absolute;
+  right: 8px;
+  top: 112px;
+  width: 104px;
+  bottom: 106px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 6px;
+  border: 1px solid var(--gold-dk);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #171112, #0d0a0b);
+  box-shadow: inset 0 0 0 1px #000;
+}
+.inv-arch-title {
+  font: 600 13px/1.15 var(--v-title);
+  text-align: center;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.inv-arch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 2px solid #6b5126;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #221a1b, #100c0d);
+  color: var(--text);
+  font: 600 12px/1.05 var(--v-title);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.inv-arch-card img {
+  width: 76px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.inv-arch-card[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(255, 180, 70, 0.6), inset 0 0 10px rgba(255, 180, 70, 0.2);
+  color: var(--gold-hi);
+}
+.inv-arch-info {
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.inv-arch-info .i {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font: 700 11px var(--v-title);
+}
+.inv-attrs {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  height: 104px;
+}
+.inv-attrs .v17-sh.bar {
+  margin: 0 0 4px;
+}
+.inv-attr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26px;
+  padding: 0 8px;
+}
+.inv-attr-grid .v17-stat {
+  min-height: 23px;
+  font-size: 17px;
+}
+
+/* middle: items */
+.inv-mid .v17-ph {
+  gap: 8px;
+  padding-left: 8px;
+}
+.inv-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font: 600 18px var(--v-title);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.inv-src img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+.inv-src[aria-pressed='true'] {
+  color: var(--gold-hi);
+  border-color: var(--gold-dk);
+  background: rgba(0, 0, 0, 0.25);
+}
+.inv-mid .v17-ph-extra .v17-select,
+.inv-mid .v17-ph-extra .v17-input {
+  height: 30px;
+  font-size: 15px;
+}
+.inv-mid .v17-ph-extra .v17-input {
+  width: 74px;
+  padding: 0 6px;
+}
+.inv-mid .v17-ph-extra .v17-select {
+  width: 92px;
+  padding-left: 6px;
+}
+.inv-src {
+  white-space: nowrap;
+  font-size: 17px;
+  padding: 0 6px;
+}
+.inv-chips {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+  margin: 4px 2px 10px;
+}
+.inv-chips .v17-chip {
+  min-width: 0;
+  flex: 1;
+  padding: 0 4px;
+  font-size: 16px;
+}
+.inv-archnote {
+  margin: -4px 4px 6px;
+  font-size: 14px;
+  color: var(--gold);
+}
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 74px);
+  grid-auto-rows: 74px;
+  gap: 1px 0;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+.inv-pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.inv-pg {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--gold-dk);
+  border-radius: 4px;
+  background: linear-gradient(#1d1516, #0e0a0b);
+  color: var(--text);
+  font: 700 17px var(--v-title);
+  cursor: pointer;
+}
+.inv-pg.cur {
+  border: 2px solid var(--gold);
+  color: var(--gold-hi);
+  box-shadow: 0 0 10px rgba(255, 180, 70, 0.45);
+}
+.inv-pg:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* right: detail */
+.inv-detail {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dk) transparent;
+}
+.inv-dhead {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold-dk);
+}
+.inv-dtitle {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 17px;
+  min-width: 0;
+}
+.inv-dname {
+  font: 700 21px/1.1 var(--v-title);
+  text-shadow: 0 1px 0 #000;
+}
+.inv-dr {
+  align-self: flex-start;
+  height: 26px;
+  min-width: 0;
+  cursor: default;
+}
+.inv-lock {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border: 1px solid var(--gold-mid);
+  border-radius: 4px;
+  background: linear-gradient(#2a1d0c, #120c06);
+  cursor: pointer;
+}
+.inv-lock[aria-pressed='false'] {
+  opacity: 0.55;
+}
+.inv-dstats {
+  padding: 6px 2px;
+  font-size: 17px;
+}
+.inv-power-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 21px var(--v-title);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.inv-power-row img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.inv-power-row b {
+  color: var(--gold-hi);
+}
+.inv-power-row .delta {
+  margin-left: auto;
+  font: 700 17px var(--v-text);
+}
+.inv-dstats .v17-stat {
+  min-height: 22px;
+  font-size: 17px;
+}
+.inv-ilvl {
+  font-size: 14px;
+  color: var(--soft);
+}
+.inv-affix {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+.inv-affix .dia {
+  color: var(--gold);
+  font-size: 11px;
+}
+.inv-affix .delta {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.inv-sockets-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font: 600 16px var(--v-title);
+  color: var(--gold);
+}
+.inv-sockets-h img {
+  width: 20px;
+  height: 20px;
+}
+.inv-socket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--soft);
+  margin: 3px 0 0 6px;
+}
+.inv-socket .hole {
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg) scale(0.8);
+  border: 2px solid #6a6060;
+  background: #1a1516;
+}
+.inv-compare {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15.5px;
+  padding: 2px 0 6px;
+}
+.inv-cleft {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+.inv-cswap {
+  color: var(--gold);
+  font-size: 22px;
+}
+.inv-cright {
+  min-width: 150px;
+}
+.inv-cline {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inv-actions .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.inv-actions .row:last-child {
+  grid-template-columns: 1fr 1fr 44px 44px;
+}
+.inv-actions .v17-btn {
+  padding: 0 8px;
+  font-size: 16.5px;
+  gap: 6px;
+}
+.inv-actions .v17-btn img {
+  width: 22px;
+  height: 22px;
+}
+.inv-ro {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.inv-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 40px 18px;
+  text-align: center;
+  font-size: 18px;
+}
+.inv-empty img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+/* bottom bar */
+.inv-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 748px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px 0 380px;
+  border: 2px solid var(--gold-mid);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1a1213, #0d090a);
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--gold-dk), 0 0 0 4px #000, inset 0 0 18px #000;
+}
+.inv-res {
+  display: flex;
+  gap: 16px;
+}
+.inv-bottom .v17-res {
+  min-width: 260px;
+  height: 50px;
+  font-size: 20px;
+}
+.inv-bottom > .v17-res {
+  margin-left: auto;
+  min-width: 380px;
+  justify-content: center;
+}
+
+/* mobile */
+.v17-overlay.mobile .v17-inv {
+  position: static;
+}
+.v17-overlay.mobile .v17-inv > .v17-panel {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  margin: 8px 4px 14px;
+}
+.v17-overlay.mobile .v17-inv .v17-pbody {
+  position: relative;
+  inset: auto;
+  padding: 10px;
+}
+.v17-overlay.mobile .inv-left .v17-pbody {
+  height: 760px;
+}
+.v17-overlay.mobile .inv-left {
+  overflow: hidden;
+}
+.v17-overlay.mobile .inv-left .v17-pbody {
+  transform-origin: top left;
+  width: 598px;
+  zoom: var(--mzoom, 0.6);
+}
+.v17-overlay.mobile .inv-grid {
+  grid-template-columns: repeat(auto-fill, 62px);
+  grid-auto-rows: 62px;
+  gap: 6px;
+  justify-content: center;
+}
+.v17-overlay.mobile .inv-grid .v17-slot {
+  --s: 62px !important;
+}
+.v17-overlay.mobile .inv-chips {
+  flex-wrap: wrap;
+}
+.v17-overlay.mobile .inv-chips .v17-chip {
+  flex: 1 0 28%;
+}
+.v17-overlay.mobile .inv-mid .v17-ph {
+  height: auto;
+  flex-wrap: wrap;
+  padding: 6px;
+}
+.v17-overlay.mobile .inv-bottom {
+  position: static;
+  height: auto;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+.v17-overlay.mobile .inv-bottom .v17-res {
+  min-width: 0;
+  flex: 1;
+}
+.v17-overlay.mobile .inv-res {
+  flex-wrap: wrap;
+  width: 100%;
+}

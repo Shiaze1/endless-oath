@@ -28,9 +28,13 @@ for k, b in {'lock': (186,291,237,336)}.items(): box('runes/node_lock', R, b)
 emb = {'exploracao': (202,151,268,214), 'combate': (604,131,667,194), 'saque': (959,155,1025,210), 'essencia': (164,362,230,422),
        'chefes': (1000,361,1062,422), 'prestigio': (225,546,287,602), 'ambiente': (956,546,1020,600)}
 for k, b in emb.items(): box('runes/emblem_' + k, R, b, 'keyout', tol=20, outline=22, ring=1)
-box('runes/root', R, (628, 393, 792, 568), 'keep')
+box('runes/root', R, (618, 388, 798, 568), 'keep')
+box('runes/diamond', R, (691, 341, 725, 375), 'keyout', tol=30, outline=40)
 box('runes/gem_purple', R, (569, 367, 605, 400), 'keyout', tol=20, outline=22, ring=1)
 box('runes/gem_blue', R, (570, 470, 602, 503), 'keyout', tol=20, outline=22, ring=1)
+# backdrop pieces (no nodes/text inside): castle silhouette and the side statues
+box('runes/castle', R, (598, 640, 822, 772), 'keep')
+box('runes/statue_l', R, (0, 262, 130, 790), 'keep')
 # talents (Nyra column A/B/C share rows; icons above the rank label)
 T = '03_talentos_nyra.png'
 cols = {'a': 0, 'b': 289, 'c': 579}
@@ -59,7 +63,7 @@ box('items/arch_sword_shield', I, (508, 312, 596, 372), 'keyout', tol=22, outlin
 box('items/arch_greatsword', I, (508, 432, 596, 492), 'keyout', tol=22, outline=24)
 box('items/arch_mace_shield', I, (508, 552, 596, 612), 'keyout', tol=22, outline=24)
 box('items/quiver', I, (371, 638, 419, 699), 'keyout', tol=22, outline=24)
-box('icons/gold', I, (540, 852, 590, 892), 'keyout', tol=20, outline=22)
+box('icons/gold', I, (540, 852, 581, 892), 'keyout', tol=20, outline=22)
 box('icons/essence', I, (865, 852, 905, 892), 'keyout', tol=20, outline=22)
 # chests
 C = '06_camara_saque.png'

@@ -790,12 +790,25 @@
    "id": "runes/root",
    "src": "02_arvore_runas.png",
    "box": [
-    628,
-    393,
-    792,
+    618,
+    388,
+    798,
     568
    ],
    "mode": "keep"
+  },
+  {
+   "id": "runes/diamond",
+   "src": "02_arvore_runas.png",
+   "box": [
+    691,
+    341,
+    725,
+    375
+   ],
+   "mode": "keyout",
+   "tol": 30,
+   "outline": 40
   },
   {
    "id": "runes/gem_purple",
@@ -824,6 +837,28 @@
    "tol": 20,
    "outline": 22,
    "ring": 1
+  },
+  {
+   "id": "runes/castle",
+   "src": "02_arvore_runas.png",
+   "box": [
+    598,
+    640,
+    822,
+    772
+   ],
+   "mode": "keep"
+  },
+  {
+   "id": "runes/statue_l",
+   "src": "02_arvore_runas.png",
+   "box": [
+    0,
+    262,
+    130,
+    790
+   ],
+   "mode": "keep"
   },
   {
    "id": "talents/nyra_a_root",
@@ -1416,7 +1451,7 @@
    "box": [
     540,
     852,
-    590,
+    581,
     892
    ],
    "mode": "keyout",

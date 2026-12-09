@@ -10,8 +10,10 @@ export interface SidebarEntry {
   id: string;
   label: string;
   /** SVG under /assets/ui/icones or a pixel icon from icons.ts. */
-  icon: { svg: string } | { px: Parameters<typeof iconImg>[0] };
+  icon: { svg: string } | { px: Parameters<typeof iconImg>[0] } | { src: string };
   menu?: MenuId;
+  /** V1.7 full-screen interface opened instead of a window. */
+  screen?: string;
   /** Focus target inside the window (e.g. the attribute section of Personagem). */
   anchor?: string;
   planned?: string;
@@ -21,11 +23,14 @@ export const SIDEBAR: readonly SidebarEntry[] = [
   { id: 'game', label: 'Jogo', icon: { svg: 'jogo' } },
   { id: 'character', label: 'Personagem', icon: { svg: 'personagem' }, menu: 'character' },
   { id: 'attributes', label: 'Atributos', icon: { svg: 'atributos' }, menu: 'character', anchor: '[data-section="attributes"]' },
-  { id: 'inventory', label: 'Inventário', icon: { svg: 'inventario' }, menu: 'inventory' },
-  { id: 'skills', label: 'Habilidades', icon: { svg: 'habilidades' }, menu: 'skills' },
-  { id: 'equipment', label: 'Equipamentos', icon: { svg: 'equipamento' }, menu: 'equipment' },
+  { id: 'inventory', label: 'Inventário', icon: { svg: 'inventario' }, menu: 'inventory', screen: 'inventory' },
+  { id: 'status', label: 'Status do Herói', icon: { svg: 'equipamento' }, menu: 'equipment', screen: 'status' },
+  { id: 'skills', label: 'Talentos', icon: { svg: 'habilidades' }, menu: 'skills', screen: 'talents' },
+  { id: 'runes', label: 'Árvore de Runas', icon: { src: '/assets/ui/v17/runes/root.webp' }, screen: 'runes' },
+  { id: 'loot', label: 'Câmara do Saque', icon: { src: '/assets/ui/v17/chests/legendary.png' }, screen: 'loot' },
+  { id: 'cube', label: 'Cubo Arcano', icon: { src: '/assets/ui/v17/scenes/cube_icon.webp' }, screen: 'cube' },
+  { id: 'dungeon', label: 'Portais', icon: { svg: 'masmorra' }, menu: 'dungeon', screen: 'portals' },
   { id: 'classes', label: 'Classes', icon: { px: 'classes' }, menu: 'classes' },
-  { id: 'dungeon', label: 'Masmorra', icon: { svg: 'masmorra' }, menu: 'dungeon' },
   { id: 'stats', label: 'Estatísticas', icon: { px: 'stats' }, menu: 'stats' },
   { id: 'hall', label: 'Salão dos Imortais', icon: { svg: 'salao' }, menu: 'hall' },
   { id: 'prestige', label: 'Prestígio', icon: { px: 'prestige' }, menu: 'prestige' },
@@ -35,6 +40,7 @@ export const SIDEBAR: readonly SidebarEntry[] = [
 ];
 
 function iconMarkup(icon: SidebarEntry['icon'], size: number): string {
+  if ('src' in icon) return `<img class="ed-icon" src="${icon.src}" width="${size}" height="${size}" alt="" style="object-fit:contain">`;
   if ('svg' in icon) {
     const illustrated = ['jogo', 'personagem', 'inventario', 'habilidades', 'equipamento', 'atributos', 'conquistas', 'loja', 'eventos', 'masmorra', 'salao'].includes(icon.svg);
     const path = illustrated ? `/assets/ui/oath/icon-${icon.svg}.png` : `/assets/ui/icones/${icon.svg}.svg`;
@@ -61,6 +67,8 @@ export class MenuSystem {
   private openId: MenuId | null = null;
   private openEntry = 'game';
   private returnFocus: HTMLElement | null = null;
+  /** Opens a V1.7 screen; returns false when the id is not a screen. */
+  screenHook: ((id: string) => boolean) | null = null;
 
   constructor(
     private readonly root: HTMLElement,
@@ -83,6 +91,7 @@ export class MenuSystem {
     root.addEventListener('click', (e) => {
       const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-open]');
       const id = trigger?.dataset['open'] as MenuId | undefined;
+      if (trigger && id && this.screenHook?.(id)) return;
       if (trigger && id && this.menus.has(id)) this.openMenu(id, trigger);
     });
   }
@@ -106,6 +115,10 @@ export class MenuSystem {
         container.append(wrap);
       } else {
         btn.addEventListener('click', () => {
+          if (entry.screen && this.screenHook?.(entry.screen)) {
+            this.close();
+            return;
+          }
           if (!entry.menu) this.close();
           else this.openMenu(entry.menu, btn, entry);
         });

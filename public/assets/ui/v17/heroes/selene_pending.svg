@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3a2a5a"/><stop offset="1" stop-color="#0d0a14"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5a8e"/><stop offset="1" stop-color="#241b36"/></linearGradient>
+  </defs>
+  <rect width="200" height="240" fill="url(#bg)"/>
+  <path d="M100 30c-26 0-42 22-42 48 0 14 4 26 10 36-22 10-40 34-46 70l-4 56h164l-4-56c-6-36-24-60-46-70 6-10 10-22 10-36 0-26-16-48-42-48z" fill="url(#s)" opacity=".9"/>
+  <path d="M100 44c-18 0-30 16-30 36s12 38 30 38 30-18 30-38-12-36-30-36z" fill="#120d1c" opacity=".85"/>
+  <circle cx="100" cy="22" r="5" fill="#b9a6ff" opacity=".7"/>
+  <text x="100" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#cbbcf0" opacity=".8">arte pendente</text>
+</svg>

@@ -19,6 +19,8 @@ import { EXTRA_MENUS, offlineReport, settingsHooks } from './ui/extraMenus';
 import { characterHooks } from './ui/menus';
 import type { EnvironmentSnapshot } from './ui/hud/HudViewModel';
 import { MenuSystem } from './ui/MenuSystem';
+import { RpgController } from './rpg/controller';
+import { createScreens } from './ui/v17';
 import { Shell } from './ui/shell/Shell';
 import { Tooltip } from './ui/Tooltip';
 import { required } from './ui/dom';
@@ -283,6 +285,15 @@ async function bootstrap(): Promise<void> {
 
   const tooltip = new Tooltip(root, required(root, '[data-tooltip]'));
   const menus = new MenuSystem(root, engine, tooltip, EXTRA_MENUS);
+  // V1.7 RPG layer: every action goes through the controller and is saved right away.
+  const rpg = new RpgController(engine, () => saveNow(true));
+  const screens = createScreens(engine, rpg);
+  menus.screenHook = (id) => {
+    if (!screens.has(id)) return false;
+    screens.open(id);
+    return true;
+  };
+  engine.events.on('loot:chest', saveSoon);
   const shell = new Shell(root, engine, {
     environment,
     attributePoints: () => engine.state.hero.attributes.unspent,
