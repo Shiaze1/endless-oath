@@ -4,11 +4,10 @@ import { button, CYCLE_SVG, fmt, h, img, itemSlot, LOCK_SVG, panel, rarityChip, 
 import type { ScreenContext, ScreenDef, ScreenView } from '../ScreenManager';
 import './cube.css';
 
-/** The ten cube modes of the art. Only Síntese has rules (spec §5); the rest stay visibly locked. */
-const MODES: ReadonlyArray<{ id: string; name: string; icon: string }> = [
+/** Cube modes. Only Síntese has rules (spec §5); the rest stay visibly locked until approved. Corrosão was removed in V1.8 (it never had rules). */
+export const CUBE_MODES: ReadonlyArray<{ id: string; name: string; icon: string }> = [
   { id: 'sintese', name: 'Síntese', icon: 'icons/triquetra.png' },
   { id: 'alquimia', name: 'Alquimia', icon: 'runes/ess_potion.png' },
-  { id: 'corrosao', name: 'Corrosão', icon: 'runes/boss_skull.png' },
   { id: 'criacao', name: 'Criação', icon: 'runes/cmb_gauntlet.png' },
   { id: 'decoracao', name: 'Decoração', icon: 'runes/pre_laurel.png' },
   { id: 'gravacao', name: 'Gravação', icon: 'runes/loot_key.png' },
@@ -36,7 +35,7 @@ function buildCube(ctx: ScreenContext): ScreenView {
   // ---------------------------------------------------------------- left: modes
   const nav = h('nav', { class: 'cb-nav v17-panel', 'aria-label': 'Modos do Cubo', 'data-mpane': 'cube' });
   nav.append(h('div.cb-icon', {}, img('scenes/cube_icon.webp', 'Cubo Arcano')));
-  for (const m of MODES) {
+  for (const m of CUBE_MODES) {
     const on = m.id === 'sintese';
     const b = h('button', { type: 'button', class: `cb-mode${on ? ' on' : ''}`, 'aria-current': on ? 'page' : undefined, 'aria-disabled': on ? undefined : 'true', title: on ? m.name : `${m.name}: em breve (sem regras definidas ainda)` }, img(m.icon, ''), h('span', {}, m.name));
     if (!on) {

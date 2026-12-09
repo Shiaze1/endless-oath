@@ -1,12 +1,15 @@
 import { RARITIES, type Item, type Rarity } from '../../rpg/items';
+import { assetUrl } from '../../rpg/visual/assets';
 import './kit.css';
 
 /**
  * V1.7 UI kit: small, independent DOM components shared by the seven screens.
  * Components only render data handed to them; they never touch game rules.
  */
+
 export const ASSET = '/assets/ui/v17/';
-export const asset = (path: string): string => `${ASSET}${path}${/\.(png|webp|svg|jpg)$/.test(path) ? '' : '.png'}`;
+/** Resolves an asset ID through the central manifest (src/rpg/visual). */
+export const asset = (id: string): string => assetUrl(id);
 
 type Attrs = Record<string, string | number | boolean | null | undefined | ((e: Event) => void)>;
 type Child = Node | string | number | null | undefined | false;
