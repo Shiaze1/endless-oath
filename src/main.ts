@@ -102,7 +102,9 @@ function bootstrap(): void {
   let lastSize = '';
   const resize = (): void => {
     const w = strip.clientWidth;
-    const maxH = Math.max(180, Math.min(w / 2.6, window.innerHeight * 0.62));
+    // Keep a compact, panoramic battle strip on full desktop dashboards.
+    const desktop = window.innerWidth > 1150 && window.innerHeight >= 650 && !root.classList.contains('compact');
+    const maxH = desktop ? Math.max(180, Math.min(w / 2.6, 270)) : Math.max(180, Math.min(w / 2.6, window.innerHeight * 0.62));
     const key = `${w}x${Math.round(maxH)}`;
     if (key === lastSize) return;
     lastSize = key;

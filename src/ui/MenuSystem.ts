@@ -35,7 +35,11 @@ export const SIDEBAR: readonly SidebarEntry[] = [
 ];
 
 function iconMarkup(icon: SidebarEntry['icon'], size: number): string {
-  if ('svg' in icon) return `<img class="ed-icon" src="/assets/ui/icones/${icon.svg}.svg" width="${size}" height="${size}" alt="">`;
+  if ('svg' in icon) {
+    const illustrated = ['jogo', 'personagem', 'inventario', 'habilidades', 'equipamento', 'atributos', 'conquistas', 'loja', 'eventos', 'masmorra', 'salao'].includes(icon.svg);
+    const path = illustrated ? `/assets/ui/oath/icon-${icon.svg}.png` : `/assets/ui/icones/${icon.svg}.svg`;
+    return `<img class="ed-icon" src="${path}" width="${size}" height="${size}" alt="">`;
+  }
   return iconImg(icon.px, size, 'ed-icon');
 }
 

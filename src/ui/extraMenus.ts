@@ -94,8 +94,8 @@ function buildSettings(): MenuView {
     <p class="note">O modo compacto mostra só a área de combate, a barra de recursos e os menus.</p>
     <h3>Save local</h3>
     <p class="ed-muted" data-bind="save"></p>
-    <div class="opt-row"><button type="button" class="opt-btn" data-save-now>Salvar agora</button><button type="button" class="opt-btn danger" data-save-reset>Apagar save e recomeçar</button></div>
-    <p class="note">O jogo salva automaticamente neste navegador. Saves locais não valem para ranking.</p>`);
+    <div class="opt-row"><button type="button" class="opt-btn" data-save-now ${settingsHooks.save ? '' : 'disabled'}>Salvar agora</button><button type="button" class="opt-btn danger" data-save-reset ${settingsHooks.save ? '' : 'disabled'}>Apagar save e recomeçar</button></div>
+    <p class="note">O save local ainda não foi implementado nesta versão. Quando disponível, saves locais não valerão para ranking.</p>`);
   const ambientRow = el.querySelector<HTMLElement>('[data-ambient]');
   const ambient = settingsHooks.ambient;
   if (ambient && ambientRow) {

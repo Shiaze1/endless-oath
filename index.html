@@ -19,6 +19,7 @@
         <a class="ed-logo" href="./" aria-label="Endless Oath — início">
           <span class="ed-logo-word">Endless</span>
           <span class="ed-logo-word oath">Oath</span>
+          <span class="ed-logo-ornament" aria-hidden="true"></span>
           <span class="ed-logo-tag">One oath. Countless battles. No end.</span>
         </a>
         <nav class="ed-nav" aria-label="Site">
@@ -34,7 +35,9 @@
 
       <div class="ed-shell">
         <aside class="ed-sidebar ed-frame" aria-label="Menus do jogo">
+          <div class="ed-sidebar-crest" aria-hidden="true"></div>
           <nav class="ed-side-list" data-sidebar></nav>
+          <div class="ed-sidebar-art" aria-hidden="true"></div>
         </aside>
 
         <main class="ed-main">
@@ -47,10 +50,18 @@
               <div class="ed-muted" data-bind="class-line"></div>
               <div class="ed-meter xp" role="progressbar" aria-label="Experiência" data-meter="xp"><span></span><b data-bind="xp-text"></b></div>
             </div>
-            <div class="ed-resource"><img src="/assets/ui/icones/ouro.svg" alt="" class="ed-icon" /><div><div class="ed-label">Ouro</div><strong data-bind="gold"></strong></div></div>
+            <div class="ed-resource"><img src="/assets/ui/oath/slot-gold.png" alt="" class="ed-icon" /><div><div class="ed-label">Ouro</div><strong data-bind="gold"></strong></div></div>
             <div class="ed-resource"><div><div class="ed-label">Andar</div><strong data-bind="floor"></strong></div></div>
             <div class="ed-resource"><div><div class="ed-label">Recorde</div><strong data-bind="record"></strong></div></div>
+            <div class="ed-resource ed-vital"><div class="ed-resource-symbol heart" aria-hidden="true">♥</div><div><div class="ed-label">Vida</div><strong data-bind="hero-hp"></strong></div></div>
+            <div class="ed-resource ed-extra-resource"><img src="/assets/ui/oath/icon-jogo.png" alt="" class="ed-icon"/><div><div class="ed-label">Abates</div><strong data-bind="total-kills"></strong></div></div>
+            <div class="ed-resource ed-extra-resource"><div><div class="ed-label">Mortes</div><strong data-bind="deaths"></strong></div></div>
             <span class="ed-spacer"></span>
+            <div class="ed-quick-actions" aria-label="Atalhos">
+              <button type="button" class="ed-btn ed-icon-btn" data-open="character" aria-label="Personagem" data-tip-title="Personagem" data-tip="Ficha do aventureiro"><img src="/assets/ui/oath/icon-personagem.png" alt="" class="ed-icon" /></button>
+              <button type="button" class="ed-btn ed-icon-btn" data-open="inventory" aria-label="Inventário" data-tip-title="Inventário" data-tip="Ver inventário"><img src="/assets/ui/oath/icon-inventario.png" alt="" class="ed-icon" /></button>
+              <button type="button" class="ed-btn ed-icon-btn" data-open="hall" aria-label="Salão dos Imortais" data-tip-title="Salão dos Imortais" data-tip="Patentes e recorde"><img src="/assets/ui/oath/icon-salao.png" alt="" class="ed-icon" /></button>
+            </div>
             <button type="button" class="ed-btn ed-icon-btn" data-open="settings" aria-label="Configurações" data-tip-title="Configurações" data-tip="Qualidade do ambiente, modo compacto e save local.">
               <img src="/assets/ui/icones/configuracoes.svg" alt="" class="ed-icon" />
             </button>
@@ -77,7 +88,7 @@
                 </div>
               </div>
               <div class="ed-combat-dock">
-                <span class="ed-chip ok" data-tip-title="Combate automático" data-tip="O herói luta sozinho; não há modo manual.">Automático</span>
+                <div class="ed-dock-progress"><div class="ed-dock-progress-text"><span>Progresso do andar</span><div class="ed-dots" data-dots role="img"></div></div><span class="ed-chip ok" data-tip-title="Combate automático" data-tip="O herói luta sozinho; não há modo manual.">Automático</span></div>
                 <div class="ed-skill-slots" data-skill-slots aria-label="Habilidades (Fase 4)"></div>
                 <div class="ed-speed" data-speed role="group" aria-label="Velocidade do jogo"></div>
               </div>
@@ -108,8 +119,12 @@
                 <div class="ed-stat"><span>Horário</span><b data-bind="time-of-day"></b></div>
                 <div class="ed-stat"><span>Qualidade visual</span><b data-bind="quality"></b></div>
               </section>
+              <section class="ed-panel ed-frame ed-chronicle">
+                <h2>Crônicas dos Errantes</h2>
+                <div class="ed-chronicle-art"><span>O Pacto dos Errantes</span></div>
+                <p class="ed-note">A Ruptura destruiu o conceito de fim. Avance, descubra novos caminhos e desafie o Infinito.</p>
+              </section>
             </aside>
-          </div>
 
           <section class="ed-lower">
             <section class="ed-panel ed-frame">
@@ -119,21 +134,22 @@
               <button type="button" class="ed-btn ed-wide" data-open="character">Ver detalhes</button>
             </section>
             <section class="ed-panel ed-frame ed-locked" data-tip-title="Inventário" data-tip="Disponível na Fase 3 — Equipamentos.">
-              <h2><img src="/assets/ui/icones/inventario.svg" alt="" class="ed-icon" />Inventário <small>0 itens</small></h2>
-              <div class="ed-slots" data-empty-slots="10"></div>
+              <h2><img src="/assets/ui/icones/inventario.svg" alt="" class="ed-icon" />Inventário <small>Em breve</small></h2>
+              <div class="ed-slots" data-empty-slots="15"></div>
               <button type="button" class="ed-btn ed-wide" data-open="inventory">Abrir</button>
             </section>
             <section class="ed-panel ed-frame ed-locked" data-tip-title="Equipamentos" data-tip="Disponível na Fase 3. O visual atual é o equipamento inicial do Guerreiro.">
               <h2><img src="/assets/ui/icones/equipamento.svg" alt="" class="ed-icon" />Equipamentos</h2>
-              <div class="ed-slots" data-empty-slots="7"></div>
+              <div class="ed-slots ed-equipment-slots" data-empty-slots="7"></div>
               <button type="button" class="ed-btn ed-wide" data-open="equipment">Abrir</button>
             </section>
             <section class="ed-panel ed-frame ed-locked" data-tip-title="Habilidades" data-tip="Disponível na Fase 4 — Classes e habilidades.">
               <h2><img src="/assets/ui/icones/habilidades.svg" alt="" class="ed-icon" />Habilidades</h2>
-              <p class="ed-muted">Ataque básico ativo. Habilidades do Guerreiro chegam na Fase 4.</p>
+              <div class="ed-skill-tree" aria-label="Prévia de habilidades bloqueadas"><span class="ed-skill-node"><img src="/assets/ui/oath/icon-jogo.png" alt="Ataque básico" /></span><div class="ed-skill-branches"><span class="ed-skill-node locked">◆</span><span class="ed-skill-node locked">◆</span></div><div class="ed-skill-branches minor"><span>◇</span><span>◇</span><span>◇</span><span>◇</span></div></div><p class="ed-muted">Ataque básico ativo · Fase 4 em breve.</p>
               <button type="button" class="ed-btn ed-wide" data-open="skills">Abrir</button>
             </section>
           </section>
+          </div>
         </main>
       </div>
 

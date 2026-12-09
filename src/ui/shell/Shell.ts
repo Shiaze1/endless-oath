@@ -1,6 +1,6 @@
 import type { GameEngine } from '../../core/GameEngine';
 import { Bindings, required } from '../dom';
-import { buildHudView, type EnvironmentSnapshot, type HudView } from '../hud/HudViewModel';
+import { buildHudView, formatInt, type EnvironmentSnapshot, type HudView } from '../hud/HudViewModel';
 
 export interface ShellSources {
   environment(): EnvironmentSnapshot | null;
@@ -48,7 +48,12 @@ export class Shell {
     // Locked placeholder slots and planned skill slots (no fake cooldowns).
     this.root.querySelectorAll<HTMLElement>('[data-empty-slots]').forEach((el) => {
       const n = Number(el.dataset['emptySlots'] ?? 0);
-      el.innerHTML = Array.from({ length: n }, () => '<span class="ed-slot"></span>').join('');
+      if (el.classList.contains('ed-equipment-slots')) {
+        const types = [['helmet','Elmo'],['weapon','Arma'],['armor','Armadura'],['gloves','Luvas'],['ring','Anel'],['amulet','Amuleto'],['boots','Botas']];
+        el.innerHTML = types.map(([id,label]) => `<span class="ed-slot ed-slot-type" title="${label} — Fase 3" aria-label="${label}, bloqueado"><img src="/assets/ui/oath/slot-${id}.png" alt=""></span>`).join('');
+      } else {
+        el.innerHTML = Array.from({ length: n }, () => '<span class="ed-slot"></span>').join('');
+      }
     });
     const skills = required<HTMLElement>(this.root, '[data-skill-slots]');
     skills.innerHTML = Array.from(
@@ -105,6 +110,8 @@ export class Shell {
     b.text('gold', v.goldText);
     b.text('floor', String(v.floor));
     b.text('record', String(v.record));
+    b.text('total-kills', formatInt(this.engine.state.statistics.enemiesDefeated));
+    b.text('deaths', formatInt(this.engine.state.statistics.deaths));
     b.text('map-label', v.mapLabel);
     b.text('hero-name', v.className);
     b.text('hero-hp', v.hp.text);
