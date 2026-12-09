@@ -35,7 +35,12 @@ src/
                       ProceduralDecorationSystem, AmbientLifeSystem, WeatherSystem, Lighting,
                       EnvironmentTransition, AssetLibrary; config/ (dados por bioma)
 public/assets/        Arte original entregue (environments/amazonia/parallax — PNGs intocados)
+  rpg/                V1.7 — regras puras: items, loot (baús/pity), synthesis (Cubo), runes, talents,
+                      skills, portals, balance, heroBuild (composição de atributos), state, validate;
+                      controller (RpgController: única porta de escrita da interface)
   ui/                 MenuSystem, menus (8 menus), Tooltip, pixelText, dom, styles.css
+    v17/              V1.7 — ScreenManager (palco 1672×941 escalado; celular empilhado com abas),
+                      kit (painel, botões, slots, medidores), heroes, heroPanel; screens/ (as 7 telas)
   main.ts             Inicialização, redimensionamento e loop requestAnimationFrame
 tests/                Testes Vitest
 index.html
@@ -60,7 +65,8 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 | prestige / offline / saves | (Fases 2 e 6) |
 | rendering | Canvas, sprites, animações, efeitos visuais |
 | rendering/environment | Bioma, parallax, pontos de interesse, clima, luz e vida ambiente decorativos (ver [ENVIRONMENT.md](ENVIRONMENT.md)). Só lê o progresso; nunca altera o estado |
-| ui | Painéis, HUD, interações |
+| rpg | V1.7: regras puras e deterministas (sem DOM). `RpgController` aplica as ações ao estado e salva; a interface nunca escreve no estado direto |
+| ui | Painéis, HUD, interações. `ui/v17`: telas da V1.7 montadas em componentes DOM reutilizáveis. As artes entram só como recortes (molduras, ícones, cenários); textos e números são DOM com dados reais. Cada tela tem `update()` com assinatura, e só redesenha quando o estado muda |
 
 ## 5. Estado do jogo
 
@@ -100,6 +106,7 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 - **Envelope** em `localStorage['ed.save']`: `{ format: 'endless-oath-save', schemaVersion, savedAt, gameVersion, payload: { state, settings } }`. O `state` é o `GameState` completo, incluindo RNG, `journeySeed`, recorde e pontos de atributo.
 - **Validação em tempo de execução** (`validateState.ts`): números finitos e não negativos, limites (vida ≤ máxima, recorde ≥ andar, pontos ≤ concedidos pelo nível), ids de classe e inimigo conhecidos, uint32 no RNG. Nada vindo do disco chega ao motor sem passar por aqui, e um estado inválido nunca é gravado.
 - **Migrações** (`migrations.ts`): um passo por versão do `GameState`, apenas aditivas. Versões futuras são recusadas sem ser alteradas.
+- **V1.7 (estado v3):** o passo v2 → v3 cria `state.rpg`: itens, baús, runas, talentos, portais e prestígio. Mantém nível, XP e recorde, sem compensação. É idempotente, e `rpg/validate.ts` confere a camada RPG na carga. A sequência dos baús usa um RNG próprio (`loot.rngState`), separado do combate.
 - **Backup:** antes de cada gravação, o save válido anterior é copiado para `ed.save.backup`. Na carga, a ordem é principal → backup → jogo novo. Um save principal ilegível é copiado para `ed.save.corrupt` e nunca é apagado automaticamente.
 - **Falhas de armazenamento** (cota, modo privado, acesso bloqueado) não derrubam o jogo; aparecem no rodapé e nas Configurações.
 - **Quando salva:** a cada 15 s; ao subir de nível ou de andar (intervalo mínimo de 3 s); ao distribuir pontos; em `pagehide` e em `visibilitychange` oculto; logo após carregar (o que consome o progresso offline).

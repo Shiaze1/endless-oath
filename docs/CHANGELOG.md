@@ -2,6 +2,28 @@
 
 ## [Não lançado]
 
+### Adicionado — V1.7 (expansão RPG)
+- **Camada RPG** (`src/rpg/`), com estado do jogo v3 e migração idempotente dos saves atuais:
+  - itens em 7 raridades, com afixos, nível de item e arquétipos de arma;
+  - baús por faixa de andar e pity;
+  - Cubo Arcano (síntese de 9 itens → 1 da raridade seguinte);
+  - Árvore de Runas da conta, permanente;
+  - Árvores de Talentos e habilidades ativas por herói;
+  - portais com 7 atos, dificuldades e prestígio;
+  - composição de atributos com origem de cada bônus.
+- **Sete telas novas** reproduzindo as artes da V1.7 em componentes HTML/CSS/TypeScript reutilizáveis (`src/ui/v17/`), com versão para celular:
+  - Inventário do Herói;
+  - Árvore de Runas;
+  - Talentos;
+  - Cubo Arcano;
+  - Portais do Infinito;
+  - Câmara do Saque;
+  - Status do Herói.
+  Abrem pelo HUD ou pelo link `#tela=<id>`.
+- Nível máximo inicial **101**.
+- Decisões de balanceamento registradas em `docs/V1_7_DECISOES.md`.
+- `tools/shots/` com seed de save e capturas automáticas (desktop e celular) de todas as telas.
+
 ### Adicionado
 - **Contas de jogador:**
   - "Entrar" e "Criar conta" com apelido e senha na primeira visita ou em Configurações → Conta;

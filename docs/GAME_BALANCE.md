@@ -64,9 +64,27 @@ Validações: valores não finitos ou negativos são tratados como 0; chances li
 
 Ouro concedido por inimigo derrotado (§4). Sem gastos na Fase 1. Custos de melhorias (Fase 2) crescerão por nível sem gerar valores negativos, infinitos ou impossíveis.
 
-## 8. Equipamentos — chances de raridade (iniciais, Fase 3)
+## 8. Equipamentos e baús (V1.7)
 
-Comum 65% · Incomum 22% · Raro 9% · Épico 3% · Lendário 0,8% · Mítico 0,18% · Ancestral 0,02% (total 100%).
+Substitui a tabela inicial da Fase 3. Fonte: `src/rpg/loot.ts`. Decisões em [V1_7_DECISOES.md](V1_7_DECISOES.md).
+
+- **Chance de baú por andar concluído:** 30% + 5 p.p. por andar sem baú, multiplicada pelos bônus relativos (runas de Saque, dificuldade), até o limite de `CAPS.chestChance`.
+- **Raridade do baú:** pesos 50 / 30 / 14 / 4,5 / 1,2 / 0,28 / 0,02 (Comum → Ancestral), só entre as faixas liberadas pelo andar. Ao liberar uma faixa, a raridade passa a ter chance; o baú não fica garantido.
+
+| Raridade | Libera no andar | Itens por baú | Raridade mínima dos itens |
+|---|---|---|---|
+| Comum | 1 | 1 | Comum |
+| Incomum | 11 | 1–2 | Comum |
+| Raro | 26 | 2–3 | Incomum |
+| Épico | 51 | 3–4 | Raro |
+| Lendário | 76 | 4–5 | Épico |
+| Mítico | 101 | 5–6 | Lendário |
+| Ancestral | 126 | 6–8 | Mítico |
+
+- **Pity:** Épico ou melhor após 40 baús elegíveis sem um; Lendário ou melhor após 150.
+- **Chefe:** a primeira vitória em cada andar de chefe, por dificuldade, dá um baú bônus.
+- **Cubo Arcano:** 9 itens da mesma raridade (abaixo de Ancestral), com diferença de nível ≤ 10, viram 1 item da raridade seguinte no nível médio. Custo: `3 × 2^tier` de essência mais ouro. A desmontagem rende `2^tier` de essência.
+- **Nível máximo:** 101. Pontos de talento: 60 por herói. Pontos de runa: 1 a cada 7 recordes + 3 por marco de bioma.
 
 ## 9. Simulação de referência (Fase 1, semente 1, velocidade 1x)
 

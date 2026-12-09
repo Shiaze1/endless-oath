@@ -748,7 +748,7 @@
   padding: 10px;
 }
 .v17-overlay.mobile .lt-stage {
-  height: 360px;
+  height: 222px;
 }
 .v17-overlay.mobile .lt-scene {
   left: 50%;
@@ -768,6 +768,21 @@
 .v17-overlay.mobile .lt-bottom > * {
   flex: 1 1 45%;
   min-width: 0;
+}
+.v17-overlay.mobile .lt-bottom .v17-btn.big {
+  min-width: 0;
+  font-size: 18px;
+}
+.v17-overlay.mobile .lt-avail {
+  font-size: 14px;
+  padding: 0 6px;
+  gap: 4px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.v17-overlay.mobile .lt-avail img {
+  width: 26px;
+  height: 22px;
 }
 
 .v17-loot .v17-ph span {

@@ -72,17 +72,21 @@ Critério de conclusão: jogador consegue entrar, combater, vencer, perder e con
 
 Critério de conclusão: personagem consegue evoluir e manter seu progresso após fechar o navegador.
 
-## Fase 3 — Equipamentos ⬜
+## Fase 3 — Equipamentos ✅ (V1.7)
 
 Categorias · raridades (tabela e cores prontas) · geração de atributos · inventário · equipar · desequipar · comparação · venda · recompensas · interface visual.
 
 Critério: equipamentos modificam corretamente os atributos do personagem e permanecem salvos.
 
-## Fase 4 — Classes e habilidades ⬜
+V1.7: 7 raridades, afixos, três arquétipos de arma por classe, baús por faixa de andar com pity, Cubo Arcano (9 → 1), Inventário, Câmara do Saque e Status do Herói. Capa, cinto e relíquia ficam travados até uma decisão posterior.
+
+## Fase 4 — Classes e habilidades 🟨 (V1.7)
 
 Guerreiro · Mago · Arqueiro · Assassino · desbloqueios · troca de classe · habilidades ativas · habilidades passivas · recargas · efeitos · interface de habilidades.
 
 Critério: cada classe possui identidade de combate e suas habilidades funcionam corretamente.
+
+V1.7: Árvores de Talentos individuais e habilidades ativas de Dárion, Selene e Nyra. Só o Guerreiro é jogável em combate. A arte da Selene e as pranchas técnicas da Nyra estão pendentes, e o Assassino saiu da tela de classes.
 
 ## Fase 5 — Masmorra e conteúdo ⬜
 
@@ -90,11 +94,20 @@ Catálogo de inimigos · elites · chefes · regiões · escalonamento · tabela
 
 Critério: a progressão da masmorra funciona de forma consistente e expansível.
 
-## Fase 6 — Sistemas avançados ⬜
+## Fase 6 — Sistemas avançados 🟨 (V1.7)
 
 Prestígio · moeda especial · melhorias permanentes · especializações · equipamentos míticos · equipamentos ancestrais · efeitos exclusivos · conquistas · estatísticas · progresso offline.
 
 Critério: o jogo possui sistemas de longo prazo além da progressão básica.
+
+V1.7:
+- Árvore de Runas da conta, permanente.
+- Prestígio: regras, dificuldades P0–P5 e bônus permanente. Abre no andar 600.
+- Portais por ato.
+- Equipamentos míticos e ancestrais.
+- Estatísticas.
+
+Os ramos Prestígio e Ambiente das runas estão travados.
 
 ## Fase 7 — Cloudflare 🟨
 
