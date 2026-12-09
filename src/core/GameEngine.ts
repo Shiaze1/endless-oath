@@ -13,6 +13,7 @@ import {
 import { addGold, createWallet } from '../economy/Wallet';
 import { createEnemy, enemyGoldReward, enemyXpReward } from '../enemies/EnemyFactory';
 import { getEnemyDefinition } from '../enemies/enemyData';
+import { createAttributeState } from '../progression/Attributes';
 import { addExperience } from '../progression/Experience';
 import { computeHeroStats } from '../progression/HeroStats';
 import { EventBus } from './EventBus';
@@ -33,7 +34,7 @@ export function createInitialState(seed: number = randomSeed(), classId: ClassId
   });
   return {
     version: GAME_STATE_VERSION,
-    hero: { classId, level: 1, xp: 0, combatant: hero },
+    hero: { classId, level: 1, xp: 0, combatant: hero, attributes: createAttributeState() },
     wallet: createWallet(),
     dungeon: createDungeonState(),
     combat: { phase: 'spawning', phaseTimer: GameConfig.phases.spawnDelay, enemy: null },
@@ -171,7 +172,8 @@ export class GameEngine {
 
     const before = hero.combatant.stats;
     hero.level = result.level;
-    const after = computeHeroStats(getClass(hero.classId), hero.level);
+    hero.attributes.unspent += result.levelsGained * GameConfig.progression.attributePointsPerLevel;
+    const after = computeHeroStats(getClass(hero.classId), hero.level, hero.attributes.allocated);
     applyStats(hero.combatant, after);
     this.events.emit('hero:levelUp', { level: hero.level, gains: diffStats(before, after) });
   }

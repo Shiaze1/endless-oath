@@ -1690,3 +1690,91 @@ body {font-size:13px; background:#09080c;}
     display: none;
   }
 }
+
+/* Fase 2 — distribuição de pontos e progresso offline (usa os tokens do redesign). */
+.ed-alloc li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 34px 34px 34px;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-alloc-name small {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.ed-step {
+  min-height: 30px;
+  min-width: 34px;
+  padding: 2px 0;
+  font-weight: bold;
+}
+
+.ed-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ed-alloc-pending {
+  text-align: center;
+  color: var(--gold-hi);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-alloc-actions {
+  align-items: center;
+  margin-top: 8px;
+}
+
+.ed-alloc-actions .opt-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ed-offline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: #07050acc;
+}
+
+.ed-offline-card {
+  display: grid;
+  gap: 8px;
+  width: min(360px, 90vw);
+  padding: 18px 20px;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(#211a22, #120e14);
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 30px #000c;
+}
+
+.ed-offline-card strong {
+  font-family: var(--title);
+  font-size: 17px;
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .ed-alloc li {
+    grid-template-columns: minmax(0, 1fr) 34px 30px 34px;
+  }
+
+  .ed-alloc li > [data-bind^='alloc-total'] {
+    display: none;
+  }
+}
+
+/* Confirmar/Cancelar sempre visíveis enquanto a lista de atributos rola. */
+.ed-alloc-actions {
+  position: sticky;
+  bottom: -18px;
+  z-index: 2;
+  margin: 8px -4px 0;
+  padding: 8px 4px;
+  background: linear-gradient(#18121a00, #18121a 30%);
+}

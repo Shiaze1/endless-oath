@@ -1,5 +1,6 @@
 import type { GameEngine } from '../core/GameEngine';
 import { RANKS, rankForRecord } from '../progression/Ranks';
+import { formatDuration, type OfflineSummary } from '../save/offline';
 import { Bindings, escapeHtml, tip } from './dom';
 import type { MenuDefinition, MenuView } from './menus';
 
@@ -10,6 +11,9 @@ export interface SettingsHooks {
   save?: { status(): string; saveNow(): void; reset(): void };
 }
 export const settingsHooks: SettingsHooks = {};
+
+/** Result of the last offline run, shown once in the "offline" window. */
+export const offlineReport: { summary: OfflineSummary | null } = { summary: null };
 
 const number = (n: number): string => Math.floor(n).toLocaleString('pt-BR');
 
@@ -95,7 +99,7 @@ function buildSettings(): MenuView {
     <h3>Save local</h3>
     <p class="ed-muted" data-bind="save"></p>
     <div class="opt-row"><button type="button" class="opt-btn" data-save-now ${settingsHooks.save ? '' : 'disabled'}>Salvar agora</button><button type="button" class="opt-btn danger" data-save-reset ${settingsHooks.save ? '' : 'disabled'}>Apagar save e recomeçar</button></div>
-    <p class="note">O save local ainda não foi implementado nesta versão. Quando disponível, saves locais não valerão para ranking.</p>`);
+    <p class="note">${settingsHooks.save ? 'O jogo salva automaticamente neste navegador (a cada 15 s, ao subir de nível ou de andar e ao fechar a página). Saves locais não valem para ranking.' : 'O save local está indisponível neste navegador (armazenamento bloqueado).'}</p>`);
   const ambientRow = el.querySelector<HTMLElement>('[data-ambient]');
   const ambient = settingsHooks.ambient;
   if (ambient && ambientRow) {
@@ -129,7 +133,29 @@ function buildSettings(): MenuView {
   };
 }
 
+// --------------------------------------------------------- Progresso offline
+function buildOffline(): MenuView {
+  const s = offlineReport.summary;
+  const row = (label: string, value: string) => `<li><span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></li>`;
+  const el = section('menu-offline', s
+    ? `<p>Enquanto você esteve fora por <b>${escapeHtml(formatDuration(s.seconds))}</b>${s.capped ? ' (limite de 8 h)' : ''}, o herói continuou lutando em velocidade normal (1×).</p>
+      <ul class="kv">
+        ${row('Inimigos derrotados', number(s.enemiesDefeated))}
+        ${row('Ouro obtido', number(s.gold))}
+        ${row('Experiência', number(s.xp))}
+        ${row('Níveis ganhos', number(s.levelsGained))}
+        ${row('Pontos de atributo', number(s.attributePoints))}
+        ${row('Novo recorde', s.recordAfter > s.recordBefore ? `Andar ${number(s.recordAfter)}` : '—')}
+        ${row('Derrotas', number(s.deaths))}
+      </ul>
+      <p class="note">O progresso offline usa o mesmo motor do jogo, é calculado uma única vez e já está salvo.${s.attributePoints > 0 ? ' Distribua os novos pontos em Personagem.' : ''}</p>
+      ${s.attributePoints > 0 ? '<div class="opt-row"><button type="button" class="opt-btn" data-open="character">Distribuir pontos</button></div>' : ''}`
+    : '<p>Nenhum progresso offline pendente.</p>');
+  return { el };
+}
+
 export const EXTRA_MENUS: readonly MenuDefinition[] = [
+  { id: 'offline', title: 'Enquanto você esteve fora', icon: 'stats', iconSvg: 'jogo', build: buildOffline },
   { id: 'hall', title: 'Salão dos Imortais', icon: 'prestige', iconSvg: 'salao', build: buildHall },
   { id: 'settings', title: 'Configurações', icon: 'stats', iconSvg: 'configuracoes', build: buildSettings },
 ];

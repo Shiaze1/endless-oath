@@ -64,7 +64,7 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 
 ## 5. Estado do jogo
 
-`GameState` (src/core/GameState.ts) é a única fonte de verdade, tipada e versionada (`version`). Contém herói, carteira, masmorra, fase do combate, estatísticas e o estado do RNG (`rngState`, serializável). O estado é alterado apenas pelos sistemas do motor; renderização e UI somente leem.
+`GameState` (src/core/GameState.ts) é a única fonte de verdade, tipada e versionada (`version`, hoje 2). Contém herói (com `attributes`: pontos livres e investidos), carteira, masmorra, fase do combate, estatísticas e o estado do RNG (`rngState`, serializável). O estado é alterado apenas pelos sistemas do motor; renderização e UI somente leem.
 
 ## 6. Motor de combate
 
@@ -94,9 +94,16 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 - `classes/classData.ts`, `enemies/enemyData.ts`, `dungeon/dungeonData.ts`: catálogos com IDs únicos e estáveis.
 - Novo inimigo = nova entrada em `ENEMIES` + inclusão no `enemyPool` de uma região + sprite.
 
-## 9. Salvamento local (Fase 2)
+## 9. Salvamento local (Fase 2) — `src/save/`
 
-Camada de persistência independente: salvamento automático, carregamento, validação, versão, migração, tratamento de dados corrompidos, sem salvar estados intermediários inconsistentes. LocalStorage inicialmente.
+- **Envelope** em `localStorage['ed.save']`: `{ format: 'endless-oath-save', schemaVersion, savedAt, gameVersion, payload: { state, settings } }`. O `state` é o `GameState` completo, incluindo RNG, `journeySeed`, recorde e pontos de atributo.
+- **Validação em tempo de execução** (`validateState.ts`): números finitos e não negativos, limites (vida ≤ máxima, recorde ≥ andar, pontos ≤ concedidos pelo nível), ids de classe e inimigo conhecidos, uint32 no RNG. Nada vindo do disco chega ao motor sem passar por aqui, e um estado inválido nunca é gravado.
+- **Migrações** (`migrations.ts`): um passo por versão do `GameState`, apenas aditivas. Versões futuras são recusadas sem ser alteradas.
+- **Backup:** antes de cada gravação, o save válido anterior é copiado para `ed.save.backup`. Na carga, a ordem é principal → backup → jogo novo. Um save principal ilegível é copiado para `ed.save.corrupt` e nunca é apagado automaticamente.
+- **Falhas de armazenamento** (cota, modo privado, acesso bloqueado) não derrubam o jogo; aparecem no rodapé e nas Configurações.
+- **Quando salva:** a cada 15 s; ao subir de nível ou de andar (intervalo mínimo de 3 s); ao distribuir pontos; em `pagehide` e em `visibilitychange` oculto; logo após carregar (o que consome o progresso offline).
+- **Progresso offline** (`offline.ts`) roda antes de a interface existir, no mesmo `GameEngine.step`, então o renderer não recebe uma enxurrada de eventos.
+- Preferências (qualidade, modo compacto) seguem nas chaves próprias; o envelope guarda uma cópia que só é restaurada se o navegador as perder.
 
 ## 10. Backend Cloudflare (Fase 7)
 

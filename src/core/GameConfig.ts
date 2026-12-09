@@ -35,6 +35,8 @@ export const GameConfig = {
     /** XP(n) = round(xpBase × n^xpExponent) */
     xpBase: 50,
     xpExponent: 1.55,
+    /** Attribute points granted per level gained (Phase 2, provisional). */
+    attributePointsPerLevel: 3,
   },
 
   scaling: {

@@ -58,17 +58,17 @@ Critério de conclusão: jogador consegue entrar, combater, vencer, perder e con
 - ✅ Qualidade off/low/medium/high e movimento reduzido.
 - ⬜ Arte pendente: camada intermediária só de natureza, cabana separada, fauna em sprite, pontos de interesse raros, decorações (ver ENVIRONMENT.md §8).
 
-## Fase 2 — Personagem e progressão ⬜
+## Fase 2 — Personagem e progressão ✅ (V1.6)
 
-- 🔶 Sistema de nível (subida de nível automática já existe — ver GAME_BALANCE §3).
-- 🔶 Sistema de experiência (fórmula implementada).
-- 🔶 Atributos (estrutura completa; crescimento automático provisório por classe).
-- ⬜ Pontos de atributo.
-- ⬜ Melhorias.
-- 🔶 Interface de personagem (menu Personagem existe, somente leitura).
-- ⬜ Salvamento local.
-- ⬜ Carregamento de progresso.
-- ⬜ Testes de progressão.
+- ✅ Sistema de nível e experiência (GAME_BALANCE §3).
+- ✅ Atributos: base + crescimento automático + pontos investidos.
+- ✅ Pontos de atributo: 3 por nível, distribuição atômica e validada (GAME_BALANCE §10).
+- ⬜ Melhorias (compra com ouro): adiada até existir economia de equipamentos (Fase 3).
+- ✅ Tela de personagem com distribuição, confirmação e cancelamento.
+- ✅ Save local versionado: validação, migração v1→v2, backup, cópia de save corrompido, falhas de armazenamento tratadas, autosave e gravação ao fechar.
+- ✅ Carregamento de progresso.
+- ✅ Progresso offline básico: 1×, limite de 8 h, em lotes, coletado uma vez (GAME_BALANCE §11).
+- ✅ Testes de progressão, save e offline (`tests/phase2.test.ts`).
 
 Critério de conclusão: personagem consegue evoluir e manter seu progresso após fechar o navegador.
 

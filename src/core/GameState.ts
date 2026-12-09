@@ -2,6 +2,7 @@ import type { Combatant } from '../combat/CombatTypes';
 import type { ClassId } from '../classes/ClassTypes';
 import type { DungeonState } from '../dungeon/Dungeon';
 import type { Wallet } from '../economy/Wallet';
+import type { AttributeState } from '../progression/Attributes';
 
 export type RunPhase = 'spawning' | 'fighting' | 'victory' | 'defeat';
 
@@ -10,6 +11,8 @@ export interface HeroState {
   level: number;
   xp: number;
   combatant: Combatant;
+  /** Attribute points earned/invested (v2). */
+  attributes: AttributeState;
 }
 
 export interface CombatState {
@@ -43,4 +46,5 @@ export interface GameState {
   journeySeed: number;
 }
 
-export const GAME_STATE_VERSION = 1;
+/** v1: Phases 0/1. v2: hero.attributes (attribute points, Phase 2). */
+export const GAME_STATE_VERSION = 2;

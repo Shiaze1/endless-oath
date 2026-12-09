@@ -80,10 +80,41 @@ Comum 65% · Incomum 22% · Raro 9% · Épico 3% · Lendário 0,8% · Mítico 0,
 
 Leitura: há uma "parede suave" a partir do andar ~7, esperada sem melhorias. O ouro acumulado servirá às melhorias da Fase 2, que devem quebrar essa parede.
 
-## 10. Progressão offline / Prestígio
+## 10. Pontos de atributo (Fase 2, provisório)
 
-Regras de limite e relatório na Fase 6. Fórmula de prestígio somente após conhecer a economia real.
+- **3 pontos por nível ganho** (`GameConfig.progression.attributePointsPerLevel`). O crescimento automático por nível **continua igual**; os pontos são um modificador separado.
+- Fórmula: atributos finais = base da classe + crescimento × (nível − 1) + Σ pontos × valor por ponto. O valor por ponto fica em `src/progression/Attributes.ts`.
 
-## 11. Regras de teste de balanceamento
+| Atributo | Por ponto | Atributo | Por ponto |
+|---|---|---|---|
+| Vida máxima | +6 | Defesa mágica | +0,6 |
+| Mana máxima | +3 | Vel. de ataque | +0,01/s |
+| Ataque físico | +1 | Chance crítica | +0,2% |
+| Poder mágico | +1 | Dano crítico | +1% |
+| Defesa física | +0,6 | Esquiva | +0,2% |
+
+- Crítico e esquiva continuam limitados a 75% pelo cálculo de dano.
+- A distribuição é inteira, não negativa e atômica. O ganho de vida/mana máxima é somado à vida/mana atual, como na subida de nível. Não há redistribuição nem reset pago.
+- Migração do estado v1 para o v2: os pontos dos níveis já alcançados (3 × (nível − 1)) entram como pontos livres. Os atributos não são recalculados nem reduzidos, e nenhum ganho é aplicado duas vezes.
+
+**Comparação** (fórmula anterior = "nenhum"; sementes 1–3, 1×; maior andar alcançado):
+
+| Investimento automático | 1 h | 8 h | Nível em 8 h |
+|---|---|---|---|
+| nenhum (= Fase 1) | 15 | 23 | 35 |
+| tudo em ataque | 18–19 | 29 | 45 |
+| tudo em vida | 17 | 26 | 34 |
+| misto (1 atq, 1 vida, resto defesa) | 18 | 28 | 38 |
+
+Ganho de 13–26% no recorde em 8 h, sem alterar a curva base. Valores a revisar com equipamentos (Fase 3).
+
+## 11. Progressão offline (Fase 2, básica)
+
+- Mesmo motor determinístico, a **1×** (a velocidade escolhida não vale offline), com **limite de 8 h**. Ausências menores que 60 s são ignoradas; relógio voltando no tempo = 0.
+- Roda em lotes de 6000 passos (≈ 5 min simulados) sem travar a página; 8 h = 576 000 passos, ~0,1 s em teste.
+- Calculado uma vez: o resultado é salvo logo em seguida e o resumo (inimigos, ouro, XP, níveis, pontos, recorde, derrotas) aparece uma única vez.
+- Bônus, relatório avançado e limites maiores ficam para a Fase 6. A fórmula de prestígio só será definida depois de conhecer a economia real.
+
+## 12. Regras de teste de balanceamento
 
 1. Registrar a fórmula anterior. 2. Registrar a nova. 3. Simular cenários. 4. Testar níveis baixos. 5. Intermediários. 6. Altos. 7. Impacto nas classes. 8. Impacto nos equipamentos. 9. Atualizar este documento.

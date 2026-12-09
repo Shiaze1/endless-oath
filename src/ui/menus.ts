@@ -7,13 +7,14 @@ import { enemiesRequired, getRegionForFloor } from '../dungeon/Dungeon';
 import { BOSS_FLOOR_INTERVAL } from '../dungeon/dungeonData';
 import { WORLD_REGIONS } from '../dungeon/worldMap';
 import { RARITIES } from '../equipment/rarities';
+import { allocateAttributes, ATTRIBUTES, formatAttributeBonus, type AttributeKey } from '../progression/Attributes';
 import { xpToNextLevel } from '../progression/Experience';
 import { iconImg, type IconName } from '../rendering/icons';
 import { context2d, createCanvas } from '../rendering/pixelGrid';
 import { CHARACTER_FRAME, getCharacterSilhouette, getCharacterSprite } from '../rendering/sprites';
 import { Bindings, escapeHtml, tip } from './dom';
 
-export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige' | 'hall' | 'settings';
+export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige' | 'hall' | 'settings' | 'offline';
 
 export interface MenuView {
   el: HTMLElement;
@@ -113,6 +114,21 @@ function statRows(): string {
   ).join('');
 }
 
+/** Called after points are invested (the bootstrap saves the game). */
+export const characterHooks: { onAttributesChanged?: () => void } = {};
+
+function allocRows(): string {
+  return ATTRIBUTES.map(
+    (d) => `<li data-alloc="${d.key}" ${tip(d.label, `${formatAttributeBonus(d.key, 1)} por ponto.`)}>
+      <span class="ed-alloc-name">${escapeHtml(d.label)} <small class="ed-muted">${formatAttributeBonus(d.key, 1)}/pt</small></span>
+      <span class="ed-muted" data-bind="alloc-total-${d.key}"></span>
+      <button type="button" class="opt-btn ed-step" data-step="-1" aria-label="Remover ponto de ${escapeHtml(d.label)}">−</button>
+      <b class="ed-alloc-pending" data-bind="alloc-${d.key}">0</b>
+      <button type="button" class="opt-btn ed-step" data-step="1" aria-label="Adicionar ponto em ${escapeHtml(d.label)}">+</button>
+    </li>`,
+  ).join('');
+}
+
 function updateStats(b: Bindings, stats: Stats): void {
   for (const k of VISIBLE_STATS) b.text(`stat-${k}`, formatStat(k, stats));
 }
@@ -129,21 +145,87 @@ function buildCharacter(engine: GameEngine): MenuView {
         <div class="hero-spec">${escapeHtml(cls.specialty)}</div>
         <label>Vida</label>${bar('hp', 'hp-fill', 'hp-text')}
         <label>Experiência</label>${bar('xp', 'xp-fill', 'xp-text')}
-        <div class="points" ${tip('Pontos de atributo', 'Distribuição manual de atributos chega na Fase 2.\nHoje cada nível concede aumentos automáticos.')}>
-          Pontos disponíveis: <b>0</b>
+        <div class="points" ${tip('Pontos de atributo', 'Cada nível concede 3 pontos para distribuir.\nO crescimento automático por nível continua.')}>
+          Pontos disponíveis: <b data-bind="points"></b>
         </div>
       </div>
+    </div>
+    <h3 data-section="distribute" tabindex="-1">Distribuir pontos</h3>
+    <p class="note">Escolha onde investir e confirme. A distribuição é definitiva nesta versão (não há redistribuição).</p>
+    <ul class="row-list compact ed-alloc">${allocRows()}</ul>
+    <div class="opt-row ed-alloc-actions">
+      <button type="button" class="opt-btn" data-alloc-confirm disabled>Confirmar</button>
+      <button type="button" class="opt-btn" data-alloc-cancel disabled>Cancelar</button>
+      <span class="ed-muted" data-bind="alloc-msg" role="status" aria-live="polite"></span>
     </div>
     <h3 data-section="attributes" tabindex="-1">Atributos</h3>
     <ul class="kv two-col">${statRows()}</ul>`);
   el.querySelector('.portrait-slot')?.append(characterPortrait(heroAppearance(hero), 4));
   const b = new Bindings(el);
+
+  // Pending distribution: only applied (atomically) on confirmation.
+  const pending: Partial<Record<AttributeKey, number>> = {};
+  const pendingTotal = (): number => Object.values(pending).reduce((a, n) => a + (n ?? 0), 0);
+  const confirmBtn = el.querySelector<HTMLButtonElement>('[data-alloc-confirm]');
+  const cancelBtn = el.querySelector<HTMLButtonElement>('[data-alloc-cancel]');
+  let message = '';
+  const renderAlloc = (): void => {
+    const h = engine.state.hero;
+    const left = h.attributes.unspent - pendingTotal();
+    b.text('points', pendingTotal() ? `${formatNumber(left)} (+${pendingTotal()} pendentes)` : formatNumber(h.attributes.unspent));
+    for (const def of ATTRIBUTES) {
+      const p = pending[def.key] ?? 0;
+      const invested = h.attributes.allocated[def.key] ?? 0;
+      b.text(`alloc-${def.key}`, p ? `+${p}` : '0');
+      b.text(`alloc-total-${def.key}`, invested ? `${invested} pts (${formatAttributeBonus(def.key, invested)})` : '—');
+      const row = el.querySelector<HTMLElement>(`[data-alloc="${def.key}"]`);
+      row?.querySelector<HTMLButtonElement>('[data-step="-1"]')?.toggleAttribute('disabled', p <= 0);
+      row?.querySelector<HTMLButtonElement>('[data-step="1"]')?.toggleAttribute('disabled', left <= 0);
+    }
+    const total = pendingTotal();
+    if (confirmBtn) {
+      confirmBtn.disabled = total === 0;
+      confirmBtn.textContent = total ? `Confirmar ${total} ${total === 1 ? 'ponto' : 'pontos'}` : 'Confirmar';
+    }
+    if (cancelBtn) cancelBtn.disabled = total === 0;
+    b.text('alloc-msg', message);
+  };
+  el.querySelector('.ed-alloc')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
+    const key = btn?.closest<HTMLElement>('[data-alloc]')?.dataset['alloc'] as AttributeKey | undefined;
+    if (!btn || !key) return;
+    const step = Number(btn.dataset['step']);
+    const left = engine.state.hero.attributes.unspent - pendingTotal();
+    const next = (pending[key] ?? 0) + step;
+    if (next < 0 || (step > 0 && left <= 0)) return;
+    pending[key] = next;
+    message = '';
+    renderAlloc();
+  });
+  cancelBtn?.addEventListener('click', () => {
+    for (const k of Object.keys(pending) as AttributeKey[]) delete pending[k];
+    message = 'Distribuição cancelada.';
+    renderAlloc();
+  });
+  confirmBtn?.addEventListener('click', () => {
+    const result = allocateAttributes(engine.state, { ...pending });
+    if (result.ok) {
+      for (const k of Object.keys(pending) as AttributeKey[]) delete pending[k];
+      message = `${result.spent} ${result.spent === 1 ? 'ponto investido' : 'pontos investidos'}.`;
+      characterHooks.onAttributesChanged?.();
+    } else {
+      message = result.error;
+    }
+    renderAlloc();
+  });
+
   return {
     el,
     update() {
       const h = engine.state.hero;
       const c = h.combatant;
       const need = xpToNextLevel(h.level);
+      renderAlloc();
       b.text('level', String(h.level));
       b.width('hp-fill', c.hp / c.stats.maxHp);
       b.text('hp-text', `${formatNumber(c.hp)} / ${formatNumber(c.stats.maxHp)}`);

@@ -28,6 +28,6 @@ npm run build      # typecheck + build de produção em dist/
 - [Balanceamento](docs/GAME_BALANCE.md)
 - [Changelog](docs/CHANGELOG.md)
 
-Status: Fases 0 e 1 concluídas, direção visual V1.1 aplicada e sistema ambiental V1.5 (Floresta Amazônica, andares 1–50) integrado.
+Status: Fases 0, 1 e 2 concluídas (save local, pontos de atributo, progresso offline), direção visual V1.1, ambiente V1.5 (Floresta Amazônica, andares 1–50) e interface V1.6.
 
 Parâmetros de URL: `?ambient=off|low|medium|high` (qualidade do ambiente), `?envdebug` (inspeção visual) e `?sheets=candidate` (revisar pranchas de personagens candidatas).

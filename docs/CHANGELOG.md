@@ -6,6 +6,12 @@
 - **Rebranding oficial: ENDLESS OATH** (antes "Endless Dungeon"), Dark Fantasy Idle RPG. Logotipo em texto, título e metas da página, slogans, `package.json`, README e documentos. Identificadores internos (`ed-*`, `ed.*`, `src/dungeon/`) e usos mecânicos de "Masmorra" mantidos. Ver `docs/BRAND.md`.
 
 ### Adicionado
+- **Fase 2:**
+  - save local versionado com validação, migração, backup e autosave;
+  - pontos de atributo (3 por nível) com distribuição na tela de Personagem;
+  - progresso offline a 1× com limite de 8 h e resumo único.
+- Redesign visual do HUD entregue (integrado sem reinterpretação; ver `docs/REDESIGN_HUD.md`).
+- Nomes dos heróis: Dárion (Cavaleiro), Selene (Maga), Nyra (Ceifadora/Arqueira).
 - Estrutura de pranchas de personagens: manifesto por personagem, prancha padrão 192×192 (8×11), validação (tamanho, SHA-256, pivô, escala 126–144 px), cadeia de substituição de animações, modo `?sheets=candidate` e slots para Guerreiro, Ceifadora (conceito), Mago, Assassino e Slime Verde. Sprites procedurais continuam até a aprovação. Ver `docs/CHARACTERS.md`.
 - Shell RPG escuro com HUD no DOM (`HudViewModel` puro), patentes cosméticas, Salão dos Imortais, configurações e modo compacto.
 - Camada candidata 03b (natureza) no plano 0,35 da Amazônia, depois da cabana.
