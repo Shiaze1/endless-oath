@@ -36,7 +36,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     alias: 'darion',
     kind: 'hero',
     target: 'warrior',
-    status: 'candidate',
+    status: 'approved',
     file: 'assets/characters/heroes/darion.png',
     sha256: 'eab67896d4b733632c1210fccd05f764fef0d32bcbb9ade12582cd1649400e6c',
     frameWidth: 384,
@@ -57,7 +57,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     },
     references: ['art/darion_hd/referencias/darion_prancha_HD.png', 'art/darion_hd/extras/'],
     notes:
-      'Dárion, o Último Juramentado (classe inicial, "Guerreiro" no jogo). Candidata: ver com ?sheets=candidate ou ?hero=darion. Skill genérica com poses reaproveitadas (toca nos acertos críticos); as cinco poses especiais ficam em art/darion_hd/extras/ como referência.',
+      'Dárion, o Último Juramentado (classe inicial, "Guerreiro" no jogo). Aprovada na V1.8 (pedido do jogador: o cavaleiro procedural antigo aparecia no lugar dele): carrega sempre para o Guerreiro. Skill genérica com poses reaproveitadas (toca nos acertos críticos); as cinco poses especiais ficam em art/darion_hd/extras/ como referência.',
   },
   {
     id: 'hero.archer.ceifadora',

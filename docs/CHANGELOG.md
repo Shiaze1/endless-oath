@@ -2,6 +2,9 @@
 
 ## [Não lançado]
 
+### Corrigido — V1.8
+- **Dárion HD em jogo**: a prancha HD do Dárion estava como candidata e só carregava com `?sheets=candidate` ou `?hero=darion`. Sem esses parâmetros, o combate mostrava o cavaleiro procedural antigo. A prancha foi aprovada e agora carrega sempre para o Guerreiro. A Nyra continua em prévia (`?hero=nyra`), porque a Arqueira ainda não é uma classe jogável.
+
 ### Adicionado — V1.7 (expansão RPG)
 - **Camada RPG** (`src/rpg/`), com estado do jogo v3 e migração idempotente dos saves atuais:
   - itens em 7 raridades, com afixos, nível de item e arquétipos de arma;

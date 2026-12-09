@@ -53,7 +53,7 @@ describe('Character boards — configuration', () => {
 
     const preview = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'nyra');
     expect(preview.preview?.id).toBe('hero.archer.ceifadora');
-    expect(preview.active().map((d) => d.id)).toEqual(['hero.archer.ceifadora']);
+    expect(preview.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora']);
     expect(preview.errors).toEqual([]);
 
     const unknown = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'ninguem');
@@ -69,10 +69,12 @@ describe('Character boards — configuration', () => {
     for (const k of ['target', 'status', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
       expect(def[k], k).toEqual(manifest[k]);
     }
-    // ?hero=darion and ?sheets=candidate both reach it; without them the procedural hero stays
+    // Approved in V1.8: always loaded for the warrior (the old procedural knight no longer shows);
+    // Nyra stays a candidate, reachable only with ?sheets=candidate or ?hero=nyra.
+    expect(def.status).toBe('approved');
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'darion').preview?.id).toBe('hero.warrior');
-    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.warrior');
-    expect(new CharacterSheetLibrary('/', false).active()).toEqual([]);
+    expect(new CharacterSheetLibrary('/', false).active().map((d) => d.id)).toEqual(['hero.warrior']);
+    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.archer.ceifadora');
   });
 
   it('Nyra board has the core animations and the approved body scale', () => {
