@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [Não lançado] — V1.6 (em andamento)
+## [0.4.0] — V1.6 (Endless Oath, redesign do HUD e Fase 2)
 
 ### Alterado
 - **Rebranding oficial: ENDLESS OATH** (antes "Endless Dungeon"), Dark Fantasy Idle RPG. Logotipo em texto, título e metas da página, slogans, `package.json`, README e documentos. Identificadores internos (`ed-*`, `ed.*`, `src/dungeon/`) e usos mecânicos de "Masmorra" mantidos. Ver `docs/BRAND.md`.
@@ -15,6 +15,15 @@
 - Estrutura de pranchas de personagens: manifesto por personagem, prancha padrão 192×192 (8×11), validação (tamanho, SHA-256, pivô, escala 126–144 px), cadeia de substituição de animações, modo `?sheets=candidate` e slots para Guerreiro, Ceifadora (conceito), Mago, Assassino e Slime Verde. Sprites procedurais continuam até a aprovação. Ver `docs/CHARACTERS.md`.
 - Shell RPG escuro com HUD no DOM (`HudViewModel` puro), patentes cosméticas, Salão dos Imortais, configurações e modo compacto.
 - Camada candidata 03b (natureza) no plano 0,35 da Amazônia, depois da cabana.
+- Aviso de nova patente (toast clicável que abre o Salão dos Imortais, anunciado em `aria-live`).
+- Deploy no Cloudflare Pages: `public/_headers` (CSP e cache), `.node-version` e `docs/DEPLOY.md`.
+
+### Corrigido
+- Paisagem 844×390: a base do canvas ficava fora da tela no redesign (regra para alturas ≤ 460 px).
+- Acessibilidade: auditoria axe com 0 violações (h1, banner duplicado, atributos ARIA dos medidores e slots).
+
+### Desempenho
+- Benchmark de 185 s: p50 16,70 ms, p95 16,80 ms, heap 3,4 → 3,7 MB, 347 nós DOM, 0 erros. Houve um pico isolado de 133 ms, não reproduzível (ver `docs/ENVIRONMENT.md` §6).
 
 ## [0.3.0] — V1.5 (sistema ambiental, parallax e progressão visual)
 

@@ -86,6 +86,7 @@ Pastas previstas e ainda não criadas (para não gerar arquivos vazios): `skills
 - **Arte em grade:** sprites, ícones e cenário são grades de caracteres + paleta (`pixelGrid.ts`), pré-renderizados em canvases. Substituíveis por sprite sheets mantendo as interfaces.
 - **Fonte bitmap** 3×5 própria para todo texto do canvas e títulos de menus.
 - **Menus HTML:** um `MenuView` por menu, construído sob demanda e mantido em cache; valores dinâmicos atualizados por `Bindings` (`data-bind`) sem recriar o DOM. Tooltips delegados em um único elemento.
+- **Acessibilidade (V1.6):** auditoria com axe-core 4 (regras WCAG 2.1 A/AA) com 0 violações em quatro cenários: desktop, desktop com Personagem aberto, desktop com Configurações aberto e celular 390×844. A página tem um `h1` só para leitores de tela e um único `banner`. Os medidores usam `role="progressbar"` com rótulo e limites, e os slots vazios usam `role="img"` com rótulo. O modal prende o foco, fecha com Esc e devolve o foco ao botão de origem. O aviso de patente é anunciado por uma região `aria-live`. Não foram feitos testes com leitores de tela reais.
 - Lógica, renderização, entrada e estado permanecem separados: Renderer e menus apenas leem o `GameState` e escutam eventos; a única ação de entrada atual é a velocidade do relógio.
 
 ## 8. Dados e configurações

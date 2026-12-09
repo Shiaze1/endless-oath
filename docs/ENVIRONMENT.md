@@ -151,9 +151,23 @@ EnvironmentRenderer (DOM / Canvas)
 
 Esses números vêm de um headless em servidor. Não foram feitas medições em dispositivos móveis físicos.
 
+**Medição V1.6** (mesmo método e ambiente, agora com o shell DOM do redesign, save automático e toast de patente ativos):
+
+| Medida | V1.5 | V1.6 |
+|---|---|---|
+| Duração | 185 s | 185 s |
+| Quadro p50 | 16,70 ms | 16,70 ms |
+| Quadro p95 | 16,75 ms | 16,80 ms |
+| Pior quadro | 16,8 ms | 133,3 ms (pico isolado, ver abaixo) |
+| Heap JS | 10,0 MB | 3,4 → 3,7 MB (máx. 5,4 MB, sem crescimento sustentado) |
+| Nós DOM | — | 347 (estável) |
+| Erros no console | 0 | 0 |
+
+**Pico isolado:** um único quadro de 133 ms em 185 s. Não reproduz entre execuções. Os saves foram descartados como causa (gravação ≈ 0,6 ms), e pré-decodificar as imagens (`img.decode()`) não mudou nada (experimento revertido). A explicação mais provável é a coleta de lixo ou o agendamento do headless. Não há causa no jogo comprovada, e o pico fica registrado como pendência a observar em dispositivos reais.
+
 ## 7. Persistência
 
-Nada novo é salvo. A paisagem é função de (`journeySeed`, andar, abates), e o clima é função de (`journeySeed`, tempo de jogo). Ainda não existe sistema de save (Fase 2). Quando existir, `journeySeed` faz parte do `GameState`, e o campo foi criado sem alterar `GAME_STATE_VERSION`, porque não há saves anteriores para migrar. A única preferência local é a qualidade do ambiente (`localStorage`).
+O ambiente não grava nada próprio. A paisagem é função de (`journeySeed`, andar, abates), e o clima é função de (`journeySeed`, tempo de jogo). Desde a V1.6, `journeySeed` vai para o save local junto com o restante do `GameState` (ver [ARCHITECTURE.md §9](ARCHITECTURE.md)), de modo que a paisagem e o clima continuam iguais depois de recarregar. A qualidade do ambiente é uma preferência separada (`localStorage`), incluída nas configurações do save.
 
 ## 8. Assets de arte necessários
 
