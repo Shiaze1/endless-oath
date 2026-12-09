@@ -3,9 +3,13 @@
 ## [Não lançado]
 
 ### Adicionado
+- **Dárion HD, candidato** a herói da classe inicial (`?sheets=candidate` ou `?hero=darion`). Atlas de 3072×2464 em células de 384×224, com corpo de 140 px. A configuração segue o manifesto do pacote, e o pacote original fica em `art/darion_hd/`. O Guerreiro procedural continua sendo o padrão até a aprovação.
 - **Nyra, a Ceifadora das Sombras, em prévia no jogo** (`?hero=nyra`). É uma prancha candidata recortada à mão da prancha conceitual e montada na prancha padrão 192×192, com idle, andar, corrida, disparo, habilidade, defesa, esquiva, dano e morte. Só muda o visual: a classe jogada, os números e o save continuam os mesmos. A prancha técnica continua necessária.
 - `tools/concept_to_sheet.py` e `tools/specs/`: montam a prancha padrão a partir de poses indicadas à mão. Aceitam fundo escuro ou cor-chave (magenta), usam escala única, pés no pivô e geram PNG indexado e imagem de revisão.
 - O herói mostra a animação de esquiva quando desvia, se a prancha tiver esse quadro.
+
+### Corrigido
+- Pranchas: a morte toca até o último quadro. O herói fica caído até voltar, e os inimigos esmaecem depois da animação. Saiu o avanço duplo no ataque, já que os quadros têm o próprio passo.
 
 ## [0.4.0] — V1.6 (Endless Oath, redesign do HUD e Fase 2)
 

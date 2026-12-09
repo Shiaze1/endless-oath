@@ -1,0 +1,76 @@
+{
+  "id": "hero.warrior",
+  "label": "Dárion — Cavaleiro",
+  "kind": "hero",
+  "target": "warrior",
+  "status": "candidate",
+  "file": "assets/characters/heroes/darion.png",
+  "sha256": "eab67896d4b733632c1210fccd05f764fef0d32bcbb9ade12582cd1649400e6c",
+  "frameWidth": 384,
+  "frameHeight": 224,
+  "columns": 8,
+  "rows": 11,
+  "pivot": {
+    "x": 144,
+    "y": 184
+  },
+  "facing": "right",
+  "bodyHeight": 140,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 5,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "row": 2,
+      "frames": 4,
+      "fps": 10,
+      "loop": true
+    },
+    "attack": {
+      "row": 3,
+      "frames": 3,
+      "fps": 9,
+      "loop": false
+    },
+    "skill": {
+      "row": 6,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "block": {
+      "row": 7,
+      "frames": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "dodge": {
+      "row": 8,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "row": 9,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "death": {
+      "row": 10,
+      "frames": 4,
+      "fps": 6,
+      "loop": false
+    }
+  },
+  "notes": "Atlas HD candidato extraído da prancha aprovada; recortes manuais. Skill genérica com poses reaproveitadas; cinco poses especiais separadas. Revisar movimento e sombras residuais."
+}

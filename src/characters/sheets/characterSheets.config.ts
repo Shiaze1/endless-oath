@@ -29,17 +29,30 @@ const HERO_PLAN = standardAnimations({ idle: 6, walk: 8, run: 8, attack: 6, bloc
 
 export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
   {
+    // Dárion HD (pacote art/darion_hd/): larger cells (384×224) so sword, cape and the
+    // fallen body fit; the body keeps the approved height. Values from its manifest.
     id: 'hero.warrior',
     label: 'Dárion — Cavaleiro',
+    alias: 'darion',
     kind: 'hero',
     target: 'warrior',
-    status: 'planned',
-    file: null,
-    sha256: null,
-    ...STANDARD,
-    bodyHeight: 144,
-    animations: HERO_PLAN,
-    notes: 'Dárion, o Cavaleiro (herói da classe inicial, hoje chamada Guerreiro no jogo). O sprite em camadas atual é provisório e continua até a prancha ser aprovada; equipamento futuro em camadas.',
+    status: 'candidate',
+    file: 'assets/characters/heroes/darion.png',
+    sha256: 'eab67896d4b733632c1210fccd05f764fef0d32bcbb9ade12582cd1649400e6c',
+    frameWidth: 384,
+    frameHeight: 224,
+    columns: 8,
+    rows: 11,
+    pivot: { x: 144, y: 184 },
+    facing: 'right',
+    bodyHeight: 140,
+    animations: standardAnimations(
+      { idle: 5, walk: 4, run: 4, attack: 3, skill: 4, block: 3, dodge: 3, hurt: 3, death: 4 },
+      { idle: { fps: 6 }, walk: { fps: 8 }, run: { fps: 10 }, attack: { fps: 9 }, skill: { fps: 10 }, block: { fps: 8 }, dodge: { fps: 10 }, hurt: { fps: 10 }, death: { fps: 6 } },
+    ),
+    references: ['art/darion_hd/referencias/darion_prancha_HD.png', 'art/darion_hd/extras/'],
+    notes:
+      'Dárion, o Último Juramentado (classe inicial, "Guerreiro" no jogo). Candidata: ver com ?sheets=candidate ou ?hero=darion. Skill genérica com poses reaproveitadas; as cinco poses especiais ficam em art/darion_hd/extras/ como referência. Run, block e skill ainda não têm evento no motor.',
   },
   {
     id: 'hero.archer.ceifadora',

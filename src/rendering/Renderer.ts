@@ -1,7 +1,7 @@
 import { heroAppearance } from '../characters/heroAppearance';
 import type { CharacterAnimation } from '../characters/sheets/CharacterSheetTypes';
 import type { CharacterSheetLibrary, LoadedSheet } from '../characters/sheets/CharacterSheetLibrary';
-import { sampleFrame } from '../characters/sheets/sheetLayout';
+import { animationDuration, sampleFrame } from '../characters/sheets/sheetLayout';
 import type { Combatant } from '../combat/CombatTypes';
 import type { GameEngine } from '../core/GameEngine';
 import { enemiesRequired } from '../dungeon/Dungeon';
@@ -27,6 +27,8 @@ const MAX_SCALE = 6;
 const ATTACK_TIME = 0.22;
 const HIT_TIME = 0.16;
 const DEATH_TIME = 0.7;
+/** Boards play the whole death animation, then fade (enemies) over this time. */
+const BOARD_DEATH_FADE = 0.35;
 const SPAWN_TIME = 0.5;
 const SLASH_TIME = 0.14;
 
@@ -240,6 +242,11 @@ export class Renderer {
       if (!v) return;
       v.dying = true;
       v.deathT = DEATH_TIME;
+      const board = this.boardFor(v);
+      if (board) {
+        const anim = animationDuration(board.def, 'death');
+        if (Number.isFinite(anim)) v.deathT = Math.max(DEATH_TIME, anim + BOARD_DEATH_FADE);
+      }
       this.burst(this.xOf(v), GROUND_Y - 10, v === this.hero ? '#c7372f' : '#4fb04a', 16);
     });
     ev.on('rewards:granted', ({ gold, xp }) => {
@@ -484,13 +491,14 @@ export class Renderer {
     if (board) {
       let bx = this.xOf(v);
       let balpha = 1;
-      if (v.attackT > 0) bx += Math.sin((1 - v.attackT / ATTACK_TIME) * Math.PI) * 6 * v.facing;
+      // No extra lunge: the board's attack frames already carry the step forward.
       if (v.spawnT > 0) {
         const k = v.spawnT / SPAWN_TIME;
         if (v.side === 'enemy') bx += k * 70;
         balpha = 1 - k;
       }
-      if (v.dying) balpha = Math.min(1, (v.deathT / DEATH_TIME) * 2);
+      // The fallen hero stays down (last death frame) until revived; enemies fade after the animation.
+      if (v.dying) balpha = v.side === 'hero' ? 1 : Math.min(1, v.deathT / BOARD_DEATH_FADE);
       this.drawBoard(v, board, bx, balpha, 0);
       return;
     }

@@ -62,6 +62,18 @@ describe('Character boards — configuration', () => {
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'hero.mage').preview).toBeNull();
   });
 
+  it('Dárion HD board matches the delivered manifest exactly', () => {
+    const manifest = JSON.parse(readFileSync(resolve('art/darion_hd/darion.manifest.json'), 'utf8')) as CharacterSheetDef;
+    const def = CHARACTER_SHEETS.find((d) => d.id === 'hero.warrior')!;
+    for (const k of ['target', 'status', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
+      expect(def[k], k).toEqual(manifest[k]);
+    }
+    // ?hero=darion and ?sheets=candidate both reach it; without them the procedural hero stays
+    expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'darion').preview?.id).toBe('hero.warrior');
+    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.warrior');
+    expect(new CharacterSheetLibrary('/', false).active()).toEqual([]);
+  });
+
   it('Nyra board has the core animations and the approved body scale', () => {
     const nyra = CHARACTER_SHEETS.find((d) => d.alias === 'nyra')!;
     for (const a of ['idle', 'walk', 'attack', 'dodge', 'hurt', 'death'] as const) expect(nyra.animations[a], a).toBeDefined();

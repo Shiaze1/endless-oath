@@ -36,13 +36,37 @@ Definidos em `src/characters/sheets/characterSheets.config.ts`.
 
 | Id | Personagem | Estado | Plano mínimo de quadros |
 |---|---|---|---|
-| `hero.warrior` | **Dárion** — Cavaleiro (classe inicial, hoje "Guerreiro" no jogo) | planejado | idle 6, walk 8, run 8, attack 6, skill 8, block 4, dodge 5, hurt 3, death 7 |
+| `hero.warrior` | **Dárion** — Cavaleiro (classe inicial, hoje "Guerreiro" no jogo) | **candidata HD** (células 384×224) | idle 5, walk 4, run 4, attack 3, skill 4, block 3, dodge 3, hurt 3, death 4 |
 | `hero.archer.ceifadora` | **Nyra** — Ceifadora das Sombras (Arqueira) | **candidata** (recorte curado) | hoje: idle 5, walk 4, run 4, attack 3, skill 5, block 3, dodge 4, hurt 3, death 4. Meta da prancha técnica: idle 6, walk 8, run 8, attack 5, shoot 7, skill 8, block 4, dodge 5, hurt 3, death 7 |
 | `hero.mage` | **Selene** — Maga | planejado | idle 6, walk 8, run 8, attack 6, cast 8, skill 8, block 4, dodge 5, hurt 3, death 7 |
 | `hero.assassin` | Assassino | planejado | igual ao Guerreiro |
 | `enemy.green_slime` | Slime Verde | planejado | idle 6, walk 6, attack 6, hurt 3, death 6 (corpo 96 px) |
 
 Os personagens atuais (Guerreiro e Slime procedurais) são provisórios.
+
+Notas sobre Dárion HD:
+- **Pacote de origem:** `art/darion_hd/` (fora do build). Contém:
+  - a prancha original;
+  - o manifesto;
+  - `preparar_atlas.py`;
+  - retrato, conceito de corpo inteiro e as cinco poses especiais de habilidade (`extras/`);
+  - GIFs de prévia.
+
+  O atlas do jogo é `public/assets/characters/heroes/darion.png` (3072×2464).
+- **Células maiores** (384×224, pivô 144,184, corpo 140 px), para a espada, a capa e o corpo caído caberem. A altura do herói e a escala de 4 px de arte por unidade continuam as mesmas. Um teste confere a configuração contra o manifesto do pacote.
+- **Ver no jogo:** `?sheets=candidate` (todas as candidatas da classe jogada) ou `?hero=darion`. Sem parâmetro, o Guerreiro procedural continua.
+- **Movimentos usados hoje:**
+  - parado e andando, quando o herói caminha entre os encontros;
+  - ataque;
+  - dano;
+  - esquiva, quando o motor registra um desvio;
+  - morte: animação completa, e o corpo fica no chão até o herói voltar.
+
+  Ainda sem evento no motor: corrida, defesa e habilidade (estes aguardam a Fase 4). A linha de habilidade usa poses reaproveitadas, e as cinco poses especiais são só referência.
+- **Retrato:** o jogo ainda não tem retrato por classe na tela de Personagem, então o retrato fica guardado em `art/darion_hd/extras/portrait.png`.
+- **Ajustes do renderer, que valem para qualquer prancha:**
+  - o avanço extra do ataque foi removido, porque os quadros já trazem o passo à frente;
+  - a morte toca até o último quadro antes do esmaecimento dos inimigos.
 
 Notas sobre Nyra, a Ceifadora:
 - É a direção visual aprovada da futura classe arqueira (Fase 4), não uma skin do Guerreiro.
