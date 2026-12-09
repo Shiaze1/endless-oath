@@ -1,5 +1,5 @@
 import { STAT_LABELS, type StatKey, type Stats } from '../../characters/Stats';
-import { getClass } from '../../classes/classData';
+import { HERO_CLASS_NAMES, HERO_NAMES } from '../../rpg/items';
 import type { GameState } from '../../core/GameState';
 import { enemiesRequired } from '../../dungeon/Dungeon';
 import { displayedRegionForFloor, worldRegionForFloor } from '../../dungeon/worldMap';
@@ -36,7 +36,10 @@ export interface MeterView {
 }
 
 export interface HudView {
+  /** Class of the hero in the field ("Guerreiro", "Arqueira"). */
   className: string;
+  /** Name of the hero in the field ("Dárion", "Nyra"). */
+  heroName: string;
   level: number;
   hp: MeterView & { tone: HealthTone };
   xp: MeterView;
@@ -129,7 +132,8 @@ export function buildHudView(src: HudSource): HudView {
   const env = src.environment;
 
   return {
-    className: getClass(hero.classId).name,
+    className: HERO_CLASS_NAMES[src.state.rpg?.activeHero ?? 'warrior'],
+    heroName: HERO_NAMES[src.state.rpg?.activeHero ?? 'warrior'],
     level,
     hp: { ...hp, tone: healthTone(hp.value, hp.max) },
     xp: meter(hero.xp, xpToNextLevel(level)),

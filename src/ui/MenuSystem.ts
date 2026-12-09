@@ -30,7 +30,7 @@ export const SIDEBAR: readonly SidebarEntry[] = [
   { id: 'loot', label: 'Câmara do Saque', icon: { src: '/assets/ui/v17/chests/legendary.png' }, screen: 'loot' },
   { id: 'cube', label: 'Cubo Arcano', icon: { src: '/assets/ui/v17/scenes/cube_icon.webp' }, screen: 'cube' },
   { id: 'dungeon', label: 'Portais', icon: { svg: 'masmorra' }, menu: 'dungeon', screen: 'portals' },
-  { id: 'classes', label: 'Classes', icon: { px: 'classes' }, menu: 'classes' },
+  { id: 'classes', label: 'Heróis', icon: { px: 'classes' }, menu: 'classes' },
   { id: 'stats', label: 'Estatísticas', icon: { px: 'stats' }, menu: 'stats' },
   { id: 'hall', label: 'Salão dos Imortais', icon: { svg: 'salao' }, menu: 'hall' },
   { id: 'prestige', label: 'Prestígio', icon: { px: 'prestige' }, menu: 'prestige' },

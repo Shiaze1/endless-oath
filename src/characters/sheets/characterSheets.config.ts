@@ -65,7 +65,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     alias: 'nyra',
     kind: 'hero',
     target: 'archer',
-    status: 'candidate',
+    status: 'approved',
     file: 'assets/characters/heroes/nyra_ceifadora.png',
     sha256: 'c2cb061498288f7c4d30068f4eeaad8d90ab6dfb6f6e0fc1ab98cd34bc559db8',
     ...STANDARD,
@@ -91,7 +91,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     },
     references: ['referencias/personagens/ceifadora_completa.png', 'referencias/personagens/ceifadora_animacoes.png'],
     notes:
-      'Nyra. Prancha CANDIDATA recortada à mão da prancha conceitual (fundo removido, escala única 0,906, pés no pivô): serve para ver a personagem em movimento até a prancha técnica chegar. Prévia com ?hero=nyra (só visual; os números continuam os da classe jogada). Arqueira é classe futura (Fase 4), não skin do Guerreiro. Limitações: poucos quadros (andar 4, ataque 3), efeitos das habilidades cortados na borda do quadro de 192 px.',
+      'Nyra. Prancha CANDIDATA recortada à mão da prancha conceitual (fundo removido, escala única 0,906, pés no pivô): serve para ver a personagem em movimento até a prancha técnica chegar. Aprovada na V1.8 junto com a Arqueira jogável (menu Heróis): carrega sempre que a Nyra está em campo. Limitações: poucos quadros (andar 4, ataque 3), efeitos das habilidades cortados na borda do quadro de 192 px.',
   },
   {
     id: 'hero.mage',

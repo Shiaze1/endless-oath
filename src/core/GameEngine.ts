@@ -14,7 +14,7 @@ import {
 import { addGold, createWallet } from '../economy/Wallet';
 import { createEnemy, enemyGoldReward, enemyXpReward } from '../enemies/EnemyFactory';
 import { getEnemyDefinition } from '../enemies/enemyData';
-import { createAttributeState } from '../progression/Attributes';
+import { createAttributeState, pointsForLevel } from '../progression/Attributes';
 import { addExperience } from '../progression/Experience';
 import { computeHeroStats } from '../progression/HeroStats';
 import { BOSS, isBossFloor, LEVEL_CAP } from '../rpg/balance';
@@ -22,7 +22,9 @@ import { buildForState, type HeroBuild } from '../rpg/heroBuild';
 import { onFloorCleared } from '../rpg/loot';
 import { canTravel, difficultyById } from '../rpg/portals';
 import { SkillRuntime } from '../rpg/skills';
-import { createRpgState } from '../rpg/state';
+import type { HeroId } from '../rpg/items';
+import { HERO_NAMES } from '../rpg/items';
+import { createRpgState, isPlayable, unlockPlayable } from '../rpg/state';
 import { EventBus } from './EventBus';
 import { GameClock } from './GameClock';
 import { GameConfig } from './GameConfig';
@@ -75,7 +77,47 @@ export class GameEngine {
     this.rng = createRng(state.rngState);
     this.hooks = this.createHooks();
     this.skills.load(state.combat.skills);
+    unlockPlayable(state.rpg);
     this.refreshBuild();
+  }
+
+  /**
+   * V1.8: puts another hero in the field. Each hero keeps its own level, XP,
+   * attribute points, equipment, talents and skills; floor, record, gold,
+   * chests, runes and prestige belong to the account. A hero entering for the
+   * first time arrives at the level of the one leaving (with the attribute
+   * points of that level unspent), so Nyra is not stuck at level 1 on a high
+   * floor. The current fight restarts on the same floor (no reward, no loss).
+   */
+  switchHero(to: HeroId): { ok: true } | { ok: false; reason: string } {
+    const { rpg, hero } = this.state;
+    if (to === rpg.activeHero) return { ok: false, reason: `${HERO_NAMES[to]} já está em campo.` };
+    if (!isPlayable(to) || !rpg.heroes[to].unlocked) return { ok: false, reason: `${HERO_NAMES[to]} ainda não pode ser usada: a arte de combate não está pronta.` };
+    const from = rpg.activeHero;
+    rpg.heroes[from] = { ...rpg.heroes[from], level: hero.level, xp: hero.xp, attributes: hero.attributes, joined: true };
+    const next = rpg.heroes[to];
+    if (!next.joined) {
+      const level = Math.max(next.level, hero.level);
+      next.level = level;
+      next.xp = 0;
+      next.attributes = { unspent: pointsForLevel(level), allocated: {} };
+      next.joined = true;
+    }
+    hero.level = next.level;
+    hero.xp = next.xp;
+    hero.attributes = next.attributes ?? createAttributeState();
+    delete next.attributes;
+    rpg.activeHero = to;
+    this.skills.clearBuffs();
+    this.skills.newEnemy();
+    this.refreshBuild();
+    restoreCombatant(hero.combatant);
+    this.state.combat.enemy = null;
+    this.state.combat.boss = false;
+    if (this.state.combat.phase !== 'defeat') this.enterPhase('spawning', GameConfig.phases.spawnDelay);
+    this.events.emit('hero:switched', { from, to });
+    this.events.emit('rpg:changed', { reason: 'hero' });
+    return { ok: true };
   }
 
   /** Current hero composition (stats, extras, skills, sources). */

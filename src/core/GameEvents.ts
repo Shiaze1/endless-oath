@@ -11,6 +11,8 @@ export interface GameEvents {
   'hero:defeated': { floor: number };
   'hero:revived': { floor: number };
   'hero:levelUp': { level: number; gains: StatModifiers };
+  /** V1.8: another hero entered the field. */
+  'hero:switched': { from: import('../rpg/items').HeroId; to: import('../rpg/items').HeroId };
   'rewards:granted': { gold: number; xp: number; enemyName: string };
   'floor:cleared': { clearedFloor: number; newFloor: number };
   'skill:cast': SkillCast;

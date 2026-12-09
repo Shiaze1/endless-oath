@@ -593,7 +593,7 @@ export class Renderer {
 
   private boardFor(v: Visual): LoadedSheet | null {
     if (!this.sheets) return null;
-    if (v.side === 'hero') return this.sheets.heroBoard(this.engine.state.hero.classId);
+    if (v.side === 'hero') return this.sheets.heroBoard(this.engine.state.rpg.activeHero);
     const sprite = this.engine.state.combat.enemy?.sprite;
     return sprite ? this.sheets.get('enemy', sprite) : null;
   }

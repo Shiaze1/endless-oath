@@ -154,7 +154,7 @@ export class Shell {
     b.text('total-kills', formatInt(this.engine.state.statistics.enemiesDefeated));
     b.text('deaths', formatInt(this.engine.state.statistics.deaths));
     b.text('map-label', v.mapLabel);
-    b.text('hero-name', v.className);
+    b.text('hero-name', v.heroName);
     b.text('hero-hp', v.hp.text);
     this.meter('hero-hp', v.hp.ratio, v.hp.tone);
     this.enemyEl.hidden = v.enemy === null;

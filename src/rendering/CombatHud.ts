@@ -1,6 +1,6 @@
 import type { Combatant } from '../combat/CombatTypes';
 import type { GameState } from '../core/GameState';
-import { getClass } from '../classes/classData';
+import { HERO_NAMES } from '../rpg/items';
 import { enemiesRequired } from '../dungeon/Dungeon';
 import { xpToNextLevel } from '../progression/Experience';
 import { getIcon, type IconName } from './icons';
@@ -120,7 +120,7 @@ export function drawCombatHud(
 
   // Hero panel (top-left)
   const xpRatio = hero.xp / xpToNextLevel(hero.level);
-  drawCombatantPanel(ctx, 2, getClass(hero.classId).name, `NV ${hero.level}`, HUD_COLORS.gold, 'heart', hero.combatant, xpRatio);
+  drawCombatantPanel(ctx, 2, HERO_NAMES[state.rpg?.activeHero ?? 'warrior'], `NV ${hero.level}`, HUD_COLORS.gold, 'heart', hero.combatant, xpRatio);
 
   // Enemy panel (top-right)
   const showEnemy = enemy && enemy.alive;

@@ -14,6 +14,7 @@ import {
 } from './items';
 import { createLootState, type LootState } from './loot';
 import type { PortalMode } from './portals';
+import type { AttributeState } from '../progression/Attributes';
 import type { RuneRanks } from './runes';
 import { startingSkillNode, type TalentRanks } from './talents';
 
@@ -37,6 +38,20 @@ export interface HeroRpgState {
   talents: TalentRanks;
   /** Skill ids in priority order (max 5). */
   skillSlots: string[];
+  /** V1.8: attribute points of a hero while another one is in the field (the active one's live in GameState.hero). */
+  attributes?: AttributeState;
+  /** V1.8: the hero has already been played at least once (first entry catches up to the party level). */
+  joined?: boolean;
+}
+
+/** V1.8: heroes with combat art and rules. Selene stays locked until her sheet exists. */
+export const PLAYABLE_HEROES: readonly HeroId[] = ['warrior', 'archer'];
+export const isPlayable = (h: HeroId): boolean => PLAYABLE_HEROES.includes(h);
+
+/** Unlocks every playable hero (idempotent; also run on old saves). */
+export function unlockPlayable(s: RpgState): void {
+  for (const h of PLAYABLE_HEROES) s.heroes[h].unlocked = true;
+  s.heroes[s.activeHero].joined = true;
 }
 
 export interface PortalState {
@@ -71,7 +86,7 @@ export function createHeroRpg(hero: HeroId, unlocked: boolean): HeroRpgState {
 }
 
 export function createRpgState(seed: number, completed = 0): RpgState {
-  const heroes = Object.fromEntries(HERO_IDS.map((h) => [h, createHeroRpg(h, h === 'warrior')])) as Record<HeroId, HeroRpgState>;
+  const heroes = Object.fromEntries(HERO_IDS.map((h) => [h, createHeroRpg(h, isPlayable(h))])) as Record<HeroId, HeroRpgState>;
   return {
     version: RPG_STATE_VERSION,
     balanceVersion: BALANCE_VERSION,

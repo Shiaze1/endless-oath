@@ -230,6 +230,7 @@ async function bootstrap(): Promise<void> {
   saveNow();
   engine.events.on('floor:cleared', saveSoon);
   engine.events.on('hero:levelUp', saveSoon);
+  engine.events.on('hero:switched', () => saveNow(true));
   window.setInterval(() => saveNow(), AUTOSAVE_SECONDS * 1000);
   window.addEventListener('pagehide', () => saveNow(true));
   document.addEventListener('visibilitychange', () => {

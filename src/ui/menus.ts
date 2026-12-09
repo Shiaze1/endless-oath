@@ -1,7 +1,4 @@
-import type { Appearance } from '../characters/Appearance';
-import { heroAppearance } from '../characters/heroAppearance';
 import { STAT_LABELS, type StatKey, type Stats } from '../characters/Stats';
-import { CLASS_PREVIEWS, getClass } from '../classes/classData';
 import type { GameEngine } from '../core/GameEngine';
 import { enemiesRequired, getRegionForFloor } from '../dungeon/Dungeon';
 import { BOSS_FLOOR_INTERVAL } from '../dungeon/dungeonData';
@@ -10,9 +7,12 @@ import { RARITIES } from '../equipment/rarities';
 import { allocateAttributes, ATTRIBUTES, formatAttributeBonus, type AttributeKey } from '../progression/Attributes';
 import { xpToNextLevel } from '../progression/Experience';
 import { iconImg, type IconName } from '../rendering/icons';
-import { context2d, createCanvas } from '../rendering/pixelGrid';
-import { CHARACTER_FRAME, getCharacterSilhouette, getCharacterSprite } from '../rendering/sprites';
 import { Bindings, escapeHtml, tip } from './dom';
+import { isPlayableHero } from '../rpg/heroBuild';
+import { SKILLS } from '../rpg/skills';
+import { HERO_CLASS_NAMES, HERO_IDS, HERO_NAMES, HERO_TITLES } from '../rpg/items';
+import { HERO_ART, HERO_ROLE } from './v17/heroes';
+import { asset } from './v17/kit';
 
 export type MenuId = 'character' | 'equipment' | 'inventory' | 'skills' | 'classes' | 'dungeon' | 'stats' | 'prestige' | 'hall' | 'settings' | 'offline';
 
@@ -89,21 +89,6 @@ function section(className: string, html: string): HTMLElement {
   return el;
 }
 
-/** Character drawn large on a small stone plinth, for menus. */
-function characterPortrait(appearance: Appearance, scale: number, silhouette?: string): HTMLCanvasElement {
-  const pad = 2;
-  const canvas = createCanvas(CHARACTER_FRAME.width + pad * 2, CHARACTER_FRAME.height + pad * 2 + 2);
-  const ctx = context2d(canvas);
-  ctx.fillStyle = '#00000055';
-  ctx.fillRect(pad + 3, canvas.height - 3, CHARACTER_FRAME.width - 6, 2);
-  const img = silhouette ? getCharacterSilhouette(appearance, silhouette) : getCharacterSprite(appearance).normal;
-  ctx.drawImage(img, pad, pad);
-  canvas.className = 'portrait';
-  canvas.style.width = `${canvas.width * scale}px`;
-  canvas.style.height = `${canvas.height * scale}px`;
-  return canvas;
-}
-
 function bar(kind: string, bind: string, labelBind: string): string {
   return `<div class="px-bar ${kind}"><div class="fill" data-bind="${bind}"></div><span data-bind="${labelBind}"></span></div>`;
 }
@@ -135,14 +120,12 @@ function updateStats(b: Bindings, stats: Stats): void {
 
 // ---------------------------------------------------------------- Personagem
 function buildCharacter(engine: GameEngine): MenuView {
-  const { hero } = engine.state;
-  const cls = getClass(hero.classId);
   const el = section('menu-character', `
     <div class="hero-card">
       <div class="portrait-slot"></div>
       <div class="hero-info">
-        <div class="hero-name">${escapeHtml(cls.name)} <small>Nível <b data-bind="level"></b></small></div>
-        <div class="hero-spec">${escapeHtml(cls.specialty)}</div>
+        <div class="hero-name"><span data-bind="hero-name"></span> <small>Nível <b data-bind="level"></b></small></div>
+        <div class="hero-spec" data-bind="hero-spec"></div>
         <label>Vida</label>${bar('hp', 'hp-fill', 'hp-text')}
         <label>Experiência</label>${bar('xp', 'xp-fill', 'xp-text')}
         <div class="points" ${tip('Pontos de atributo', 'Cada nível concede 3 pontos para distribuir.\nO crescimento automático por nível continua.')}>
@@ -160,8 +143,18 @@ function buildCharacter(engine: GameEngine): MenuView {
     </div>
     <h3 data-section="attributes" tabindex="-1">Atributos</h3>
     <ul class="kv two-col">${statRows()}</ul>`);
-  el.querySelector('.portrait-slot')?.append(characterPortrait(heroAppearance(hero), 4));
   const b = new Bindings(el);
+  const portrait = el.querySelector<HTMLElement>('.portrait-slot')!;
+  let shownHero = '';
+  const syncHero = (): void => {
+    const id = engine.state.rpg.activeHero;
+    if (id === shownHero) return;
+    shownHero = id;
+    b.text('hero-name', HERO_NAMES[id]);
+    b.text('hero-spec', `${HERO_CLASS_NAMES[id]} · ${HERO_ROLE[id]}`);
+    portrait.innerHTML = `<img class="hero-portrait-img" src="${asset(HERO_ART[id].portrait)}" alt="" width="96" height="96">`;
+  };
+  syncHero();
 
   // Pending distribution: only applied (atomically) on confirmation.
   const pending: Partial<Record<AttributeKey, number>> = {};
@@ -225,6 +218,7 @@ function buildCharacter(engine: GameEngine): MenuView {
       const h = engine.state.hero;
       const c = h.combatant;
       const need = xpToNextLevel(h.level);
+      syncHero();
       renderAlloc();
       b.text('level', String(h.level));
       b.width('hp-fill', c.hp / c.stats.maxHp);
@@ -254,11 +248,19 @@ function buildEquipment(engine: GameEngine): MenuView {
   ).join('');
   const el = section('menu-equipment', `
     <div class="paper-doll">${slots}<div class="doll-center" style="grid-area:hero"></div></div>
-    <p class="note">O visual atual é o equipamento inicial do Guerreiro. Itens equipados alterarão a aparência do personagem por camadas (arma, capacete, armadura, escudo).</p>
+    <p class="note">Equipamentos não mudam o sprite de combate do herói. O inventário completo fica em Inventário do Herói.</p>
     <h3>Bônus de equipamentos</h3>
     <ul class="kv"><li><span>Atributos adicionais</span><b>Nenhum</b></li></ul>`);
-  el.querySelector('.doll-center')?.append(characterPortrait(heroAppearance(engine.state.hero), 5));
-  return { el };
+  const center = el.querySelector<HTMLElement>('.doll-center')!;
+  const sync = (): void => {
+    const id = engine.state.rpg.activeHero;
+    const art = HERO_ART[id].full ?? HERO_ART[id].portrait;
+    if (center.dataset['hero'] === id) return;
+    center.dataset['hero'] = id;
+    center.innerHTML = `<img class="hero-doll-img" src="${asset(art)}" alt="${escapeHtml(HERO_NAMES[id])}">`;
+  };
+  sync();
+  return { el, update: sync };
 }
 
 // --------------------------------------------------------------- Inventário
@@ -277,46 +279,75 @@ function buildInventory(): MenuView {
 }
 
 // --------------------------------------------------------------- Habilidades
+/** Skills of the hero in the field: the ones in use come from the build (talents + skill slots). */
 function buildSkills(engine: GameEngine): MenuView {
-  const cls = getClass(engine.state.hero.classId);
-  const rows = cls.plannedSkills
-    .map(
-      (name) => `<li class="locked" ${tip(name, `Habilidade do ${cls.name}.\n${LOCK_NOTE['phase4']}`)}>
-        <span class="skill-icon">${iconImg('skills', 24, '', '#3d3049')}${iconImg('lock', 16, 'lock-badge')}</span>
-        <span class="skill-name">${escapeHtml(name)}</span><span class="tag">Bloqueada</span></li>`,
-    )
-    .join('');
-  const el = section('menu-skills', `
-    <ul class="row-list">
-      <li ${tip('Ataque Básico', 'Ataque automático com multiplicador 100%.\nUsado sempre que o intervalo de ataque permite.')}>
+  const el = section('menu-skills', '<ul class="row-list"></ul><p class="note">Habilidades se aprendem e se equipam em Talentos.</p>');
+  const list = el.querySelector<HTMLElement>('.row-list')!;
+  let sig = '';
+  const render = (): void => {
+    const hero = engine.state.rpg.activeHero;
+    const inUse = new Set(engine.build.skills.map((s) => s.def.id));
+    const next = `${hero}|${[...inUse].join()}`;
+    if (next === sig) return;
+    sig = next;
+    const rows = SKILLS.filter((s) => s.hero === hero).map((s) => {
+      const on = inUse.has(s.id);
+      return `<li class="${on ? '' : 'locked'}" ${tip(s.name, on ? 'Em uso nesta luta.' : 'Aprenda o talento e coloque a habilidade num espaço em Talentos.')}>
+        <span class="skill-icon">${iconImg('skills', 24, '', on ? undefined : '#3d3049')}</span>
+        <span class="skill-name">${escapeHtml(s.name)}</span><span class="tag${on ? ' ok' : ''}">${on ? 'Em uso' : 'Talentos'}</span></li>`;
+    });
+    list.innerHTML = `<li ${tip('Ataque Básico', 'Ataque automático com multiplicador 100%.\nUsado sempre que o intervalo de ataque permite.')}>
         <span class="skill-icon">${iconImg('slot_weapon', 24)}</span>
-        <span class="skill-name">Ataque Básico</span><span class="tag ok">Ativa</span></li>
-      ${rows}
-    </ul>`);
-  return { el };
+        <span class="skill-name">Ataque Básico</span><span class="tag ok">Ativa</span></li>${rows.join('')}`;
+  };
+  render();
+  return { el, update: render };
 }
 
-// ------------------------------------------------------------------- Classes
+// ------------------------------------------------------------------- Heróis
+/** V1.8: choose the hero in the field. Dárion and Nyra are playable; Selene waits for her combat sheet. */
 function buildClasses(engine: GameEngine): MenuView {
-  const active = getClass(engine.state.hero.classId);
-  const el = section('menu-classes', `<div class="class-grid"></div>`);
-  const grid = el.querySelector('.class-grid');
-  const activeCard = section('class-card active', `
-    <div class="portrait-slot"></div><div class="class-name">${escapeHtml(active.name)}</div>
-    <div class="class-spec">${escapeHtml(active.specialty)}</div><span class="tag ok">Ativa</span>`);
-  activeCard.querySelector('.portrait-slot')?.append(characterPortrait(active.appearance, 3));
-  grid?.append(activeCard);
-  for (const preview of CLASS_PREVIEWS) {
-    const card = section('class-card locked', `
-      <div class="portrait-slot">${iconImg('lock', 16, 'lock-badge')}</div><div class="class-name">${escapeHtml(preview.name)}</div>
-      <div class="class-spec">${escapeHtml(preview.specialty)}</div><span class="tag">Bloqueada</span>`);
-    card.setAttribute('data-tip-title', preview.name);
-    card.setAttribute('data-tip', `${preview.unlockHint}\nHabilidades: ${preview.plannedSkills.join(', ')}.\n${LOCK_NOTE['phase4']}`);
-    card.tabIndex = 0;
-    card.querySelector('.portrait-slot')?.prepend(characterPortrait(preview.appearance, 3, '#0b0710'));
-    grid?.append(card);
-  }
-  return { el };
+  const el = section('menu-classes', `<p class="ed-muted class-note">Cada herói guarda o próprio nível, pontos de atributo, equipamento e talentos. Andar, recorde, ouro, baús, runas e prestígio são da conta. Trocar recomeça a luta do andar atual.</p><div class="class-grid"></div>`);
+  const grid = el.querySelector<HTMLElement>('.class-grid')!;
+  let sig = '';
+  const render = (): void => {
+    const { rpg, hero } = engine.state;
+    const next = `${rpg.activeHero}|${hero.level}|${HERO_IDS.map((h) => `${rpg.heroes[h].unlocked}${rpg.heroes[h].level}`).join()}`;
+    if (next === sig) return;
+    sig = next;
+    grid.replaceChildren();
+    for (const id of HERO_IDS) {
+      const active = id === rpg.activeHero;
+      const playable = isPlayableHero(id) && rpg.heroes[id].unlocked;
+      const level = active ? hero.level : rpg.heroes[id].joined ? rpg.heroes[id].level : null;
+      const card = section(`class-card${active ? ' active' : ''}${playable ? '' : ' locked'}`, `
+        <div class="portrait-slot"><img src="${asset(HERO_ART[id].portrait)}" alt="" width="72" height="72"></div>
+        <div class="class-name">${escapeHtml(HERO_NAMES[id])}</div>
+        <div class="class-spec">${escapeHtml(HERO_CLASS_NAMES[id])} · ${escapeHtml(HERO_TITLES[id])}</div>
+        <div class="class-spec ed-muted">${level === null ? (playable ? 'Entra no nível do herói em campo' : '') : `Nível ${level}`}</div>`);
+      if (active) card.insertAdjacentHTML('beforeend', '<span class="tag ok">Em campo</span>');
+      else if (playable) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn class-play';
+        b.textContent = `Jogar com ${HERO_NAMES[id]}`;
+        b.addEventListener('click', () => {
+          const r = engine.switchHero(id);
+          if (!r.ok) b.title = r.reason;
+          render();
+        });
+        card.append(b);
+      } else {
+        card.insertAdjacentHTML('beforeend', '<span class="tag">Bloqueada</span>');
+        card.setAttribute('data-tip-title', HERO_NAMES[id]);
+        card.setAttribute('data-tip', 'Selene entra quando a prancha de combate dela estiver pronta e aprovada.');
+        card.tabIndex = 0;
+      }
+      grid.append(card);
+    }
+  };
+  render();
+  return { el, update: render };
 }
 
 // ------------------------------------------------------------------ Masmorra
@@ -398,7 +429,7 @@ export const MENUS: readonly MenuDefinition[] = [
   { id: 'equipment', title: 'Equipamentos', icon: 'equipment', iconSvg: 'equipamento', build: buildEquipment },
   { id: 'inventory', title: 'Inventário', icon: 'inventory', iconSvg: 'inventario', build: buildInventory },
   { id: 'skills', title: 'Habilidades', icon: 'skills', iconSvg: 'habilidades', build: buildSkills },
-  { id: 'classes', title: 'Classes', icon: 'classes', build: buildClasses },
+  { id: 'classes', title: 'Heróis', icon: 'classes', build: buildClasses },
   { id: 'dungeon', title: 'Masmorra', icon: 'dungeon', iconSvg: 'masmorra', build: buildDungeon },
   { id: 'stats', title: 'Estatísticas', icon: 'stats', build: buildStats },
   { id: 'prestige', title: 'Prestígio', icon: 'prestige', build: buildPrestige },

@@ -4,6 +4,7 @@ import { DIFFICULTIES } from './portals';
 import { RUNE_KIND_INFO, runeNode, runePointsEarned, runePointsSpent } from './runes';
 import { ACTIVE_SKILL_SLOTS, INVENTORY_SIZE, STASH_SIZE } from './state';
 import { talentNode, talentPointsForLevel, talentPointsSpent } from './talents';
+import { pointsForLevel } from '../progression/Attributes';
 
 /**
  * Structural validation of GameState.rpg (anti-corruption and sanity checks;
@@ -76,8 +77,16 @@ export function validateRpgState(rpg: unknown, heroLevel: number, highestFloor: 
           const n = talentNode(id);
           if (!n || n.hero !== h || !int(r) || r > n.ranks) errors.push(`rpg.heroes.${h}: talento inválido ${id}`);
         }
-        const lvl = h === 'warrior' ? heroLevel : (hs['level'] as number);
+        const lvl = h === rpg['activeHero'] ? heroLevel : (hs['level'] as number);
         if (int(lvl, 1) && talentPointsSpent(h, tal as Record<string, number>) > talentPointsForLevel(lvl)) errors.push(`rpg.heroes.${h}: talentos acima do permitido`);
+      }
+      const at = hs['attributes'];
+      if (at !== undefined) {
+        if (!isObj(at) || !int(at['unspent']) || !isObj(at['allocated'])) errors.push(`rpg.heroes.${h}.attributes inválido`);
+        else if (h !== rpg['activeHero'] && int(hs['level'], 1)) {
+          const total = Object.values(at['allocated'] as Record<string, unknown>).reduce<number>((a, v) => a + (int(v) ? (v as number) : 0), 0);
+          if (total + (at['unspent'] as number) > pointsForLevel(hs['level'] as number)) errors.push(`rpg.heroes.${h}: pontos de atributo acima do nível`);
+        }
       }
       const slots = hs['skillSlots'];
       if (!Array.isArray(slots) || slots.length > ACTIVE_SKILL_SLOTS || slots.some((s) => typeof s !== 'string')) errors.push(`rpg.heroes.${h}.skillSlots inválido`);

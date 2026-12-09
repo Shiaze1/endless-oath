@@ -20,7 +20,7 @@ interface HeroBase {
   growth: StatModifiers;
 }
 
-/** Selene and Nyra are not playable yet; their bases are provisional and only shown in previews. */
+/** Nyra is playable since V1.8; Selene's base is provisional and only shown in previews. */
 const BASES: Record<HeroId, () => HeroBase> = {
   warrior: () => ({ base: getClass('warrior').baseStats, growth: getClass('warrior').growthPerLevel }),
   mage: () => ({
@@ -250,7 +250,7 @@ export function expectedDps(b: HeroBuild): number {
   return Math.round((basic + skill * manaFactor) * 10) / 10;
 }
 
-export const isPlayableHero = (h: HeroId): boolean => h === 'warrior';
+export { isPlayable as isPlayableHero } from './state';
 export const ALL_HEROES = HERO_IDS;
 
 /** Build of the active hero straight from a GameState (attribute screen, admin edits). */

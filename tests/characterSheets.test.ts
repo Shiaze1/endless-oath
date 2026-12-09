@@ -39,17 +39,15 @@ describe('Character boards — configuration', () => {
     expect(new Set(CHARACTER_SHEETS.map((d) => d.id)).size).toBe(CHARACTER_SHEETS.length);
   });
 
-  it('keeps the current Guerreiro and Slime procedural until a board is approved', () => {
+  it('loads only approved boards by default (V1.8: Dárion and Nyra; the Slime stays procedural)', () => {
     const lib = new CharacterSheetLibrary('/', false);
     for (const def of lib.active()) expect(def.status).toBe('approved');
-    // Nyra is a candidate: never shown unless reviewed (?sheets=candidate or ?hero=nyra).
-    expect(CHARACTER_SHEETS.find((d) => d.id === 'hero.archer.ceifadora')?.status).toBe('candidate');
+    expect(lib.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora']);
   });
 
   it('previews Nyra on the current hero only when asked', () => {
     const plain = new CharacterSheetLibrary('/', false);
     expect(plain.preview).toBeNull();
-    expect(plain.active().map((d) => d.id)).not.toContain('hero.archer.ceifadora');
 
     const preview = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'nyra');
     expect(preview.preview?.id).toBe('hero.archer.ceifadora');
@@ -69,12 +67,9 @@ describe('Character boards — configuration', () => {
     for (const k of ['target', 'status', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
       expect(def[k], k).toEqual(manifest[k]);
     }
-    // Approved in V1.8: always loaded for the warrior (the old procedural knight no longer shows);
-    // Nyra stays a candidate, reachable only with ?sheets=candidate or ?hero=nyra.
+    // Approved in V1.8: always loaded for the warrior (the old procedural knight no longer shows).
     expect(def.status).toBe('approved');
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'darion').preview?.id).toBe('hero.warrior');
-    expect(new CharacterSheetLibrary('/', false).active().map((d) => d.id)).toEqual(['hero.warrior']);
-    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.archer.ceifadora');
   });
 
   it('Nyra board has the core animations and the approved body scale', () => {

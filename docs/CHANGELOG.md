@@ -2,8 +2,18 @@
 
 ## [Não lançado]
 
+### Adicionado — V1.8
+- **Nyra jogável e troca de herói** (menu **Heróis**, antes "Classes"):
+  - Dárion e Nyra ficam desbloqueados, inclusive em saves antigos. Selene continua bloqueada até ter prancha de combate.
+  - Cada herói guarda o próprio nível, XP, pontos de atributo, equipamento, talentos e habilidades.
+  - Andar, recorde, ouro, baús, runas e prestígio são da conta.
+  - Na primeira vez em campo, o herói chega no nível de quem sai, com os pontos de atributo desse nível livres.
+  - Trocar recomeça a luta do andar atual, sem recompensa nem perda.
+- A prancha da Nyra foi aprovada e passa a ser usada em combate sempre que ela está em campo.
+- HUD, Personagem, Equipamentos e Habilidades mostram o herói em campo (nome, retrato aprovado, habilidades reais), não mais o sprite procedural do Guerreiro.
+
 ### Corrigido — V1.8
-- **Dárion HD em jogo**: a prancha HD do Dárion estava como candidata e só carregava com `?sheets=candidate` ou `?hero=darion`. Sem esses parâmetros, o combate mostrava o cavaleiro procedural antigo. A prancha foi aprovada e agora carrega sempre para o Guerreiro. A Nyra continua em prévia (`?hero=nyra`), porque a Arqueira ainda não é uma classe jogável.
+- **Dárion HD em jogo**: a prancha HD do Dárion estava como candidata e só carregava com `?sheets=candidate` ou `?hero=darion`. Sem esses parâmetros, o combate mostrava o cavaleiro procedural antigo. A prancha foi aprovada e agora carrega sempre para o Guerreiro. 
 
 ### Adicionado — V1.7 (expansão RPG)
 - **Camada RPG** (`src/rpg/`), com estado do jogo v3 e migração idempotente dos saves atuais:
