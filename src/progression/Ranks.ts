@@ -54,3 +54,14 @@ export function rankForRecord(record: number): RankProgress {
   const span = next.minFloor - rank.minFloor;
   return { rank, index, next, progress: Math.max(0, Math.min(1, (floor - rank.minFloor) / span)), remaining: next.minFloor - floor };
 }
+
+/**
+ * Highest rank newly reached when the record goes from `before` to `after`
+ * (null when no threshold was crossed). Ranks only go up: a lower `after`
+ * never produces a promotion or a demotion.
+ */
+export function rankPromotion(before: number, after: number): RankDef | null {
+  const a = rankForRecord(before).index;
+  const b = rankForRecord(after).index;
+  return b > a ? RANKS[b]! : null;
+}

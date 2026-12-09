@@ -1778,3 +1778,55 @@ body {font-size:13px; background:#09080c;}
   padding: 8px 4px;
   background: linear-gradient(#18121a00, #18121a 30%);
 }
+
+/* Patente nova: aviso discreto (cosmético), abre o Salão dos Imortais. */
+.ed-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  background: linear-gradient(#2a1a20, #140e14);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 24px #000b;
+  animation: window-in 0.2s ease-out;
+}
+
+.ed-toast[hidden] {
+  display: none;
+}
+
+.ed-toast img {
+  object-fit: contain;
+  background: #0c0a10;
+  border: 1px solid var(--edge);
+}
+
+.ed-toast small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ed-toast strong {
+  font-family: var(--title);
+  font-size: 17px;
+  color: var(--gold-hi);
+}
+
+.ed-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

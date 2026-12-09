@@ -220,6 +220,7 @@ describe('Offline progress', () => {
     expect(calls).toBeGreaterThan(1);
     expect(sa.enemiesDefeated).toBeGreaterThan(0);
     expect(sa.gold).toBeGreaterThan(0);
+    expect(sa.newRank).toBeNull();
   });
 
   it('runs at 1× regardless of the live speed setting', () => {

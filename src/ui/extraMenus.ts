@@ -146,6 +146,7 @@ function buildOffline(): MenuView {
         ${row('Níveis ganhos', number(s.levelsGained))}
         ${row('Pontos de atributo', number(s.attributePoints))}
         ${row('Novo recorde', s.recordAfter > s.recordBefore ? `Andar ${number(s.recordAfter)}` : '—')}
+        ${row('Nova patente', s.newRank ?? '—')}
         ${row('Derrotas', number(s.deaths))}
       </ul>
       <p class="note">O progresso offline usa o mesmo motor do jogo, é calculado uma única vez e já está salvo.${s.attributePoints > 0 ? ' Distribua os novos pontos em Personagem.' : ''}</p>

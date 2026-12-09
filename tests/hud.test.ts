@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState, GameEngine } from '../src/core/GameEngine';
-import { RANKS, rankForRecord } from '../src/progression/Ranks';
+import { RANKS, rankForRecord, rankPromotion } from '../src/progression/Ranks';
 import { displayedRegionForFloor, WORLD_REGIONS, worldRegionForFloor } from '../src/dungeon/worldMap';
 import { buildHudView, healthTone, ratio } from '../src/ui/hud/HudViewModel';
 
@@ -40,6 +40,25 @@ describe('Patentes', () => {
     expect(max.next).toBeNull();
     expect(max.progress).toBe(1);
     expect(max.remaining).toBe(0);
+  });
+});
+
+describe('Patente — promoção', () => {
+  it('announces only when a threshold is crossed, the highest one reached', () => {
+    expect(rankPromotion(1, 49)).toBeNull();
+    expect(rankPromotion(49, 50)?.name).toBe('Aventureiro');
+    expect(rankPromotion(40, 130)?.name).toBe('Explorador do Véu');
+    expect(rankPromotion(60, 55)).toBeNull();
+    expect(rankPromotion(5000, 9000)).toBeNull();
+    expect(rankPromotion(NaN, 50)?.name).toBe('Aventureiro');
+  });
+
+  it('never gives combat bonuses: hero stats do not depend on the record', () => {
+    const a = createInitialState(9);
+    const b = createInitialState(9);
+    b.dungeon.highestFloor = 5000;
+    expect(b.hero.combatant.stats).toEqual(a.hero.combatant.stats);
+    for (const r of RANKS) expect(Object.keys(r).sort()).toEqual(['emblem', 'id', 'minFloor', 'name']);
   });
 });
 

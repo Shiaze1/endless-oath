@@ -1,6 +1,7 @@
 import { GameConfig } from '../core/GameConfig';
 import type { GameEngine } from '../core/GameEngine';
 import type { GameState } from '../core/GameState';
+import { rankPromotion } from '../progression/Ranks';
 
 /**
  * Basic offline progress (Phase 2): the same deterministic engine runs the
@@ -34,6 +35,8 @@ export interface OfflineSummary {
   deaths: number;
   recordBefore: number;
   recordAfter: number;
+  /** Rank reached during the absence (null when unchanged). */
+  newRank: string | null;
 }
 
 interface Snapshot {
@@ -71,6 +74,7 @@ function summarize(seconds: number, requested: number, a: Snapshot, b: Snapshot)
     deaths: b.deaths - a.deaths,
     recordBefore: a.record,
     recordAfter: b.record,
+    newRank: rankPromotion(a.record, b.record)?.name ?? null,
   };
 }
 

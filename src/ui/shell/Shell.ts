@@ -1,5 +1,6 @@
 import type { GameEngine } from '../../core/GameEngine';
 import { Bindings, required } from '../dom';
+import { rankPromotion } from '../../progression/Ranks';
 import { buildHudView, formatInt, type EnvironmentSnapshot, type HudView } from '../hud/HudViewModel';
 
 export interface ShellSources {
@@ -27,6 +28,10 @@ export class Shell {
   private attributeRows = new Map<string, HTMLElement>();
   private lastDots = '';
   private lastEmblem = '';
+  /** Record already announced; promotions above it show a notice once. */
+  private announcedRecord: number;
+  private readonly toast: HTMLElement;
+  private toastTimer = 0;
 
   constructor(
     private readonly root: HTMLElement,
@@ -41,6 +46,8 @@ export class Shell {
     this.attributesEl = required(root, '[data-attributes]');
     this.pointsEl = required(root, '[data-points]');
     this.mapNoteEl = required(root, '[data-bind="map-note"]');
+    this.announcedRecord = engine.state.dungeon.highestFloor;
+    this.toast = this.buildToast();
     this.buildStatic();
   }
 
@@ -99,9 +106,43 @@ export class Shell {
     });
   }
 
+  /** Discreet notice for a new rank (cosmetic; opens the Salão dos Imortais). */
+  private buildToast(): HTMLElement {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'ed-toast';
+    el.dataset['open'] = 'hall';
+    el.hidden = true;
+    el.innerHTML = '<img alt="" width="54" height="50"><span><small>Nova patente</small><strong></strong></span>';
+    const live = document.createElement('div');
+    live.className = 'ed-sr-only';
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    live.dataset['toastLive'] = '';
+    this.root.append(el, live);
+    return el;
+  }
+
+  private announcePromotion(record: number): void {
+    const rank = rankPromotion(this.announcedRecord, record);
+    this.announcedRecord = Math.max(this.announcedRecord, record);
+    if (!rank) return;
+    const img = this.toast.querySelector('img');
+    if (img) img.src = `/${rank.emblem}`;
+    const name = this.toast.querySelector('strong');
+    if (name) name.textContent = rank.name;
+    this.toast.setAttribute('aria-label', `Nova patente: ${rank.name}. Abrir Salão dos Imortais`);
+    this.toast.hidden = false;
+    const live = this.root.querySelector('[data-toast-live]');
+    if (live) live.textContent = `Nova patente alcançada: ${rank.name}.`;
+    window.clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => (this.toast.hidden = true), 7000);
+  }
+
   update(): void {
     const v = this.view();
     const b = this.b;
+    this.announcePromotion(v.record);
     b.text('rank-name', v.rank.rank.name);
     b.text('class-line', `${v.className} · ${v.mapName}`);
     b.text('level', String(v.level));
