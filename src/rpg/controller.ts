@@ -21,7 +21,7 @@ import {
   type Result,
   type RpgState,
 } from './state';
-import { synthesize } from './synthesis';
+import { synthesize, type SynthesisEnv } from './synthesis';
 import { canRankUp, startingSkillNode, talentBonuses } from './talents';
 import { itemBudget } from './balance';
 
@@ -108,6 +108,17 @@ export class RpgController {
   }
 
   // ---------------------------------------------------------------- cube
+  /** What the synthesis rule checks against (also used by the UI to explain a block). */
+  synthesisEnv(): SynthesisEnv {
+    return {
+      frontier: this.engine.state.dungeon.highestFloor,
+      equippedIds: equippedIds(this.state),
+      gold: this.engine.state.wallet.gold,
+      essence: this.state.essence,
+      goldDiscount: this.engine.build.extras.synthGoldPct,
+    };
+  }
+
   synthesize(ids: readonly string[]): Outcome & { item?: Item } {
     const items = ids.map((id) => this.state.inventory.find((i) => i.id === id)).filter((i): i is Item => !!i);
     if (items.length !== ids.length) return { ok: false, reason: 'Os itens precisam estar no inventário.' };
@@ -115,18 +126,7 @@ export class RpgController {
     const loot = { ...this.state.loot };
     const seed = (Math.imul(loot.rngState ^ 0x27d4eb2d, 0x165667b1) + loot.nextChestId) >>> 0;
     loot.rngState = (loot.rngState + 0x6d2b79f5) >>> 0;
-    const r = synthesize(
-      items,
-      {
-        frontier: this.engine.state.dungeon.highestFloor,
-        equippedIds: equippedIds(this.state),
-        gold: this.engine.state.wallet.gold,
-        essence: this.state.essence,
-        goldDiscount: this.engine.build.extras.synthGoldPct,
-      },
-      seed,
-      this.state.activeHero,
-    );
+    const r = synthesize(items, this.synthesisEnv(), seed, this.state.activeHero);
     if ('error' in r) return { ok: false, reason: r.error };
     if (!spendGold(this.engine.state.wallet, r.gold)) return { ok: false, reason: 'Ouro insuficiente.' };
     const consumed = new Set(r.consumed);

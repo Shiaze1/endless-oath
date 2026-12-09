@@ -1,6 +1,6 @@
 import type { GameEngine } from '../../core/GameEngine';
 import type { RpgController } from '../../rpg/controller';
-import { CLOSE_SVG, confirmDialog, h, img, panel, toast } from './kit';
+import { CLOSE_SVG, confirmDialog, h, img, panel, toast, type ButtonVariant } from './kit';
 
 /**
  * Hosts the V1.7 full-screen interfaces. Desktop: a 1672×941 stage (the
@@ -17,7 +17,9 @@ export interface ScreenContext {
   open(id: ScreenId): void;
   close(): void;
   toast(text: string, bad?: boolean): void;
-  confirm(title: string, text: string, label?: string): Promise<boolean>;
+  confirm(title: string, text: string, label?: string, variant?: ButtonVariant): Promise<boolean>;
+  /** Changes the header title while the screen is open (e.g. "Talentos de Nyra"). */
+  setTitle(title: string): void;
 }
 
 export interface ScreenView {
@@ -100,7 +102,11 @@ export class ScreenManager {
       open: (id) => this.open(id),
       close: () => this.close(),
       toast: (t, bad) => toast(this.stage, t, bad),
-      confirm: (title, text, label) => confirmDialog(this.stage, title, text, label),
+      confirm: (title, text, label, variant) => confirmDialog(this.stage, title, text, label, variant),
+      setTitle: (t) => {
+        this.titleEl.textContent = t;
+        this.stage.setAttribute('aria-label', t);
+      },
     };
   }
 

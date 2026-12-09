@@ -1651,6 +1651,19 @@
    "mode": "keep"
   },
   {
+   "id": "icons/triquetra",
+   "src": "04_cubo_arcano.png",
+   "box": [
+    326,
+    132,
+    390,
+    192
+   ],
+   "mode": "keyout",
+   "tol": 22,
+   "outline": 24
+  },
+  {
    "id": "scenes/portal_map_act1",
    "src": "05_portais.png",
    "box": [

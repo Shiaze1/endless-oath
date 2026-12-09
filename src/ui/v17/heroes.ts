@@ -13,6 +13,13 @@ export const HERO_ART: Record<HeroId, { portrait: string; full: string | null; b
   archer: { portrait: 'heroes/nyra_portrait.webp', full: 'heroes/nyra_full.webp', bust: 'heroes/nyra_bust.webp' },
 };
 
+export const HERO_ROLE: Record<HeroId, string> = { warrior: 'Tanque / Dano corpo a corpo', mage: 'Dano mágico / Controle', archer: 'Dano à distância / Assassina' };
+export const HERO_BLURB: Record<HeroId, string> = {
+  warrior: 'Guardião jurado da Oath, Dárion resiste onde outros caem e devolve cada golpe com aço consagrado.',
+  mage: 'Arquimaga do Véu, Selene dobra o tempo e o arcano para conter o inimigo antes que ele alcance o grupo.',
+  archer: 'Especialista em eliminação, Nyra combina precisão letal, domínio das sombras e a paciência de uma caçadora.',
+};
+
 export const HERO_UNLOCK_FLOOR: Record<HeroId, number> = { warrior: 1, mage: 10, archer: 25 };
 
 export function heroLocked(engine: GameEngine, hero: HeroId): string | null {

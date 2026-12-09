@@ -3,9 +3,11 @@ import type { RpgController } from '../../rpg/controller';
 import { ScreenManager, type ScreenDef } from './ScreenManager';
 import { inventoryScreen } from './screens/inventory';
 import { runesScreen } from './screens/runes';
+import { talentsScreen } from './screens/talents';
+import { cubeScreen } from './screens/cube';
 
 /** The seven V1.7 interfaces, in the order of the approved art. */
-export const SCREENS: readonly ScreenDef[] = [inventoryScreen, runesScreen];
+export const SCREENS: readonly ScreenDef[] = [inventoryScreen, runesScreen, talentsScreen, cubeScreen];
 
 /**
  * Creates the screen host. Deep links: `#tela=inventory` (or runes, talents,

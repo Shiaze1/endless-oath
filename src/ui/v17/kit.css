@@ -551,6 +551,57 @@
   outline-offset: 2px;
 }
 
+/* hero selector + identity (Inventário, Talentos, Status) */
+.v17-hero-tabs .v17-tab {
+  height: 50px;
+  padding: 0 8px 0 0;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.v17-hero-tabs .v17-tab span {
+  flex: 1;
+  text-align: center;
+}
+.v17-identity {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  height: 100%;
+}
+.v17-identity-banner {
+  width: 54px;
+  height: 92px;
+  flex: none;
+  margin-top: -8px;
+  background: url('/assets/ui/v17/frame/banner.png') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #000);
+}
+.v17-identity-text {
+  padding-top: 4px;
+}
+.v17-identity-name {
+  font: 700 28px/1.05 var(--v-title);
+  color: var(--gold-hi);
+  text-shadow: 0 2px 0 #000;
+}
+.v17-identity-title {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+}
+.v17-identity-class {
+  margin-left: auto;
+  text-align: right;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.v17-identity-class img {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin-right: 6px;
+  image-rendering: pixelated;
+}
 .v17-chip {
   --c: var(--r-common);
   display: inline-flex;

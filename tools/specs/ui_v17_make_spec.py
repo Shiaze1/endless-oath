@@ -79,6 +79,7 @@ box('scenes/cube_icon', K, (18, 108, 278, 282), 'keep')
 box('scenes/cube_gryphon_l', K, (300, 728, 420, 836), 'keyout', tol=20, outline=20)
 box('scenes/cube_gryphon_r', K, (1214, 728, 1334, 836), 'keyout', tol=20, outline=20)
 box('scenes/cube_side', K, (1342, 690, 1662, 860), 'keep')
+box('icons/triquetra', K, (326, 132, 390, 192), 'keyout', tol=22, outline=24)
 # portals
 P = '05_portais.png'
 box('scenes/portal_map_act1', P, (22, 300, 1312, 812), 'keep')
