@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets). Used by the dashboard's deploy command `npx wrangler deploy`.
+// - dist/ is produced by `npm run build`; dist/_headers (from public/) keeps the CSP and cache rules.
+// - Missing files answer 404 instead of the page, so a missing sprite falls back cleanly
+//   (the game draws the procedural character) and shows up in the browser's network log.
+{
+  "name": "endless-oath",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none"
+  }
+}

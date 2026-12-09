@@ -1,5 +1,16 @@
 # DEPLOY.md — Publicar o Endless Oath no Cloudflare Pages
 
+> **Publicação atual:** Cloudflare **Workers** com assets estáticos, ligado ao repositório `Shiaze1/endless-oath`, branch `main`.
+> - Build: `npm run build`.
+> - Deploy: `npx wrangler deploy`, que lê o `wrangler.jsonc` da raiz (pasta `dist`; arquivo ausente responde 404).
+> - Endereço provisório: `endless-oath.<conta>.workers.dev`.
+>
+> Se o painel mostrar "disconnected from your Git account", os envios para a `main` deixam de publicar. Para corrigir:
+> 1. Libere o repositório no app "Cloudflare Workers and Pages", em GitHub → Settings → Applications.
+> 2. Se não bastar, desconecte e conecte o repositório de novo no Cloudflare.
+>
+> A seção sobre Pages abaixo continua valendo como alternativa.
+
 O jogo é um site estático (Vite → `dist/`), sem backend nesta fase. O save fica no navegador do jogador (localStorage). Ranking, contas e sincronização só chegam na Fase 7 (Workers/D1).
 
 ## Configuração do projeto no Cloudflare Pages
