@@ -57,7 +57,7 @@ export class Shell {
       const n = Number(el.dataset['emptySlots'] ?? 0);
       if (el.classList.contains('ed-equipment-slots')) {
         const types = [['helmet','Elmo'],['weapon','Arma'],['armor','Armadura'],['gloves','Luvas'],['ring','Anel'],['amulet','Amuleto'],['boots','Botas']];
-        el.innerHTML = types.map(([id,label]) => `<span class="ed-slot ed-slot-type" title="${label} — Fase 3" aria-label="${label}, bloqueado"><img src="/assets/ui/oath/slot-${id}.png" alt=""></span>`).join('');
+        el.innerHTML = types.map(([id,label]) => `<span class="ed-slot ed-slot-type" role="img" title="${label} — Fase 3" aria-label="${label}, bloqueado"><img src="/assets/ui/oath/slot-${id}.png" alt=""></span>`).join('');
       } else {
         el.innerHTML = Array.from({ length: n }, () => '<span class="ed-slot"></span>').join('');
       }

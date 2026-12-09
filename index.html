@@ -16,6 +16,7 @@
       <div class="ed-backdrop" aria-hidden="true"></div>
 
       <header class="ed-header">
+        <h1 class="ed-sr-only">Endless Oath — Dark Fantasy Idle RPG</h1>
         <a class="ed-logo" href="./" aria-label="Endless Oath — início">
           <span class="ed-logo-word">Endless</span>
           <span class="ed-logo-word oath">Oath</span>
@@ -98,7 +99,7 @@
               <section class="ed-panel ed-frame">
                 <h2>Progresso do mapa</h2>
                 <div class="ed-stat"><span>Mapa</span><b data-bind="map-name"></b></div>
-                <div class="ed-meter gold" data-meter="map"><span></span><b data-bind="map-text"></b></div>
+                <div class="ed-meter gold" data-meter="map" role="progressbar" aria-label="Progresso do mapa" aria-valuemin="0" aria-valuemax="100"><span></span><b data-bind="map-text"></b></div>
                 <div class="ed-stat"><span>Fase</span><b data-bind="phase"></b></div>
                 <div class="ed-stat"><span>Maior andar</span><b data-bind="record"></b></div>
                 <div class="ed-stat"><span>Inimigos do andar</span><b data-bind="kills-text"></b></div>
@@ -111,7 +112,7 @@
                   <img data-rank-emblem src="/assets/ui/patentes/errante.png" alt="" width="64" height="60" />
                   <span><strong data-bind="rank-name"></strong><small data-bind="rank-next"></small></span>
                 </button>
-                <div class="ed-meter gold" data-meter="rank"><span></span><b data-bind="rank-progress"></b></div>
+                <div class="ed-meter gold" data-meter="rank" role="progressbar" aria-label="Progresso até a próxima patente" aria-valuemin="0" aria-valuemax="100"><span></span><b data-bind="rank-progress"></b></div>
               </section>
               <section class="ed-panel ed-frame">
                 <h2>Ambiente</h2>
@@ -164,13 +165,13 @@
       <div class="ed-modal" data-window hidden>
         <div class="ed-modal-backdrop" data-window-backdrop></div>
         <section class="ed-modal-box ed-frame" role="dialog" aria-modal="true" aria-labelledby="ed-window-title">
-          <header class="ed-modal-bar">
+          <div class="ed-modal-bar">
             <span class="ed-modal-icon" data-window-icon></span>
             <h2 id="ed-window-title" data-window-title></h2>
             <button type="button" class="ed-btn ed-icon-btn" data-window-close aria-label="Fechar janela">
               <img src="/assets/ui/icones/fechar.svg" alt="" class="ed-icon" />
             </button>
-          </header>
+          </div>
           <div class="ed-modal-body" data-window-body tabindex="-1"></div>
         </section>
       </div>
