@@ -71,6 +71,8 @@ export type SheetStatus = 'planned' | 'concept' | 'candidate' | 'approved';
 export interface CharacterSheetDef {
   id: string;
   label: string;
+  /** Short name for URLs (`?hero=<alias>`), e.g. `nyra`. */
+  alias?: string;
   kind: 'hero' | 'enemy';
   /** Class id (heroes) or enemy sprite id (enemies) this board dresses. */
   target: string;

@@ -212,6 +212,10 @@ export class Renderer {
       const x = tx + (Math.random() * 8 - 4);
       const y = GROUND_Y - 46;
       if (r.dodged) {
+        if (target.action !== 'attack') {
+          target.action = 'dodge';
+          target.actionTime = 0;
+        }
         this.addText('ESQUIVA', x, y, '#9fd7ff', 1);
         return;
       }
@@ -429,7 +433,7 @@ export class Renderer {
 
   private boardFor(v: Visual): LoadedSheet | null {
     if (!this.sheets) return null;
-    if (v.side === 'hero') return this.sheets.get('hero', this.engine.state.hero.classId);
+    if (v.side === 'hero') return this.sheets.heroBoard(this.engine.state.hero.classId);
     const sprite = this.engine.state.combat.enemy?.sprite;
     return sprite ? this.sheets.get('enemy', sprite) : null;
   }

@@ -44,16 +44,31 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
   {
     id: 'hero.archer.ceifadora',
     label: 'Nyra — Ceifadora das Sombras (Arqueira)',
+    alias: 'nyra',
     kind: 'hero',
     target: 'archer',
-    status: 'concept',
-    file: null,
-    sha256: null,
+    status: 'candidate',
+    file: 'assets/characters/heroes/nyra_ceifadora.png',
+    sha256: 'c2cb061498288f7c4d30068f4eeaad8d90ab6dfb6f6e0fc1ab98cd34bc559db8',
     ...STANDARD,
     bodyHeight: 144,
-    animations: standardAnimations({ idle: 6, walk: 8, run: 8, attack: 5, shoot: 7, skill: 8, block: 4, dodge: 5, hurt: 3, death: 7 }),
+    // Frames cut by hand from the concept board (tools/specs/nyra_ceifadora.json).
+    animations: standardAnimations(
+      { idle: 5, walk: 4, run: 4, attack: 3, skill: 5, block: 3, dodge: 4, hurt: 3, death: 4 },
+      {
+        idle: { fps: 5 },
+        walk: { fps: 7 },
+        run: { fps: 9 },
+        attack: { fps: 10, cues: [{ frame: 2, cue: 'release' }] },
+        skill: { fps: 9, cues: [{ frame: 1, cue: 'release' }] },
+        dodge: { fps: 12 },
+        hurt: { fps: 9 },
+        death: { fps: 6 },
+      },
+    ),
     references: ['referencias/personagens/ceifadora_completa.png', 'referencias/personagens/ceifadora_animacoes.png'],
-    notes: 'Nyra. Conceito aprovado: cabelo prata, capuz preto/carmesim, arco sombrio, efeitos violetas. Classe futura (Fase 4), não skin do Guerreiro. As pranchas conceituais não são atlas técnicos e não devem ser recortadas automaticamente.',
+    notes:
+      'Nyra. Prancha CANDIDATA recortada à mão da prancha conceitual (fundo removido, escala única 0,906, pés no pivô): serve para ver a personagem em movimento até a prancha técnica chegar. Prévia com ?hero=nyra (só visual; os números continuam os da classe jogada). Arqueira é classe futura (Fase 4), não skin do Guerreiro. Limitações: poucos quadros (andar 4, ataque 3), efeitos das habilidades cortados na borda do quadro de 192 px.',
   },
   {
     id: 'hero.mage',

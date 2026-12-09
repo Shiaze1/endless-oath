@@ -90,8 +90,10 @@ async function bootstrap(): Promise<void> {
   if (away > 0) summary = await catchUp(engine, away);
 
   let quality = initialQuality();
-  // Character boards: approved ones always, candidates only with ?sheets=candidate.
-  const sheets = new CharacterSheetLibrary(import.meta.env.BASE_URL, new URLSearchParams(window.location.search).get('sheets') === 'candidate');
+  // Character boards: approved ones always, candidates only with ?sheets=candidate;
+  // ?hero=<alias> previews one hero board on the current hero (presentation only).
+  const params = new URLSearchParams(window.location.search);
+  const sheets = new CharacterSheetLibrary(import.meta.env.BASE_URL, params.get('sheets') === 'candidate', undefined, params.get('hero'));
   void sheets.preload().then(() => {
     if (sheets.errors.length) console.warn('[pranchas]', sheets.errors);
   });

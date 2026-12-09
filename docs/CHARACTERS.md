@@ -37,7 +37,7 @@ Definidos em `src/characters/sheets/characterSheets.config.ts`.
 | Id | Personagem | Estado | Plano mínimo de quadros |
 |---|---|---|---|
 | `hero.warrior` | **Dárion** — Cavaleiro (classe inicial, hoje "Guerreiro" no jogo) | planejado | idle 6, walk 8, run 8, attack 6, skill 8, block 4, dodge 5, hurt 3, death 7 |
-| `hero.archer.ceifadora` | **Nyra** — Ceifadora das Sombras (Arqueira) | conceito | idle 6, walk 8, run 8, attack 5, shoot 7, skill 8, block 4, dodge 5, hurt 3, death 7 |
+| `hero.archer.ceifadora` | **Nyra** — Ceifadora das Sombras (Arqueira) | **candidata** (recorte curado) | hoje: idle 5, walk 4, run 4, attack 3, skill 5, block 3, dodge 4, hurt 3, death 4. Meta da prancha técnica: idle 6, walk 8, run 8, attack 5, shoot 7, skill 8, block 4, dodge 5, hurt 3, death 7 |
 | `hero.mage` | **Selene** — Maga | planejado | idle 6, walk 8, run 8, attack 6, cast 8, skill 8, block 4, dodge 5, hurt 3, death 7 |
 | `hero.assassin` | Assassino | planejado | igual ao Guerreiro |
 | `enemy.green_slime` | Slime Verde | planejado | idle 6, walk 6, attack 6, hurt 3, death 6 (corpo 96 px) |
@@ -46,9 +46,35 @@ Os personagens atuais (Guerreiro e Slime procedurais) são provisórios.
 
 Notas sobre Nyra, a Ceifadora:
 - É a direção visual aprovada da futura classe arqueira (Fase 4), não uma skin do Guerreiro.
-- As pranchas conceituais do pacote V1.6 (`referencias/personagens/ceifadora_*.png`) não são atlas técnicos: têm fundo ornamentado e poses soltas. Não devem ser recortadas automaticamente.
-- Ela precisa ser redesenhada na prancha padrão.
+- **Prancha candidata provisória:** `public/assets/characters/heroes/nyra_ceifadora.png`. Foi recortada à mão da prancha conceitual `referencias/personagens/ceifadora_animacoes.png`, com os recortes listados em `tools/specs/nyra_ceifadora.json`. O processo:
+  - fundo removido;
+  - todas as poses na mesma escala (0,906), de modo que o idle fique com 144 px;
+  - pés no pivô e quadril centralizado;
+  - PNG indexado.
+
+  Ela serve para ver a personagem em movimento até a prancha técnica chegar.
+- **Ver no jogo:** `?hero=nyra` (ex.: `https://<site>/?hero=nyra`). É só visual: a Nyra veste o herói atual, e os números, o nome e o save continuam os da classe jogada. Sem o parâmetro, nada muda.
+- **Limitações do recorte:**
+  - poucos quadros (andar 4, ataque 3), então o movimento é mais "duro";
+  - pequenas diferenças de desenho entre as poses (a fonte é conceitual);
+  - os efeitos das habilidades ficam cortados na borda do quadro de 192 px;
+  - não há quadros de corrida longa nem de multi-tiro.
+- **A prancha técnica continua necessária.** Quando ela chegar, troca-se o PNG e as contagens (passos abaixo), sem mudar código.
 - Classes novas só ficam jogáveis na Fase 4. Ter uma prancha aprovada não libera a classe.
+
+### Recortar poses de uma prancha solta (`tools/concept_to_sheet.py`)
+
+Quando a arte chega fora da grade padrão (prancha conceitual, grade irregular ou fundo de cor-chave), as poses são indicadas à mão num arquivo JSON em `tools/specs/`. Cada caixa é `[x0, y0, x1, y1]` na imagem de origem. A ferramenta monta a prancha padrão:
+
+```
+python3 tools/concept_to_sheet.py tools/specs/<id>.json origem.png public/assets/characters/heroes/<id>.png --review revisao.png
+```
+
+Fundos aceitos:
+- `dark-flood`: fundo escuro com fumaça, cortado no contorno do personagem;
+- `key`: cor sólida, como magenta `[255, 0, 255]`, com remoção do halo.
+
+Cada quadro aceita um ajuste fino `nudge: [dx, dy]`. A imagem de revisão mostra a linha do pivô (vermelha), a altura de 144 px (amarela) e o eixo central (azul). O relatório lista o que ficou fora do quadro.
 
 ## Como receber uma prancha (ou uma alteração)
 
@@ -59,7 +85,7 @@ Notas sobre Nyra, a Ceifadora:
    - as contagens em `animations` (`standardAnimations({...})`);
    - `status: 'candidate'`.
 3. Rodar `npm test`. O teste confere tamanho do PNG, SHA-256, linhas, quadros, pivô, altura do corpo e animações obrigatórias.
-4. Ver em movimento com `?sheets=candidate` (ex.: `http://localhost:5173/?sheets=candidate`). Sem o parâmetro, o jogo continua com o sprite atual.
+4. Ver em movimento com `?sheets=candidate` (ex.: `http://localhost:5173/?sheets=candidate`). Para ver uma prancha de herói no herói atual, qualquer que seja a classe, use `?hero=<alias>` (ex.: `?hero=nyra`). Sem os parâmetros, o jogo continua com o sprite atual.
 5. Depois de aprovar visualmente, mudar para `status: 'approved'`.
 
 Para alterar uma prancha já aprovada (novos quadros, outro ritmo, ajuste de pivô): trocar o PNG, atualizar o `sha256` e as contagens, e repetir os passos 3–5. Nada no motor de combate muda.

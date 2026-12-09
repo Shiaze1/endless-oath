@@ -41,7 +41,32 @@ describe('Character boards — configuration', () => {
   it('keeps the current Guerreiro and Slime procedural until a board is approved', () => {
     const lib = new CharacterSheetLibrary('/', false);
     for (const def of lib.active()) expect(def.status).toBe('approved');
-    expect(CHARACTER_SHEETS.find((d) => d.id === 'hero.archer.ceifadora')?.status).toBe('concept');
+    // Nyra is a candidate: never shown unless reviewed (?sheets=candidate or ?hero=nyra).
+    expect(CHARACTER_SHEETS.find((d) => d.id === 'hero.archer.ceifadora')?.status).toBe('candidate');
+  });
+
+  it('previews Nyra on the current hero only when asked', () => {
+    const plain = new CharacterSheetLibrary('/', false);
+    expect(plain.preview).toBeNull();
+    expect(plain.active().map((d) => d.id)).not.toContain('hero.archer.ceifadora');
+
+    const preview = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'nyra');
+    expect(preview.preview?.id).toBe('hero.archer.ceifadora');
+    expect(preview.active().map((d) => d.id)).toEqual(['hero.archer.ceifadora']);
+    expect(preview.errors).toEqual([]);
+
+    const unknown = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'ninguem');
+    expect(unknown.preview).toBeNull();
+    expect(unknown.errors.join()).toMatch(/ninguem/);
+    // a board without a file (still planned) cannot be previewed
+    expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'hero.mage').preview).toBeNull();
+  });
+
+  it('Nyra board has the core animations and the approved body scale', () => {
+    const nyra = CHARACTER_SHEETS.find((d) => d.alias === 'nyra')!;
+    for (const a of ['idle', 'walk', 'attack', 'dodge', 'hurt', 'death'] as const) expect(nyra.animations[a], a).toBeDefined();
+    expect(nyra.bodyHeight).toBe(144);
+    expect(nyra.sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it('delivered boards match their declared size and SHA-256', () => {

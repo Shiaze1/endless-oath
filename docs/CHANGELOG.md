@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Não lançado]
+
+### Adicionado
+- **Nyra, a Ceifadora das Sombras, em prévia no jogo** (`?hero=nyra`). É uma prancha candidata recortada à mão da prancha conceitual e montada na prancha padrão 192×192, com idle, andar, corrida, disparo, habilidade, defesa, esquiva, dano e morte. Só muda o visual: a classe jogada, os números e o save continuam os mesmos. A prancha técnica continua necessária.
+- `tools/concept_to_sheet.py` e `tools/specs/`: montam a prancha padrão a partir de poses indicadas à mão. Aceitam fundo escuro ou cor-chave (magenta), usam escala única, pés no pivô e geram PNG indexado e imagem de revisão.
+- O herói mostra a animação de esquiva quando desvia, se a prancha tiver esse quadro.
+
 ## [0.4.0] — V1.6 (Endless Oath, redesign do HUD e Fase 2)
 
 ### Alterado
