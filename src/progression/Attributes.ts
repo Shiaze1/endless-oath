@@ -1,9 +1,8 @@
 import { STAT_LABELS, type StatKey, type StatModifiers } from '../characters/Stats';
-import { getClass } from '../classes/classData';
 import { applyStats } from '../combat/Combatant';
 import { GameConfig } from '../core/GameConfig';
 import type { GameState } from '../core/GameState';
-import { computeHeroStats } from './HeroStats';
+import { buildForState } from '../rpg/heroBuild';
 
 /**
  * Attribute points (Phase 2, provisional values — see GAME_BALANCE.md).
@@ -108,7 +107,7 @@ export function allocateAttributes(state: GameState, request: AllocationRequest)
     if (value && isAttributeKey(key)) allocated[key] = (allocated[key] ?? 0) + value;
   }
   hero.attributes = { unspent: hero.attributes.unspent - check.spent, allocated };
-  applyStats(hero.combatant, computeHeroStats(getClass(hero.classId), hero.level, allocated));
+  applyStats(hero.combatant, buildForState(state).stats);
   return check;
 }
 

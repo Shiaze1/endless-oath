@@ -36,30 +36,22 @@ export function getClass(id: ClassId): ClassDefinition {
 
 const PREVIEW_BODY = { body: 'human', layers: {} } as const;
 
-/** Locked classes shown in the Classes menu. Unlock requirements are defined in balancing. */
+/** Locked heroes shown in the Classes menu (V1.7: the assassin preview is hidden, decision 10). */
 export const CLASS_PREVIEWS: readonly ClassPreview[] = [
   {
     id: 'mage',
-    name: 'Mago',
-    specialty: 'Dano mágico e habilidades em área',
-    plannedSkills: ['Bola de Fogo', 'Raio Arcano', 'Explosão Congelante', 'Tempestade Elemental', 'Barreira Mágica'],
-    unlockHint: 'Requisito a definir no balanceamento.',
+    name: 'Selene, a Maga',
+    specialty: 'Poder mágico, controle do tempo e barreiras',
+    plannedSkills: ['Fragmento Arcano', 'Prisão Temporal', 'Colapso Astral', 'Barreira do Véu', 'Rasgo da Realidade'],
+    unlockHint: 'Abre ao concluir o andar 10, quando a arte e as animações estiverem prontas.',
     appearance: PREVIEW_BODY,
   },
   {
     id: 'archer',
-    name: 'Arqueiro',
-    specialty: 'Ataques à distância e precisão',
-    plannedSkills: ['Flecha Perfurante', 'Rajada de Flechas', 'Disparo Preciso', 'Chuva de Flechas', 'Flecha Explosiva'],
-    unlockHint: 'Requisito a definir no balanceamento.',
-    appearance: PREVIEW_BODY,
-  },
-  {
-    id: 'assassin',
-    name: 'Assassino',
-    specialty: 'Velocidade, esquiva e dano explosivo',
-    plannedSkills: ['Corte Sombrio', 'Golpe Duplo', 'Lâmina Venenosa', 'Passo das Sombras', 'Execução'],
-    unlockHint: 'Requisito a definir no balanceamento.',
+    name: 'Nyra, a Arqueira',
+    specialty: 'Precisão, sombras e esquiva',
+    plannedSkills: ['Flecha Sombria', 'Chuva de Sombras', 'Marca do Caçador', 'Explosão Abissal', 'Passo Sombrio'],
+    unlockHint: 'Abre ao concluir o andar 25, quando a arte e as animações estiverem prontas.',
     appearance: PREVIEW_BODY,
   },
 ];

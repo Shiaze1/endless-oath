@@ -4,6 +4,7 @@ import { pickEnemyId, registerKill, createDungeonState, resetFloorProgress } fro
 import { getEnemyDefinition } from '../src/enemies/enemyData';
 import { scaleEnemyStats } from '../src/enemies/EnemyFactory';
 import { GameConfig } from '../src/core/GameConfig';
+import { enemyHpFactor } from '../src/rpg/balance';
 
 describe('Enemy scaling', () => {
   const base = getEnemyDefinition('green_slime').baseStats;
@@ -12,10 +13,18 @@ describe('Enemy scaling', () => {
     expect(scaleEnemyStats(base, 1)).toMatchObject({ maxHp: base.maxHp, attack: base.attack });
   });
 
-  it('follows HP × 1.12^(f-1) and ATK × 1.09^(f-1)', () => {
-    const s = scaleEnemyStats(base, 11);
-    expect(s.maxHp).toBe(Math.round(base.maxHp * Math.pow(1.12, 10)));
-    expect(s.attack).toBeCloseTo(base.attack * Math.pow(1.09, 10));
+  it('follows HP × 1.12^(f-1) and ATK × 1.09^(f-1) up to floor 10', () => {
+    const s = scaleEnemyStats(base, 10);
+    expect(s.maxHp).toBe(Math.round(base.maxHp * Math.pow(1.12, 9)));
+    expect(s.attack).toBeCloseTo(base.attack * Math.pow(1.09, 9));
+  });
+
+  it('switches to the V1.7 fitted curve from floor 11, continuous and growing', () => {
+    const hp = (f: number) => scaleEnemyStats(base, f).maxHp;
+    expect(hp(11)).toBe(Math.round(base.maxHp * enemyHpFactor(11)));
+    expect(hp(11)).toBeGreaterThanOrEqual(hp(10));
+    expect(hp(11) / hp(10)).toBeLessThan(1.12);
+    expect(hp(600)).toBeLessThan(base.maxHp * 1e4);
   });
 });
 

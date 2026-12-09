@@ -15,8 +15,8 @@ export const USERNAME_MIN = 3;
 export const USERNAME_MAX = 20;
 export const PASSWORD_MIN = 6;
 export const PASSWORD_MAX = 72;
-/** Largest save body accepted (the real one is ~3 KB). */
-export const MAX_SAVE_BYTES = 64 * 1024;
+/** Largest save body accepted (V1.7: full inventory + stash + 200 chests ≈ 150 KB). */
+export const MAX_SAVE_BYTES = 512 * 1024;
 
 const USERNAME_RE = /^[\p{L}\p{N}_.-]+$/u;
 

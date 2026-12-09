@@ -83,7 +83,15 @@ export interface SkillCast {
   dodged: boolean;
 }
 
-/** Per-fight runtime of buffs and cooldowns. Not saved: a reload restarts the fight phase. */
+type Timed = { left: number } & Record<string, number>;
+/** Plain snapshot of the runtime, stored in GameState.combat so a reload continues identically. */
+export interface SkillRuntimeData {
+  cooldowns: Record<string, number>;
+  buffs: Record<string, Timed>;
+}
+const BUFF_KEYS = ['damageReduction', 'barrier', 'retaliate', 'slow', 'stun', 'mark', 'dodge', 'dot'] as const;
+
+/** Per-fight runtime of buffs and cooldowns (snapshotted into the save). */
 export class SkillRuntime {
   cooldowns = new Map<string, number>();
   damageReduction = { pct: 0, left: 0 };
@@ -94,6 +102,22 @@ export class SkillRuntime {
   mark = { pct: 0, left: 0 };
   dodge = { pp: 0, left: 0 };
   dot = { perSecond: 0, left: 0 };
+
+  snapshot(): SkillRuntimeData {
+    const buffs: Record<string, Timed> = {};
+    for (const k of BUFF_KEYS) buffs[k] = { ...(this[k] as Timed) };
+    return { cooldowns: Object.fromEntries(this.cooldowns), buffs };
+  }
+
+  load(data: SkillRuntimeData | undefined): void {
+    this.cooldowns = new Map();
+    if (!data) return;
+    for (const [id, v] of Object.entries(data.cooldowns ?? {})) if (Number.isFinite(v)) this.cooldowns.set(id, Math.max(0, v));
+    for (const k of BUFF_KEYS) {
+      const b = data.buffs?.[k];
+      if (b && typeof b === 'object') Object.assign(this[k], b);
+    }
+  }
 
   /** Called when a new enemy appears: buffs on the enemy end, cooldowns keep running. */
   newEnemy(): void {

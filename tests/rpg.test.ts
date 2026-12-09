@@ -25,7 +25,7 @@ import { checkSynthesis, synthesisCost, synthesize } from '../src/rpg/synthesis'
 import { canRankUp, NODES, talentPointsForLevel } from '../src/rpg/talents';
 
 const mk = (seed: number, rarity: Item['rarity'] = 'rare', level = 20, hero: Item['hero'] = 'warrior', category?: Item['category']): Item =>
-  generateItem({ seed, itemLevel: level, rarity, hero: hero ?? 'warrior', category });
+  generateItem({ seed, itemLevel: level, rarity, hero: hero ?? 'warrior', ...(category ? { category } : {}) });
 
 describe('balance', () => {
   it('caps the recommended level at 101 and keeps B(1)=1', () => {

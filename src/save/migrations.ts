@@ -1,5 +1,6 @@
 import { GAME_STATE_VERSION } from '../core/GameState';
 import { createAttributeState, pointsForLevel } from '../progression/Attributes';
+import { createRpgState } from '../rpg/state';
 
 /**
  * GameState migrations, one step per version. They only ADD data: no
@@ -8,6 +9,11 @@ import { createAttributeState, pointsForLevel } from '../progression/Attributes'
  * v1 → v2: attribute points. The automatic growth per level stays as it was
  * (stats are not recalculated), and the hero receives the points for the
  * levels already reached (3 per level above 1) as unspent points.
+ *
+ * v2 → v3: V1.7 RPG layer. Empty inventory and chests, the free starting
+ * skill, the record = floors already completed (rune points come from it).
+ * Gold, XP, level and attribute points are untouched. Running it again on a
+ * v3 save does nothing (the loop only runs below the current version).
  */
 type Raw = Record<string, unknown>;
 
@@ -18,6 +24,13 @@ const STEPS: Readonly<Record<number, (state: Raw) => Raw>> = {
     const attributes = createAttributeState();
     attributes.unspent = pointsForLevel(level);
     return { ...state, version: 2, hero: { ...hero, attributes } };
+  },
+  2: (state) => {
+    const dungeon = (state['dungeon'] ?? {}) as Raw;
+    const highest = typeof dungeon['highestFloor'] === 'number' ? dungeon['highestFloor'] : 1;
+    const seed = typeof state['rngState'] === 'number' ? state['rngState'] : 1;
+    const rpg = state['rpg'] ?? createRpgState(Math.imul(seed, 0x85ebca6b) >>> 0, Math.max(0, Math.floor(highest) - 1));
+    return { ...state, version: 3, rpg };
   },
 };
 

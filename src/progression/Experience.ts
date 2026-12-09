@@ -11,17 +11,24 @@ export interface XpGainResult {
   level: number;
   xp: number;
   levelsGained: number;
+  /** XP past the level cap (goes to the historical counter). */
+  overflow: number;
 }
 
 /** Adds XP, resolving any number of level ups. Pure function. */
-export function addExperience(level: number, xp: number, amount: number): XpGainResult {
+export function addExperience(level: number, xp: number, amount: number, cap = Infinity): XpGainResult {
   let currentLevel = level;
   let currentXp = xp + Math.max(0, Number.isFinite(amount) ? amount : 0);
   let levelsGained = 0;
-  while (currentXp >= xpToNextLevel(currentLevel)) {
+  while (currentLevel < cap && currentXp >= xpToNextLevel(currentLevel)) {
     currentXp -= xpToNextLevel(currentLevel);
     currentLevel++;
     levelsGained++;
   }
-  return { level: currentLevel, xp: currentXp, levelsGained };
+  let overflow = 0;
+  if (currentLevel >= cap) {
+    overflow = currentXp;
+    currentXp = 0;
+  }
+  return { level: currentLevel, xp: currentXp, levelsGained, overflow };
 }

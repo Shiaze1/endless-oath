@@ -1,8 +1,7 @@
-import { getClass } from '../classes/classData';
 import { GameConfig } from '../core/GameConfig';
 import type { GameState } from '../core/GameState';
 import { ATTRIBUTE_KEYS, pointsForLevel, totalAllocated, type AttributeKey } from '../progression/Attributes';
-import { computeHeroStats } from '../progression/HeroStats';
+import { buildForState } from '../rpg/heroBuild';
 
 /**
  * The admin panel's friendly fields over a GameState. Applying them keeps the
@@ -59,7 +58,7 @@ export function applyFields(source: GameState, f: EditableFields): GameState {
   const allocated: Partial<Record<AttributeKey, number>> = {};
   for (const k of ATTRIBUTE_KEYS) if (f.allocated[k] > 0) allocated[k] = f.allocated[k];
   state.hero.attributes = { unspent: f.unspent, allocated };
-  const stats = computeHeroStats(getClass(state.hero.classId), f.level, allocated);
+  const stats = buildForState(state).stats;
   const c = state.hero.combatant;
   c.stats = { ...stats };
   // A hero edited to 0 HP would never revive from an edit: it starts healthy instead.

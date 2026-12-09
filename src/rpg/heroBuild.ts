@@ -1,3 +1,4 @@
+import type { GameState } from '../core/GameState';
 import { addStats, makeStats, scaleModifiers, type StatModifiers, type Stats } from '../characters/Stats';
 import { getClass } from '../classes/classData';
 import { attributeModifiers, type AttributeState } from '../progression/Attributes';
@@ -183,7 +184,6 @@ export function computeBuild(input: BuildInput): HeroBuild {
   s.dodgeChance = Math.min(CAPS.dodge, s.dodgeChance);
   s.critMultiplier = Math.min(CAPS.critMultiplier, s.critMultiplier);
   s.attackSpeed = Math.min(CAPS.attackSpeed, s.attackSpeed);
-  for (const k of ['maxHp', 'maxMana', 'attack', 'magicPower', 'defense', 'magicDefense'] as const) s[k] = Math.round(s[k] * 100) / 100;
 
   extras.lifesteal = Math.min(CAPS.lifesteal, extras.lifesteal + (t.lifestealPp ?? 0));
   extras.cdr = Math.min(CAPS.cdr, extras.cdr + (t.cdrPp ?? 0));
@@ -252,3 +252,19 @@ export function expectedDps(b: HeroBuild): number {
 
 export const isPlayableHero = (h: HeroId): boolean => h === 'warrior';
 export const ALL_HEROES = HERO_IDS;
+
+/** Build of the active hero straight from a GameState (attribute screen, admin edits). */
+export function buildForState(state: Pick<GameState, 'hero' | 'rpg'>): HeroBuild {
+  const { hero, rpg } = state;
+  const h = rpg.heroes[rpg.activeHero];
+  return computeBuild({
+    hero: rpg.activeHero,
+    level: hero.level,
+    attributes: hero.attributes.allocated,
+    equipment: h.equipment,
+    talents: h.talents,
+    skillSlots: h.skillSlots,
+    runes: rpg.runes,
+    prestige: rpg.prestige,
+  });
+}

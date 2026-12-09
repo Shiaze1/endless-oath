@@ -114,7 +114,7 @@ describe('State validation and migration', () => {
     delete (v1['hero'] as Record<string, unknown>)['attributes'];
     const { state, steps, from } = migrateState(v1);
     expect(from).toBe(1);
-    expect(steps).toBe(1);
+    expect(steps).toBe(2);
     expect(validateGameState(state)).toEqual([]);
     const m = state as GameState;
     expect(m.hero.attributes).toEqual({ unspent: pointsForLevel(s.hero.level), allocated: {} });

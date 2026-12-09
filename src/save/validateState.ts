@@ -3,6 +3,7 @@ import { CLASSES } from '../classes/classData';
 import { GAME_STATE_VERSION, type GameState } from '../core/GameState';
 import { getEnemyDefinition } from '../enemies/enemyData';
 import { ATTRIBUTE_KEYS, pointsForLevel } from '../progression/Attributes';
+import { validateRpgState } from '../rpg/validate';
 
 /**
  * Runtime validation of a GameState read from storage. Returns readable
@@ -103,6 +104,9 @@ export function validateGameState(value: unknown): string[] {
       }
     }
     if (combat['phase'] === 'fighting' && combat['enemy'] === null) errors.push('combate sem inimigo');
+    if (combat['boss'] !== undefined && typeof combat['boss'] !== 'boolean') errors.push('combat.boss inválido');
+    const sk = combat['skills'];
+    if (sk !== undefined && (!isObj(sk) || !isObj(sk['cooldowns']) || !isObj(sk['buffs']))) errors.push('combat.skills inválido');
   }
 
   const stats = value['statistics'];
@@ -111,6 +115,9 @@ export function validateGameState(value: unknown): string[] {
 
   if (!uint32(value['rngState'])) errors.push('rngState inválido');
   if (!uint32(value['journeySeed'])) errors.push('journeySeed inválido');
+  const level = isObj(hero) && int(hero['level'], 1) ? (hero['level'] as number) : 1;
+  const highest = isObj(dungeon) && int(dungeon['highestFloor'], 1) ? (dungeon['highestFloor'] as number) : 1;
+  errors.push(...validateRpgState(value['rpg'], level, highest));
   return errors;
 }
 

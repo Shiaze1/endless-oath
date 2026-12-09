@@ -13,12 +13,12 @@ describe('Experience', () => {
   it('resolves multiple level ups and keeps the remainder', () => {
     const needed = xpToNextLevel(1) + xpToNextLevel(2);
     const result = addExperience(1, 0, needed + 7);
-    expect(result).toEqual({ level: 3, xp: 7, levelsGained: 2 });
+    expect(result).toEqual({ level: 3, xp: 7, levelsGained: 2, overflow: 0 });
   });
 
   it('ignores invalid XP amounts', () => {
-    expect(addExperience(1, 10, -5)).toEqual({ level: 1, xp: 10, levelsGained: 0 });
-    expect(addExperience(1, 10, Number.NaN)).toEqual({ level: 1, xp: 10, levelsGained: 0 });
+    expect(addExperience(1, 10, -5)).toEqual({ level: 1, xp: 10, levelsGained: 0, overflow: 0 });
+    expect(addExperience(1, 10, Number.NaN)).toEqual({ level: 1, xp: 10, levelsGained: 0, overflow: 0 });
   });
 });
 

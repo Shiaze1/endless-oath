@@ -3,6 +3,7 @@ import type { ClassId } from '../classes/ClassTypes';
 import type { DungeonState } from '../dungeon/Dungeon';
 import type { Wallet } from '../economy/Wallet';
 import type { AttributeState } from '../progression/Attributes';
+import type { RpgState } from '../rpg/state';
 
 export type RunPhase = 'spawning' | 'fighting' | 'victory' | 'defeat';
 
@@ -20,6 +21,10 @@ export interface CombatState {
   /** Seconds remaining in the current non-fighting phase. */
   phaseTimer: number;
   enemy: Combatant | null;
+  /** V1.7: the current enemy is the floor boss. */
+  boss?: boolean;
+  /** V1.7: skill cooldowns and buffs, so a reload continues the fight identically. */
+  skills?: import('../rpg/skills').SkillRuntimeData;
 }
 
 export interface Statistics {
@@ -44,7 +49,9 @@ export interface GameState {
    * advanced by gameplay, so combat RNG and scenery stay independent.
    */
   journeySeed: number;
+  /** V1.7 RPG layer (v3): items, chests, runes, talents, portals. */
+  rpg: RpgState;
 }
 
-/** v1: Phases 0/1. v2: hero.attributes (attribute points, Phase 2). */
-export const GAME_STATE_VERSION = 2;
+/** v1: Phases 0/1. v2: hero.attributes (attribute points, Phase 2). v3: rpg (V1.7). */
+export const GAME_STATE_VERSION = 3;
