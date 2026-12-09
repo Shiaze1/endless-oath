@@ -7,6 +7,7 @@ import { CHARACTER_SHEETS } from '../src/characters/sheets/characterSheets.confi
 import { CharacterSheetLibrary } from '../src/characters/sheets/CharacterSheetLibrary';
 import {
   animationDuration,
+  frameTime,
   resolveAnimation,
   sampleFrame,
   STANDARD_SHEET,
@@ -142,5 +143,32 @@ describe('Character boards — playback', () => {
     const a = [0, 0.1, 0.37, 1.2].map((t) => sampleFrame(base, 'walk', t));
     const b = [0, 0.1, 0.37, 1.2].map((t) => sampleFrame(base, 'walk', t));
     expect(a).toEqual(b);
+  });
+});
+
+describe('Character boards — effects (shots and waves)', () => {
+  it('heroes with boards declare a shot for attacks and a stronger one for critical hits', () => {
+    const nyra = CHARACTER_SHEETS.find((d) => d.alias === 'nyra')!;
+    const darion = CHARACTER_SHEETS.find((d) => d.id === 'hero.warrior')!;
+    expect(nyra.effects?.attack?.kind).toBe('arrow');
+    expect(nyra.effects?.skill?.kind).toBe('shadow-arrow');
+    expect(darion.effects?.attack?.kind).toBe('slash-wave');
+    expect(darion.effects?.skill?.kind).toBe('oath-wave');
+  });
+
+  it('release time follows the frame and fps of the animation', () => {
+    const def = { animations: standardAnimations({ idle: 4, attack: 3 }, { attack: { fps: 10 } }) };
+    expect(frameTime(def, 'attack', 2)).toBeCloseTo(0.2);
+    expect(frameTime(def, 'attack', 9)).toBeCloseTo(0.2); // clamped to the last frame
+    expect(frameTime(def, 'skill', 1)).toBeCloseTo(0.1); // skill falls back to attack
+  });
+
+  it('rejects effects on missing animations, frames or out-of-frame origins', () => {
+    const fx = { kind: 'arrow' as const, releaseFrame: 1, origin: { x: 40, y: -60 }, speed: 200 };
+    expect(validateSheet({ ...base, effects: { attack: fx } })).toEqual([]);
+    expect(validateSheet({ ...base, effects: { skill: fx } }).join()).toMatch(/sem a animação skill/);
+    expect(validateSheet({ ...base, effects: { attack: { ...fx, releaseFrame: 9 } } }).join()).toMatch(/quadro de saída 9/);
+    expect(validateSheet({ ...base, effects: { attack: { ...fx, origin: { x: 40, y: 20 } } } }).join()).toMatch(/origem fora/);
+    expect(validateSheet({ ...base, effects: { attack: { ...fx, speed: 0 } } }).join()).toMatch(/velocidade/);
   });
 });

@@ -1,12 +1,13 @@
 import { heroAppearance } from '../characters/heroAppearance';
-import type { CharacterAnimation } from '../characters/sheets/CharacterSheetTypes';
+import type { CharacterAnimation, ProjectileKind, SheetEffect } from '../characters/sheets/CharacterSheetTypes';
 import type { CharacterSheetLibrary, LoadedSheet } from '../characters/sheets/CharacterSheetLibrary';
-import { animationDuration, sampleFrame } from '../characters/sheets/sheetLayout';
-import type { Combatant } from '../combat/CombatTypes';
+import { animationDuration, frameTime, sampleFrame } from '../characters/sheets/sheetLayout';
+import type { AttackResult, Combatant } from '../combat/CombatTypes';
 import type { GameEngine } from '../core/GameEngine';
 import { enemiesRequired } from '../dungeon/Dungeon';
 import { BACKDROP_TILE_WIDTH, renderBackdropTile, TORCH_POSITIONS } from './background';
 import { drawCombatHud, REWARD_FEED_LIFE, type RewardFeedEntry } from './CombatHud';
+import { PROJECTILE_STYLES, projectileSprite } from './effects/projectiles';
 import { EnvironmentRenderer } from './environment/EnvironmentRenderer';
 import type { QualityLevel } from './environment/EnvironmentTypes';
 import { drawText } from './pixelFont';
@@ -31,6 +32,12 @@ const DEATH_TIME = 0.7;
 const BOARD_DEATH_FADE = 0.35;
 const SPAWN_TIME = 0.5;
 const SLASH_TIME = 0.14;
+/** Safety net: a shot that has not landed after this long resolves anyway. */
+const PROJECTILE_MAX_LIFE = 1.2;
+/** Hits up to this share of max HP are shown as blocked (shield/armour); pure presentation. */
+const BLOCK_SHARE = 0.06;
+/** The hero runs while more than this much of the way to the next encounter is left. */
+const RUN_SPACINGS = 0.45;
 
 interface Visual {
   id: string;
@@ -72,6 +79,25 @@ interface Slash {
   y: number;
   life: number;
   crit: boolean;
+}
+
+interface Projectile {
+  kind: ProjectileKind;
+  attackerId: string;
+  /** Game seconds until the release frame. */
+  delay: number;
+  launched: boolean;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  effect: SheetEffect;
+  /** Hit already resolved by the engine, shown on arrival. */
+  result: AttackResult;
+  /** The target died from this hit: its death waits for the arrival. */
+  kill: boolean;
+  trailT: number;
 }
 
 interface Banner {
@@ -131,6 +157,7 @@ export class Renderer {
   private texts: FloatingText[] = [];
   private particles: Particle[] = [];
   private slashes: Slash[] = [];
+  private projectiles: Projectile[] = [];
   private feed: RewardFeedEntry[] = [];
   private banner: Banner | null = null;
   private time = 0;
@@ -204,50 +231,46 @@ export class Renderer {
     ev.on('combat:attack', (r) => {
       const attacker = this.visualFor(r.attackerId);
       const target = this.visualFor(r.targetId);
+      let effect: SheetEffect | undefined;
+      let anim: CharacterAnimation = 'attack';
       if (attacker) {
+        const board = this.boardFor(attacker);
+        // Critical hits play the board's skill row (when it has one) with its stronger effect.
+        if (board && r.crit && board.def.animations.skill) anim = 'skill';
         attacker.attackT = ATTACK_TIME;
-        attacker.action = 'attack';
+        attacker.action = anim;
         attacker.actionTime = 0;
-      }
-      if (!target) return;
-      const tx = this.xOf(target);
-      const x = tx + (Math.random() * 8 - 4);
-      const y = GROUND_Y - 46;
-      if (r.dodged) {
-        if (target.action !== 'attack') {
-          target.action = 'dodge';
-          target.actionTime = 0;
+        effect = board?.def.effects?.[anim === 'skill' ? 'skill' : 'attack'];
+        if (board && effect && target) {
+          // The shot leaves the weapon on its release frame; the hit shows when it lands.
+          this.projectiles.push({
+            kind: effect.kind,
+            attackerId: attacker.id,
+            delay: frameTime(board.def, anim, effect.releaseFrame),
+            launched: false,
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            age: 0,
+            effect,
+            result: r,
+            kill: false,
+            trailT: 0,
+          });
+          return;
         }
-        this.addText('ESQUIVA', x, y, '#9fd7ff', 1);
-        return;
       }
-      target.hitT = HIT_TIME;
-      if (target.action !== 'attack') {
-        target.action = 'hurt';
-        target.actionTime = 0;
-      }
-      const heroHit = target === this.hero;
-      if (!heroHit) this.slashes.push({ x: tx, y: GROUND_Y - 16, life: SLASH_TIME, crit: r.crit });
-      else this.burst(tx + 6, GROUND_Y - 16, '#9be06a', 4);
-      if (r.crit) {
-        this.addText(String(r.amount), x, y - 6, '#ffd23f', 2);
-        this.addText('CRÍTICO!', x, y + 6, '#ff9f1c', 1);
-        this.burst(tx, GROUND_Y - 18, '#ffd23f', 8);
-      } else {
-        this.addText(String(r.amount), x, y, heroHit ? '#ff6b6b' : '#f2ead8', 1);
-      }
+      this.applyHit(r, false);
     });
     ev.on('combat:death', ({ entityId }) => {
-      const v = this.visualFor(entityId);
-      if (!v) return;
-      v.dying = true;
-      v.deathT = DEATH_TIME;
-      const board = this.boardFor(v);
-      if (board) {
-        const anim = animationDuration(board.def, 'death');
-        if (Number.isFinite(anim)) v.deathT = Math.max(DEATH_TIME, anim + BOARD_DEATH_FADE);
+      // A shot still in the air carries the death with it.
+      const pending = this.projectiles.find((p) => p.result.targetId === entityId);
+      if (pending) {
+        pending.kill = true;
+        return;
       }
-      this.burst(this.xOf(v), GROUND_Y - 10, v === this.hero ? '#c7372f' : '#4fb04a', 16);
+      this.applyDeath(entityId);
     });
     ev.on('rewards:granted', ({ gold, xp }) => {
       this.feed.push({ gold, xp, life: REWARD_FEED_LIFE });
@@ -264,10 +287,138 @@ export class Renderer {
       this.banner = { text: 'DERROTADO', sub: 'VOLTANDO AO INÍCIO DO ANDAR', life: 2.4, color: '#ff6b6b' };
     });
     ev.on('hero:revived', () => {
+      this.projectiles = [];
       this.hero = this.makeVisual(this.engine.state.hero.combatant, 1);
       this.enemy = null;
       this.snapCamera = true;
     });
+  }
+
+  /** Hit feedback on the target: number, flash and pose (hurt, block or dodge). */
+  private applyHit(r: AttackResult, fromProjectile: boolean, impact?: string): void {
+    const target = this.visualFor(r.targetId);
+    if (!target) return;
+    const tx = this.xOf(target);
+    const x = tx + (Math.random() * 8 - 4);
+    const y = GROUND_Y - 46;
+    const board = this.boardFor(target);
+    if (r.dodged) {
+      if (target.action !== 'attack' && target.action !== 'skill') {
+        target.action = 'dodge';
+        target.actionTime = 0;
+      }
+      this.addText('ESQUIVA', x, y, '#9fd7ff', 1);
+      return;
+    }
+    target.hitT = HIT_TIME;
+    if (target.action !== 'attack' && target.action !== 'skill') {
+      // Weak hits are taken on the shield/armour (block pose); the damage still shows.
+      const maxHp = this.combatantFor(target)?.stats.maxHp ?? 0;
+      const weak = !r.crit && maxHp > 0 && r.amount <= maxHp * BLOCK_SHARE;
+      target.action = weak && board?.def.animations.block ? 'block' : 'hurt';
+      target.actionTime = 0;
+    }
+    const heroHit = target === this.hero;
+    if (fromProjectile) this.burst(tx + 4 * target.facing, GROUND_Y - 14, impact ?? '#f2ead8', r.crit ? 12 : 7);
+    else if (!heroHit) this.slashes.push({ x: tx, y: GROUND_Y - 16, life: SLASH_TIME, crit: r.crit });
+    else this.burst(tx + 6, GROUND_Y - 16, '#9be06a', 4);
+    if (r.crit) {
+      this.addText(String(r.amount), x, y - 6, '#ffd23f', 2);
+      this.addText('CRÍTICO!', x, y + 6, '#ff9f1c', 1);
+      this.burst(tx, GROUND_Y - 18, '#ffd23f', 8);
+    } else {
+      this.addText(String(r.amount), x, y, heroHit ? '#ff6b6b' : '#f2ead8', 1);
+    }
+  }
+
+  private applyDeath(entityId: string): void {
+    const v = this.visualFor(entityId);
+    if (!v) return;
+    v.dying = true;
+    v.deathT = DEATH_TIME;
+    const board = this.boardFor(v);
+    if (board) {
+      const anim = animationDuration(board.def, 'death');
+      if (Number.isFinite(anim)) v.deathT = Math.max(DEATH_TIME, anim + BOARD_DEATH_FADE);
+    }
+    this.burst(this.xOf(v), GROUND_Y - 10, v === this.hero ? '#c7372f' : '#4fb04a', 16);
+  }
+
+  /** Where shots land: the target's front edge (it faces the shooter). */
+  private hitX(v: Visual): number {
+    return this.xOf(v) + 3 * v.facing;
+  }
+
+  private combatantFor(v: Visual): Combatant | null {
+    if (v.side === 'hero') return this.engine.state.hero.combatant;
+    const e = this.engine.state.combat.enemy;
+    return e && e.id === v.id ? e : null;
+  }
+
+  /** Moves shots: wait for the release frame, fly to the target, then show the hit. */
+  private updateProjectiles(dt: number): void {
+    for (const p of this.projectiles) {
+      p.age += dt;
+      const target = this.visualFor(p.result.targetId);
+      const attacker = this.visualFor(p.attackerId);
+      if (!p.launched) {
+        p.delay -= dt;
+        if (p.delay > 0) continue;
+        if (!attacker || !target) {
+          p.age = Infinity; // nothing to fly from/to: resolve at once
+          continue;
+        }
+        const ox = this.xOf(attacker) + (p.effect.origin.x / ART_PER_LOGICAL) * attacker.facing;
+        const oy = GROUND_Y + 1 + p.effect.origin.y / ART_PER_LOGICAL;
+        const tx = this.hitX(target);
+        const ty = GROUND_Y - 14;
+        const len = Math.hypot(tx - ox, ty - oy) || 1;
+        p.x = ox;
+        p.y = oy;
+        p.vx = ((tx - ox) / len) * p.effect.speed;
+        p.vy = ((ty - oy) / len) * p.effect.speed;
+        p.launched = true;
+        continue;
+      }
+      const style = PROJECTILE_STYLES[p.kind];
+      if (style.trail) {
+        p.trailT -= dt;
+        if (p.trailT <= 0) {
+          p.trailT = 0.025;
+          this.particles.push({ x: p.x - Math.sign(p.vx) * 3, y: p.y + (Math.random() * 4 - 2), vx: -p.vx * 0.08, vy: -10 - Math.random() * 10, life: 0.25 + Math.random() * 0.15, color: style.trail });
+        }
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (target && Math.sign(this.hitX(target) - p.x) !== Math.sign(p.vx)) p.age = Infinity;
+    }
+    for (const p of this.projectiles) {
+      if (p.age === Infinity || p.age > PROJECTILE_MAX_LIFE) {
+        this.applyHit(p.result, true, PROJECTILE_STYLES[p.kind].impact);
+        if (p.kill) this.applyDeath(p.result.targetId);
+      }
+    }
+    this.projectiles = this.projectiles.filter((p) => p.age !== Infinity && p.age <= PROJECTILE_MAX_LIFE);
+  }
+
+  private drawProjectiles(): void {
+    const ctx = this.ctx;
+    for (const p of this.projectiles) {
+      if (!p.launched) continue;
+      const style = PROJECTILE_STYLES[p.kind];
+      const img = projectileSprite(p.kind);
+      const k = (1 + style.grow * Math.min(1, p.age * 3)) / ART_PER_LOGICAL;
+      const w = img.width * k;
+      const h = img.height * k;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if (p.vx < 0) ctx.scale(-1, 1);
+      if (style.rotate) ctx.rotate(Math.atan2(p.vy, Math.abs(p.vx)));
+      ctx.globalAlpha = style.rotate ? 1 : 0.92;
+      ctx.drawImage(img, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
   }
 
   private addText(text: string, x: number, y: number, color: string, scale: number, life = 0.9): void {
@@ -327,6 +478,7 @@ export class Renderer {
     this.drawEntity(this.hero);
     if (this.enemy && state.combat.enemy) this.drawEntity(this.enemy);
     this.drawSlashes();
+    this.drawProjectiles();
     // 10–12: foreground, foreground ambient, screen ambient.
     if (env.isReady()) {
       env.begin(ctx);
@@ -391,6 +543,7 @@ export class Renderer {
       p.life -= dt;
     }
     this.particles = this.particles.filter((p) => p.life > 0 && p.y < GROUND_Y + 3);
+    this.updateProjectiles(dt);
     for (const s of this.slashes) s.life -= dt;
     this.slashes = this.slashes.filter((s) => s.life > 0);
     for (const f of this.feed) f.life -= dt;
@@ -454,7 +607,10 @@ export class Renderer {
       v.action = null;
     }
     const moving = v.side === 'hero' && this.isMoving();
-    return sampleFrame(board.def, moving ? 'walk' : 'idle', moving ? this.walkTime : this.time);
+    if (!moving) return sampleFrame(board.def, 'idle', this.time);
+    // Runs to close most of the gap, then walks into the encounter.
+    const run = this.environment.camera.remainingSpacings() > RUN_SPACINGS;
+    return sampleFrame(board.def, run ? 'run' : 'walk', this.walkTime);
   }
 
   private drawBoard(v: Visual, board: LoadedSheet, x: number, alpha: number, sinkY: number): void {

@@ -60,6 +60,24 @@ export interface SheetAnimation {
   cues?: readonly SheetCue[];
 }
 
+/** Procedural effects that leave a character (drawn by the renderer, not on the board). */
+export type ProjectileKind = 'arrow' | 'shadow-arrow' | 'slash-wave' | 'oath-wave';
+
+/**
+ * A shot or wave that leaves the character on a given frame and travels to
+ * the target; the hit (number, flash, hurt pose) is shown when it arrives.
+ * Presentation only: damage was already resolved by the engine.
+ */
+export interface SheetEffect {
+  kind: ProjectileKind;
+  /** Frame of the animation where it leaves the weapon. */
+  releaseFrame: number;
+  /** Where it leaves, in art px from the pivot (art facing right). */
+  origin: { x: number; y: number };
+  /** Travel speed in logical px per second of game time. */
+  speed: number;
+}
+
 /**
  * planned   — no art yet (procedural sprite stays).
  * concept   — concept art exists (not a technical board); never loaded.
@@ -92,6 +110,8 @@ export interface CharacterSheetDef {
   /** Direction the art faces. Heroes face right; enemies are mirrored as needed. */
   facing: 'right' | 'left';
   animations: Partial<Record<CharacterAnimation, SheetAnimation>>;
+  /** Projectiles/waves per action (`attack` on normal hits, `skill` on critical hits). */
+  effects?: Partial<Record<'attack' | 'skill', SheetEffect>>;
   /** Reference material (concepts) kept outside the build. */
   references?: readonly string[];
   notes?: string;

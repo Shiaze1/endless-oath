@@ -48,6 +48,11 @@ export class WorldCamera {
     return this.target - this.x > 0.01;
   }
 
+  /** Ground still to cover, in encounter spacings (0 when standing). */
+  remainingSpacings(): number {
+    return Math.max(0, this.target - this.x) / WORLD_CONFIG.encounterSpacing;
+  }
+
   /** Moves forward only (backward jumps happen through `snap`, e.g. on revive). */
   update(dt: number): void {
     const gap = this.target - this.x;

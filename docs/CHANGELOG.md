@@ -3,6 +3,16 @@
 ## [Não lançado]
 
 ### Adicionado
+- **Tiros e golpes saindo dos personagens:**
+  - a Nyra dispara a flecha do arco no quadro em que a corda solta;
+  - o Dárion lança uma onda de corte dourada no arco da espada;
+  - nos acertos críticos: flecha sombria (Nyra) ou Onda do Juramento (Dárion), com a animação de habilidade;
+  - o dano, o brilho, a pose do alvo e a morte aparecem quando o efeito chega. A simulação não muda.
+- **Todas as animações das pranchas em uso:**
+  - corrida no começo do caminho entre os encontros e caminhada no fim;
+  - defesa nos golpes fracos;
+  - habilidade nos críticos;
+  - esquiva nos desvios.
 - **Dárion HD, candidato** a herói da classe inicial (`?sheets=candidate` ou `?hero=darion`). Atlas de 3072×2464 em células de 384×224, com corpo de 140 px. A configuração segue o manifesto do pacote, e o pacote original fica em `art/darion_hd/`. O Guerreiro procedural continua sendo o padrão até a aprovação.
 - **Nyra, a Ceifadora das Sombras, em prévia no jogo** (`?hero=nyra`). É uma prancha candidata recortada à mão da prancha conceitual e montada na prancha padrão 192×192, com idle, andar, corrida, disparo, habilidade, defesa, esquiva, dano e morte. Só muda o visual: a classe jogada, os números e o save continuam os mesmos. A prancha técnica continua necessária.
 - `tools/concept_to_sheet.py` e `tools/specs/`: montam a prancha padrão a partir de poses indicadas à mão. Aceitam fundo escuro ou cor-chave (magenta), usam escala única, pés no pivô e geram PNG indexado e imagem de revisão.

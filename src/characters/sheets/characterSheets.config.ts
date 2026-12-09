@@ -50,9 +50,14 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
       { idle: 5, walk: 4, run: 4, attack: 3, skill: 4, block: 3, dodge: 3, hurt: 3, death: 4 },
       { idle: { fps: 6 }, walk: { fps: 8 }, run: { fps: 10 }, attack: { fps: 9 }, skill: { fps: 10 }, block: { fps: 8 }, dodge: { fps: 10 }, hurt: { fps: 10 }, death: { fps: 6 } },
     ),
+    // Golden sword wave on the arc frame; the big oath wave on critical hits (skill row).
+    effects: {
+      attack: { kind: 'slash-wave', releaseFrame: 1, origin: { x: 80, y: -66 }, speed: 220 },
+      skill: { kind: 'oath-wave', releaseFrame: 2, origin: { x: 100, y: -76 }, speed: 200 },
+    },
     references: ['art/darion_hd/referencias/darion_prancha_HD.png', 'art/darion_hd/extras/'],
     notes:
-      'Dárion, o Último Juramentado (classe inicial, "Guerreiro" no jogo). Candidata: ver com ?sheets=candidate ou ?hero=darion. Skill genérica com poses reaproveitadas; as cinco poses especiais ficam em art/darion_hd/extras/ como referência. Run, block e skill ainda não têm evento no motor.',
+      'Dárion, o Último Juramentado (classe inicial, "Guerreiro" no jogo). Candidata: ver com ?sheets=candidate ou ?hero=darion. Skill genérica com poses reaproveitadas (toca nos acertos críticos); as cinco poses especiais ficam em art/darion_hd/extras/ como referência.',
   },
   {
     id: 'hero.archer.ceifadora',
@@ -79,6 +84,11 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
         death: { fps: 6 },
       },
     ),
+    // Arrow leaves the bow on the release frame; shadow arrow on critical hits (skill row).
+    effects: {
+      attack: { kind: 'arrow', releaseFrame: 2, origin: { x: 60, y: -82 }, speed: 300 },
+      skill: { kind: 'shadow-arrow', releaseFrame: 1, origin: { x: 60, y: -92 }, speed: 260 },
+    },
     references: ['referencias/personagens/ceifadora_completa.png', 'referencias/personagens/ceifadora_animacoes.png'],
     notes:
       'Nyra. Prancha CANDIDATA recortada à mão da prancha conceitual (fundo removido, escala única 0,906, pés no pivô): serve para ver a personagem em movimento até a prancha técnica chegar. Prévia com ?hero=nyra (só visual; os números continuam os da classe jogada). Arqueira é classe futura (Fase 4), não skin do Guerreiro. Limitações: poucos quadros (andar 4, ataque 3), efeitos das habilidades cortados na borda do quadro de 192 px.',

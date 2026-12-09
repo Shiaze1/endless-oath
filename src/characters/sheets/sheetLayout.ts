@@ -88,6 +88,13 @@ export function sampleFrame(def: Pick<CharacterSheetDef, 'animations'>, wanted: 
   return { animation, row: a.row, column: Math.min(index, a.frames - 1), finished: index >= a.frames };
 }
 
+/** Seconds from the start of an animation until a given frame begins (0 if absent). */
+export function frameTime(def: Pick<CharacterSheetDef, 'animations'>, anim: CharacterAnimation, frame: number): number {
+  const resolved = resolveAnimation(def, anim);
+  const a = resolved ? def.animations[resolved] : undefined;
+  return a ? Math.max(0, Math.min(frame, a.frames - 1)) / a.fps : 0;
+}
+
 /** Duration in seconds of one pass of an animation (Infinity if absent). */
 export function animationDuration(def: Pick<CharacterSheetDef, 'animations'>, anim: CharacterAnimation): number {
   const resolved = resolveAnimation(def, anim);
@@ -121,6 +128,15 @@ export function validateSheet(def: CharacterSheetDef, image?: { width: number; h
     if (other) errors.push(`${anim}: linha ${a.row} já usada por ${other}`);
     usedRows.set(a.row, anim);
     for (const c of a.cues ?? []) if (c.frame < 0 || c.frame >= a.frames) errors.push(`${anim}: marcação no quadro ${c.frame} inexistente`);
+  }
+
+  for (const [anim, fx] of Object.entries(def.effects ?? {}) as [CharacterAnimation, NonNullable<CharacterSheetDef['effects']>['attack']][]) {
+    if (!fx) continue;
+    const a = def.animations[anim];
+    if (!a) errors.push(`efeito de ${anim} sem a animação ${anim}`);
+    else if (!Number.isInteger(fx.releaseFrame) || fx.releaseFrame < 0 || fx.releaseFrame >= a.frames) errors.push(`efeito de ${anim}: quadro de saída ${fx.releaseFrame} inexistente`);
+    if (!(fx.speed > 0)) errors.push(`efeito de ${anim}: velocidade inválida`);
+    if (Math.abs(fx.origin.x) > def.frameWidth || fx.origin.y > 0 || -fx.origin.y > def.frameHeight) errors.push(`efeito de ${anim}: origem fora do quadro`);
   }
 
   const active = def.status === 'approved' || def.status === 'candidate';

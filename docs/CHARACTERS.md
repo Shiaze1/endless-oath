@@ -55,14 +55,7 @@ Notas sobre Dárion HD:
   O atlas do jogo é `public/assets/characters/heroes/darion.png` (3072×2464).
 - **Células maiores** (384×224, pivô 144,184, corpo 140 px), para a espada, a capa e o corpo caído caberem. A altura do herói e a escala de 4 px de arte por unidade continuam as mesmas. Um teste confere a configuração contra o manifesto do pacote.
 - **Ver no jogo:** `?sheets=candidate` (todas as candidatas da classe jogada) ou `?hero=darion`. Sem parâmetro, o Guerreiro procedural continua.
-- **Movimentos usados hoje:**
-  - parado e andando, quando o herói caminha entre os encontros;
-  - ataque;
-  - dano;
-  - esquiva, quando o motor registra um desvio;
-  - morte: animação completa, e o corpo fica no chão até o herói voltar.
-
-  Ainda sem evento no motor: corrida, defesa e habilidade (estes aguardam a Fase 4). A linha de habilidade usa poses reaproveitadas, e as cinco poses especiais são só referência.
+- **Movimentos:** ver "Quando cada animação toca", abaixo. A linha de habilidade usa poses reaproveitadas, e as cinco poses especiais são só referência.
 - **Retrato:** o jogo ainda não tem retrato por classe na tela de Personagem, então o retrato fica guardado em `art/darion_hd/extras/portrait.png`.
 - **Ajustes do renderer, que valem para qualquer prancha:**
   - o avanço extra do ataque foi removido, porque os quadros já trazem o passo à frente;
@@ -99,6 +92,40 @@ Fundos aceitos:
 - `key`: cor sólida, como magenta `[255, 0, 255]`, com remoção do halo.
 
 Cada quadro aceita um ajuste fino `nudge: [dx, dy]`. A imagem de revisão mostra a linha do pivô (vermelha), a altura de 144 px (amarela) e o eixo central (azul). O relatório lista o que ficou fora do quadro.
+
+## Quando cada animação toca (todas as pranchas)
+
+Todas as animações seguem eventos que o motor já resolveu. Nenhuma muda dano, tempo ou sorte.
+
+| Animação | Quando toca |
+|---|---|
+| `idle` | herói parado ou em combate, entre um ataque e outro |
+| `run` | herói correndo na primeira parte do caminho até o próximo inimigo (enquanto falta mais de 45% da distância) |
+| `walk` | herói andando no fim desse caminho, chegando ao inimigo |
+| `attack` | ataque normal |
+| `skill` | **acerto crítico**, com o efeito mais forte |
+| `block` | golpe fraco recebido (até 6% da vida máxima e sem crítico): aparado no escudo ou na armadura. O dano continua aparecendo |
+| `hurt` | outros golpes recebidos |
+| `dodge` | desvio (o motor registrou esquiva) |
+| `death` | morte: toca até o fim. O herói fica caído até voltar, e o inimigo esmaece |
+| `shoot`, `cast` | sem uso por enquanto: as pranchas atuais trazem o disparo na linha `attack` |
+
+### Tiros e golpes que saem do personagem (`effects`)
+
+Cada prancha pode declarar, para `attack` e para `skill`:
+- o **tipo** do efeito;
+- o **quadro de saída**;
+- a **origem** na arma, em px de arte a partir do pivô;
+- a **velocidade**.
+
+O efeito sai da arma exatamente nesse quadro e voa até a frente do alvo. O número de dano, o brilho, a pose de dano ou de defesa do alvo e a morte só aparecem **quando ele chega**. O motor já resolveu o golpe antes; a demora fica só na tela.
+
+| Personagem | Ataque | Crítico (`skill`) |
+|---|---|---|
+| Nyra | flecha (sai no quadro 3, quando a corda solta) | flecha sombria violeta com rastro |
+| Dárion | onda de corte dourada (sai no quadro 2, no arco da espada) | Onda do Juramento: dourada, com borda carmesim, maior e com rastro |
+
+Os efeitos são desenhados em código, na mesma resolução das pranchas, em `src/rendering/effects/projectiles.ts`. O Guerreiro procedural, usado quando não há prancha, continua com o corte desenhado sobre o inimigo.
 
 ## Como receber uma prancha (ou uma alteração)
 
