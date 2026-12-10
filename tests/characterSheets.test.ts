@@ -58,7 +58,7 @@ describe('Character boards — configuration', () => {
     expect(unknown.preview).toBeNull();
     expect(unknown.errors.join()).toMatch(/ninguem/);
     // a board without a file (still planned) cannot be previewed
-    expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'hero.mage').preview).toBeNull();
+    expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'hero.assassin').preview).toBeNull();
   });
 
   it('Dárion HD board matches the delivered manifest exactly', () => {
@@ -70,6 +70,19 @@ describe('Character boards — configuration', () => {
     // Approved in V1.8: always loaded for the warrior (the old procedural knight no longer shows).
     expect(def.status).toBe('approved');
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'darion').preview?.id).toBe('hero.warrior');
+  });
+
+  it('Selene HD board (V1.9) matches the delivered manifest and stays a candidate', () => {
+    const manifest = JSON.parse(readFileSync(resolve('art-source/selene-v1.9/integracao/selene.manifest.json'), 'utf8')) as CharacterSheetDef;
+    const def = CHARACTER_SHEETS.find((d) => d.id === 'hero.mage')!;
+    for (const k of ['target', 'status', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
+      expect(def[k], k).toEqual(manifest[k]);
+    }
+    expect(def.status).toBe('candidate');
+    // not loaded by default; reachable with ?hero=selene or ?sheets=candidate
+    expect(new CharacterSheetLibrary('/', false).active().map((d) => d.id)).not.toContain('hero.mage');
+    expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'selene').preview?.id).toBe('hero.mage');
+    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.mage');
   });
 
   it('Nyra board has the core animations and the approved body scale', () => {

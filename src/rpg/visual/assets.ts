@@ -7,7 +7,7 @@ import { MANIFEST } from './manifest.generated';
  * `tools/art/build_manifest.py` a partir dos arquivos e dos specs de recorte
  * (prancha de origem e retângulo).
  */
-export type VisualCategory = 'equipment' | 'weapon' | 'chest' | 'rune' | 'talent' | 'material' | 'ui';
+export type VisualCategory = 'equipment' | 'weapon' | 'chest' | 'rune' | 'talent' | 'skill' | 'vfx' | 'hero' | 'material' | 'ui';
 /** legacy: recorte dos mockups da V1.7, a ser substituído; candidate: recorte da V1.8 em revisão; approved: aprovado pela direção de arte; rejected: recusado (fica registrado, não é usado). */
 export type VisualStatus = 'legacy' | 'candidate' | 'approved' | 'rejected';
 

@@ -1,7 +1,10 @@
 import type { GameEngine } from '../../core/GameEngine';
-import { Bindings, required } from '../dom';
+import { Bindings, escapeHtml, required } from '../dom';
 import { rankPromotion } from '../../progression/Ranks';
 import { buildHudView, formatInt, type EnvironmentSnapshot, type HudView } from '../hud/HudViewModel';
+import { ACTIVE_SKILL_SLOTS } from '../../rpg/state';
+import { assetUrl } from '../../rpg/visual/assets';
+import { skillArt } from '../../rpg/visual/nodeArt';
 
 export interface ShellSources {
   environment(): EnvironmentSnapshot | null;
@@ -62,11 +65,7 @@ export class Shell {
         el.innerHTML = Array.from({ length: n }, () => '<span class="ed-slot"></span>').join('');
       }
     });
-    const skills = required<HTMLElement>(this.root, '[data-skill-slots]');
-    skills.innerHTML = Array.from(
-      { length: 5 },
-      (_, i) => `<span class="ed-skill locked" data-tip-title="Habilidade ${i + 1}" data-tip="Bloqueada. Habilidades chegam na Fase 4." tabindex="0"><img src="/assets/ui/icones/habilidades.svg" alt="" class="ed-icon"><small>${i + 1}</small></span>`,
-    ).join('');
+    this.renderSkills();
     for (const attr of buildHudView({ state: this.engine.state, speed: 1 }).attributes) {
       const row = document.createElement('div');
       row.className = 'ed-stat';
@@ -75,6 +74,49 @@ export class Shell {
       this.attributeRows.set(attr.key, row.querySelector('b')!);
     }
     this.b.text('version', `v${this.sources.version}`);
+  }
+
+  private skillSig = '';
+
+  /** V1.9: barra de habilidades com as habilidades reais do herói em campo (ordem de prioridade). */
+  private renderSkills(): void {
+    const skills = this.engine.build.skills;
+    const hero = this.engine.state.rpg.activeHero;
+    const sig = `${hero}|${skills.map((s) => `${s.def.id}:${s.rank}`).join(',')}`;
+    if (sig === this.skillSig) return;
+    this.skillSig = sig;
+    const bar = this.root.querySelector<HTMLElement>('[data-skill-slots]');
+    if (bar) {
+      bar.setAttribute('aria-label', 'Habilidades em uso');
+      bar.innerHTML = Array.from({ length: ACTIVE_SKILL_SLOTS }, (_, i) => {
+        const s = skills[i];
+        if (!s) return `<span class="ed-skill locked" data-tip-title="Espaço ${i + 1}" data-tip="Vazio. Aprenda habilidades em Talentos." tabindex="0"><small>${i + 1}</small></span>`;
+        const tip = `${s.def.description}\nRank ${s.rank} · ${s.def.mana} de mana · recarga ${s.def.cooldown} s`;
+        return `<span class="ed-skill" data-skill="${s.def.id}" data-tip-title="${escapeHtml(s.def.name)}" data-tip="${escapeHtml(tip)}" tabindex="0" aria-label="${escapeHtml(s.def.name)}"><img src="${assetUrl(skillArt(s.def))}" alt="" class="ed-skill-icon"><i class="ed-cd" aria-hidden="true"></i><small>${i + 1}</small></span>`;
+      }).join('');
+    }
+    const list = this.root.querySelector<HTMLElement>('[data-skill-list]');
+    if (list) {
+      list.innerHTML = skills.length
+        ? skills.map((s) => `<span class="ed-skill-node" title="${escapeHtml(s.def.name)}"><img src="${assetUrl(skillArt(s.def))}" alt="${escapeHtml(s.def.name)}"></span>`).join('')
+        : '<span class="ed-muted">Nenhuma habilidade aprendida.</span>';
+    }
+    this.b.text('skill-note', skills.length ? `${skills.length} de ${ACTIVE_SKILL_SLOTS} em uso · ataque básico sempre ativo` : 'Ataque básico ativo · aprenda habilidades em Talentos');
+  }
+
+  /** Recarga (véu que desce) e falta de mana, a cada quadro, sem recriar a barra. */
+  private updateSkillState(): void {
+    const rt = this.engine.skills;
+    const mana = this.engine.state.hero.combatant.mana;
+    this.root.querySelectorAll<HTMLElement>('[data-skill]').forEach((el) => {
+      const s = this.engine.build.skills.find((x) => x.def.id === el.dataset['skill']);
+      if (!s) return;
+      const left = rt.cooldowns.get(s.def.id) ?? 0;
+      const total = Math.max(0.001, s.def.cooldown * (1 - this.engine.build.extras.cdr));
+      const pct = `${Math.round(Math.min(1, left / total) * 100)}%`;
+      if (el.style.getPropertyValue('--cd') !== pct) el.style.setProperty('--cd', pct);
+      el.classList.toggle('no-mana', left <= 0 && mana < s.def.mana);
+    });
   }
 
   private meter(name: string, ratio: number, tone?: string): void {
@@ -143,6 +185,8 @@ export class Shell {
     const v = this.view();
     const b = this.b;
     this.announcePromotion(v.record);
+    this.renderSkills();
+    this.updateSkillState();
     b.text('rank-name', v.rank.rank.name);
     b.text('class-line', `${v.className} · ${v.mapName}`);
     b.text('level', String(v.level));

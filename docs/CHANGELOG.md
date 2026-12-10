@@ -2,6 +2,22 @@
 
 ## [Não lançado]
 
+### Adicionado — V1.9 (Selene HD e efeitos das habilidades)
+- **Selene, a Arquivista do Vazio**: prancha HD candidata em `hero.mage`.
+  - 384×224 por célula, pivô 144,184, corpo 140 px, os mesmos valores do pacote. Origem em `art-source/selene-v1.9/`.
+  - Retrato e corpo inteiro nas telas.
+  - Ataque básico com orbe arcano saindo do cristal do cajado.
+  - Prévia com `?hero=selene` ou `?sheets=candidate`. Continua **bloqueada** até a aprovação visual.
+- **Efeitos das 15 habilidades** (atlas de 12 quadros 256×192 e ícone 64 px, em `public/assets/rpg/skills/`):
+  - ligados por ID em `src/rpg/visual/skillVisuals.ts` e desenhados por `src/rendering/effects/skillVfx.ts`;
+  - nascem do evento `skill:cast`; os sustentados duram exatamente o status real (barreira, lentidão, marca, sangramento, esquiva, redução de dano), sem empilhar;
+  - projéteis somem no impacto; a Retaliação aparece só quando o bloqueio devolve o golpe;
+  - tudo some ao trocar de alvo, de herói, ao morrer ou reviver; movimento reduzido deixa os efeitos mais discretos.
+  - Teste novo: mesma semente e mesmo tempo dão exatamente o mesmo jogo com os efeitos ligados ou desligados.
+- **Barra de habilidades do HUD**:
+  - mostra as habilidades reais do herói em campo, com ícone, véu de recarga, aviso de falta de mana e tooltip;
+  - o painel Habilidades deixou de dizer "Fase 4 em breve".
+
 ### Adicionado — V1.8 (arte RPG)
 - **319 assets em pixel art de verdade** (`public/assets/rpg/`), redesenhados a partir das 4 pranchas, que ficam guardadas em `art-source/rpg-v1.8/` e não são servidas:
   - grade nativa de 32 px (baús em 48 px), exportada em escala inteira e exibida com `image-rendering: pixelated`;

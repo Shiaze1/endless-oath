@@ -6,11 +6,11 @@ import { h, img } from './kit';
 /**
  * Hero identity pieces shared by Inventário, Talentos and Status. Only
  * approved art is used: Dárion (sheet), Nyra (V1.6 concept, silver hair);
- * Selene shows an honest "arte pendente" silhouette.
+ * Selene (V1.9): portrait and full body cut from her candidate sheet.
  */
 export const HERO_ART: Record<HeroId, { portrait: string; full: string | null; bust: string }> = {
   warrior: { portrait: 'heroes/darion_portrait.webp', full: 'heroes/darion_full.png', bust: 'heroes/darion_portrait.webp' },
-  mage: { portrait: 'heroes/selene_pending.svg', full: null, bust: 'heroes/selene_pending.svg' },
+  mage: { portrait: 'rpg/heroes/selene_portrait', full: 'rpg/heroes/selene_full', bust: 'rpg/heroes/selene_portrait' },
   archer: { portrait: 'heroes/nyra_portrait.webp', full: 'heroes/nyra_full.webp', bust: 'heroes/nyra_bust.webp' },
 };
 
@@ -25,7 +25,9 @@ export const HERO_UNLOCK_FLOOR: Record<HeroId, number> = { warrior: 1, mage: 10,
 
 export function heroLocked(engine: GameEngine, hero: HeroId): string | null {
   if (engine.state.rpg.heroes[hero].unlocked) return null;
-  return `${HERO_NAMES[hero]} abre ao concluir o andar ${HERO_UNLOCK_FLOOR[hero]}, quando a arte e as animações estiverem prontas.`;
+  return hero === 'mage'
+    ? 'Selene: prancha de combate em revisão visual. Entra no menu Heróis quando for aprovada.'
+    : `${HERO_NAMES[hero]} abre ao concluir o andar ${HERO_UNLOCK_FLOOR[hero]}.`;
 }
 
 /** Dárion / Selene / Nyra selector with portraits. Locked heroes can be viewed (read-only). */

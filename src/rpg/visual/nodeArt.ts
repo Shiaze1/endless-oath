@@ -1,4 +1,5 @@
 import { visualAsset } from './assets';
+import { SKILL_VISUALS } from './skillVisuals';
 
 /**
  * V1.8: ícones de talentos, habilidades e runas da conta.
@@ -76,24 +77,8 @@ export const TALENT_ART: Readonly<Record<string, string>> = {
   'archer.caca.s2': T('shared', 'trevo'),
 };
 
-/** As 15 habilidades principais: mesmo desenho do talento que as concede. */
-export const SKILL_ART: Readonly<Record<string, string>> = {
-  darion_oath_cut: T('darion', 'corte_juramento'),
-  darion_iron_bastion: T('darion', 'escudo_sagrado'),
-  darion_guardian_charge: T('darion', 'investida'),
-  darion_retaliation: T('darion', 'martelo'),
-  darion_last_oath: T('darion', 'estandarte'),
-  selene_arcane_shard: T('selene', 'cristais'),
-  selene_time_prison: T('selene', 'relogio'),
-  selene_astral_collapse: T('selene', 'meteoros'),
-  selene_veil_barrier: T('selene', 'cupula_veu'),
-  selene_reality_rift: T('selene', 'eclipse'),
-  nyra_shadow_arrow: T('nyra', 'flecha_sombria'),
-  nyra_shadow_rain: T('nyra', 'chuva_flechas'),
-  nyra_hunter_mark: T('nyra', 'marca_cervo'),
-  nyra_abyssal_burst: T('nyra', 'explosao_sombria'),
-  nyra_shadow_step: T('nyra', 'passo_sombrio'),
-};
+/** As 15 habilidades principais: ícone próprio do pacote de VFX da V1.9 (rpg/skills/<herói>/<chave>/icon). */
+export const SKILL_ART: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(SKILL_VISUALS).map(([id, v]) => [id, v.icon]));
 
 /** Runas da conta: grupos da prancha → ramos reais (saque ↔ Economia, chefes ↔ Sobrevivência; Ambiente não tem grupo). */
 export const RUNE_ART: Readonly<Record<string, string>> = {

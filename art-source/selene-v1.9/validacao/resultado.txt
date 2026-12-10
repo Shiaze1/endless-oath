@@ -1,0 +1,4 @@
+OK: Selene, 51 células ocupadas, 37 vazias, RGBA, dimensões e hash; 15 VFX / 180 quadros, 15 ícones, frames iguais aos atlas; hashes de Dárion e Nyra anteriores preservados.
+OK: compilação TypeScript estrita isolada, validador original validateSheet sem erros, 60 verificações de amostragem temporal. Sem execução do motor atualizado.
+
+Limitações: validação isolada, sem integração ao projeto atualizado ou aprovação em movimento no navegador. VFX procedurais e composições demonstrativas; 36 poses fonte reutilizadas em 51 células.

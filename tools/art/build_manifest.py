@@ -49,6 +49,10 @@ def category(rel: str) -> str:
     name = rel.split('/')[-1]
     if top in ('chests',):
         return 'chest'
+    if top == 'skills':  # V1.9: atlas de VFX e ícone de cada habilidade
+        return 'vfx' if name == 'vfx' else 'skill'
+    if top == 'heroes':
+        return 'hero'
     if top == 'runes':
         return 'ui' if name.startswith('emblem_') or name in ('castle', 'statue_l') else 'rune'
     if top == 'talents':

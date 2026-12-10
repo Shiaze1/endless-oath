@@ -8,6 +8,7 @@ import { enemiesRequired } from '../dungeon/Dungeon';
 import { BACKDROP_TILE_WIDTH, renderBackdropTile, TORCH_POSITIONS } from './background';
 import { drawCombatHud, REWARD_FEED_LIFE, type RewardFeedEntry } from './CombatHud';
 import { PROJECTILE_STYLES, projectileSprite } from './effects/projectiles';
+import { entryClip, SkillVfxLayer } from './effects/skillVfx';
 import { EnvironmentRenderer } from './environment/EnvironmentRenderer';
 import type { QualityLevel } from './environment/EnvironmentTypes';
 import { drawText } from './pixelFont';
@@ -158,6 +159,8 @@ export class Renderer {
   private particles: Particle[] = [];
   private slashes: Slash[] = [];
   private projectiles: Projectile[] = [];
+  /** V1.9: efeitos das habilidades (só leitura do motor). */
+  readonly vfx = new SkillVfxLayer();
   private feed: RewardFeedEntry[] = [];
   private banner: Banner | null = null;
   private time = 0;
@@ -187,6 +190,7 @@ export class Renderer {
       this.enemy.spawnT = 0;
     }
     this.subscribe();
+    this.vfx.preload(engine.build.skills.map((s) => s.def.id));
   }
 
   /** Adapts the strip to the available CSS width, keeping integer pixel scaling. */
@@ -199,6 +203,11 @@ export class Renderer {
     this.canvas.height = Math.round(VIEW_HEIGHT * scale * dpr);
     this.canvas.style.width = `${width * scale}px`;
     this.canvas.style.height = `${VIEW_HEIGHT * scale}px`;
+  }
+
+  /** Movimento reduzido do sistema: efeitos de habilidade mais discretos. */
+  private get reducedMotion(): boolean {
+    return typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
   }
 
   private get heroX(): number {
@@ -227,8 +236,26 @@ export class Renderer {
     const ev = this.engine.events;
     ev.on('enemy:spawned', ({ enemy }) => {
       this.enemy = this.makeVisual(enemy, -1);
+      this.vfx.clear('target');
     });
+    ev.on('skill:cast', ({ skillId }) => {
+      this.vfx.cast(skillId);
+      // pose de entrada (não interrompe morte nem outra ação de golpe em curso)
+      const board = this.boardFor(this.hero);
+      const clip = board ? entryClip(board.def, skillId) : null;
+      if (clip && !this.hero.dying) {
+        this.hero.action = clip;
+        this.hero.actionTime = 0;
+      }
+    });
+    ev.on('hero:switched', () => {
+      this.vfx.clear('all');
+      this.projectiles = [];
+      this.vfx.preload(this.engine.build.skills.map((s) => s.def.id));
+    });
+    ev.on('rpg:changed', () => this.vfx.preload(this.engine.build.skills.map((s) => s.def.id)));
     ev.on('combat:attack', (r) => {
+      if (r.targetId === this.hero.id) this.vfx.heroHit(this.engine.skills);
       const attacker = this.visualFor(r.attackerId);
       const target = this.visualFor(r.targetId);
       let effect: SheetEffect | undefined;
@@ -284,10 +311,12 @@ export class Renderer {
       this.banner = { text: `ANDAR ${newFloor}`, sub: 'ANDAR CONCLUÍDO', life: 1.8, color: '#ffd23f' };
     });
     ev.on('hero:defeated', () => {
+      this.vfx.clear('all');
       this.banner = { text: 'DERROTADO', sub: 'VOLTANDO AO INÍCIO DO ANDAR', life: 2.4, color: '#ff6b6b' };
     });
     ev.on('hero:revived', () => {
       this.projectiles = [];
+      this.vfx.clear('all');
       this.hero = this.makeVisual(this.engine.state.hero.combatant, 1);
       this.enemy = null;
       this.snapCamera = true;
@@ -479,6 +508,13 @@ export class Renderer {
     if (this.enemy && state.combat.enemy) this.drawEntity(this.enemy);
     this.drawSlashes();
     this.drawProjectiles();
+    this.vfx.draw(ctx, {
+      heroX: this.heroX,
+      enemyX: this.enemy && state.combat.enemy && !this.enemy.dying ? this.enemyX : null,
+      groundY: GROUND_Y + 1,
+      scale: 1 / ART_PER_LOGICAL,
+      reducedMotion: this.reducedMotion,
+    });
     // 10–12: foreground, foreground ambient, screen ambient.
     if (env.isReady()) {
       env.begin(ctx);
@@ -544,6 +580,7 @@ export class Renderer {
     }
     this.particles = this.particles.filter((p) => p.life > 0 && p.y < GROUND_Y + 3);
     this.updateProjectiles(dt);
+    this.vfx.update(dt, this.engine.skills);
     for (const s of this.slashes) s.life -= dt;
     this.slashes = this.slashes.filter((s) => s.life > 0);
     for (const f of this.feed) f.life -= dt;

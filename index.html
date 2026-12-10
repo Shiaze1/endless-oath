@@ -90,7 +90,7 @@
               </div>
               <div class="ed-combat-dock">
                 <div class="ed-dock-progress"><div class="ed-dock-progress-text"><span>Progresso do andar</span><div class="ed-dots" data-dots role="img"></div></div><span class="ed-chip ok" data-tip-title="Combate automático" data-tip="O herói luta sozinho; não há modo manual.">Automático</span></div>
-                <div class="ed-skill-slots" data-skill-slots aria-label="Habilidades (Fase 4)"></div>
+                <div class="ed-skill-slots" data-skill-slots aria-label="Habilidades em uso"></div>
                 <div class="ed-speed" data-speed role="group" aria-label="Velocidade do jogo"></div>
               </div>
             </section>
@@ -144,9 +144,9 @@
               <div class="ed-slots ed-equipment-slots" data-empty-slots="7"></div>
               <button type="button" class="ed-btn ed-wide" data-open="equipment">Abrir</button>
             </section>
-            <section class="ed-panel ed-frame ed-locked" data-tip-title="Habilidades" data-tip="Disponível na Fase 4 — Classes e habilidades.">
+            <section class="ed-panel ed-frame">
               <h2><img src="/assets/ui/icones/habilidades.svg" alt="" class="ed-icon" />Habilidades</h2>
-              <div class="ed-skill-tree" aria-label="Prévia de habilidades bloqueadas"><span class="ed-skill-node"><img src="/assets/ui/oath/icon-jogo.png" alt="Ataque básico" /></span><div class="ed-skill-branches"><span class="ed-skill-node locked">◆</span><span class="ed-skill-node locked">◆</span></div><div class="ed-skill-branches minor"><span>◇</span><span>◇</span><span>◇</span><span>◇</span></div></div><p class="ed-muted">Ataque básico ativo · Fase 4 em breve.</p>
+              <div class="ed-skill-mini" data-skill-list aria-label="Habilidades em uso"></div><p class="ed-muted" data-bind="skill-note"></p>
               <button type="button" class="ed-btn ed-wide" data-open="skills">Abrir</button>
             </section>
           </section>

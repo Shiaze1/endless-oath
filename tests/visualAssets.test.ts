@@ -7,6 +7,7 @@ import { SKILLS } from '../src/rpg/skills';
 import { NODES } from '../src/rpg/talents';
 import { visualAsset, visualAssets, type VisualCategory } from '../src/rpg/visual/assets';
 import { RUNE_ART, SKILL_ART, TALENT_ART } from '../src/rpg/visual/nodeArt';
+import { SKILL_VISUALS } from '../src/rpg/visual/skillVisuals';
 import { CUBE_MODES } from '../src/ui/v17/screens/cube';
 
 /**
@@ -118,7 +119,7 @@ describe('V1.8 — ícones de talentos, habilidades e runas', () => {
   const ALL_SKILLS = SKILLS;
   it('every mapping points to a V1.8 asset of the right category', () => {
     for (const [id, art] of Object.entries(TALENT_ART)) expect(va(art)?.category, id).toBe('talent');
-    for (const [id, art] of Object.entries(SKILL_ART)) expect(va(art)?.category, id).toBe('talent');
+    for (const [id, art] of Object.entries(SKILL_ART)) expect(va(art)?.category, id).toBe('skill');
     for (const [id, art] of Object.entries(RUNE_ART)) expect(va(art)?.category, id).toBe('rune');
   });
   it('the 15 main skills all have their own V1.8 art, never shared between heroes', () => {
@@ -128,6 +129,8 @@ describe('V1.8 — ícones de talentos, habilidades e runas', () => {
       expect(art, s.id).toBeDefined();
       expect(art, s.id).not.toContain('/shared/');
       expect(art, s.id).toContain({ warrior: '/darion/', mage: '/selene/', archer: '/nyra/' }[s.hero]);
+      expect(va(SKILL_VISUALS[s.id]!.vfx)?.category, s.id).toBe('vfx');
+      expect(va(SKILL_VISUALS[s.id]!.vfx)?.width, s.id).toBe(3072);
     }
   });
   it('no rune icon is used twice (no silent duplicates)', () => {

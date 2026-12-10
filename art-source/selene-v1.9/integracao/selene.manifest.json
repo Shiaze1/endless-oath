@@ -1,0 +1,82 @@
+{
+  "id": "hero.mage",
+  "label": "Selene — A Arquivista do Vazio",
+  "kind": "hero",
+  "target": "mage",
+  "status": "candidate",
+  "file": "assets/characters/heroes/selene.png",
+  "sha256": "53463f275628cc5a3770d1843d88100a29dc128f114b119ca2f9e72b7d097996",
+  "frameWidth": 384,
+  "frameHeight": 224,
+  "columns": 8,
+  "rows": 11,
+  "pivot": {
+    "x": 144,
+    "y": 184
+  },
+  "facing": "right",
+  "bodyHeight": 140,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "row": 2,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "attack": {
+      "row": 3,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    "cast": {
+      "row": 5,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    "skill": {
+      "row": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    "block": {
+      "row": 7,
+      "frames": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "dodge": {
+      "row": 8,
+      "frames": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "row": 9,
+      "frames": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "row": 10,
+      "frames": 6,
+      "fps": 7,
+      "loop": false
+    }
+  },
+  "notes": "Recortes de 36 poses de origem; ataque/cast/skill reutilizam a conjuração, hurt/death compartilham 3 poses. Bloqueio contém VFX na imagem. Validar pivô e movimento no jogo."
+}

@@ -20,6 +20,8 @@ export const PROJECTILE_STYLES: Readonly<Record<ProjectileKind, ProjectileStyle>
   'shadow-arrow': { trail: '#b07cff', impact: '#c99cff', rotate: true, grow: 0 },
   'slash-wave': { trail: '#ffd23f', impact: '#ffe08a', rotate: false, grow: 0.15 },
   'oath-wave': { trail: '#ff9f1c', impact: '#ffd23f', rotate: false, grow: 0.25 },
+  // V1.9: ataque básico da Selene (orbe do cristal do cajado)
+  'arcane-bolt': { trail: '#b98cff', impact: '#d8c2ff', rotate: false, grow: 0.1 },
 };
 
 const cache = new Map<ProjectileKind, HTMLCanvasElement>();
@@ -58,6 +60,8 @@ function draw(kind: ProjectileKind): HTMLCanvasElement {
       return crescent(64, 9, ['#fff8dc', '#ffe08a', '#ffc23f', '#d9861c'], null);
     case 'oath-wave':
       return crescent(104, 14, ['#fffbe8', '#ffe8a3', '#ffc23f', '#e0861c'], '#b3202a');
+    case 'arcane-bolt':
+      return orb();
   }
 }
 
@@ -97,6 +101,19 @@ function arrow(shadow: boolean): HTMLCanvasElement {
     px(ctx, fletchDark, ox + i, oy + 5, 1, Math.max(1, up - 1));
   }
   if (shadow) for (let i = 0; i < 6; i++) px(ctx, '#f3e8ff', ox + 12 + i * 5, oy + 3, 2, 1);
+  return c;
+}
+
+/** Arcane orb, 28×28 art px: violet glow, cyan-white core, pixel-stepped rings (no smoothing). */
+function orb(): HTMLCanvasElement {
+  const [c, ctx] = canvas(28, 28);
+  const rings: ReadonlyArray<[number, string]> = [[13, 'rgba(120,60,220,0.35)'], [10, '#6a34c8'], [8, '#9a62f0'], [6, '#c8a0ff'], [4, '#e8f6ff'], [2, '#ffffff']];
+  for (const [r, col] of rings) {
+    for (let y = -r; y <= r; y++) {
+      const w = Math.floor(Math.sqrt(r * r - y * y));
+      px(ctx, col, 14 - w, 14 + y, w * 2, 1);
+    }
+  }
   return c;
 }
 

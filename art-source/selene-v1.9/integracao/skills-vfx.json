@@ -1,0 +1,362 @@
+[
+  {
+    "key": "darion.corte_do_juramento",
+    "hero": "darion",
+    "name": "Corte do Juramento",
+    "asset": "assets/rpg/skills/darion/corte_do_juramento/vfx.png",
+    "icon": "assets/rpg/skills/darion/corte_do_juramento/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "attack",
+    "status": "candidate",
+    "sha256": "23a9795cf132dc8706a0aec06d5feb87e1f0e35382cdeac5cd7207ec5d9bfff7"
+  },
+  {
+    "key": "darion.bastiao_de_ferro",
+    "hero": "darion",
+    "name": "Bastião de Ferro",
+    "asset": "assets/rpg/skills/darion/bastiao_de_ferro/vfx.png",
+    "icon": "assets/rpg/skills/darion/bastiao_de_ferro/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "block",
+    "status": "candidate",
+    "sha256": "9f1747ad4de7c635a1c341101477c077ce323208a6a2b0c9b994b19724e054f5"
+  },
+  {
+    "key": "darion.investida_do_guardiao",
+    "hero": "darion",
+    "name": "Investida do Guardião",
+    "asset": "assets/rpg/skills/darion/investida_do_guardiao/vfx.png",
+    "icon": "assets/rpg/skills/darion/investida_do_guardiao/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "run",
+    "status": "candidate",
+    "sha256": "440c45eb9e858ac324362fa2fab1702db51887d626987e279e03c2f3aea3d1ca"
+  },
+  {
+    "key": "darion.retaliacao",
+    "hero": "darion",
+    "name": "Retaliação",
+    "asset": "assets/rpg/skills/darion/retaliacao/vfx.png",
+    "icon": "assets/rpg/skills/darion/retaliacao/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "attack",
+    "status": "candidate",
+    "sha256": "fa43ea9f28004fe95ba7aa175d05d2f80e40c052f312e78db63b0a16cca23aff"
+  },
+  {
+    "key": "darion.ultimo_juramento",
+    "hero": "darion",
+    "name": "Último Juramento",
+    "asset": "assets/rpg/skills/darion/ultimo_juramento/vfx.png",
+    "icon": "assets/rpg/skills/darion/ultimo_juramento/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "block",
+    "status": "candidate",
+    "sha256": "33b3122d114db5106f2e8f9d561f8f39122e6d1a7b7f6452aac6d5f5bc29ac00"
+  },
+  {
+    "key": "selene.fragmento_arcano",
+    "hero": "selene",
+    "name": "Fragmento Arcano",
+    "asset": "assets/rpg/skills/selene/fragmento_arcano/vfx.png",
+    "icon": "assets/rpg/skills/selene/fragmento_arcano/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "projectile",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "cast",
+    "status": "candidate",
+    "sha256": "696760b6f7e0d6de4be7de7c4b0e1ad686e62ed84bd411f2098a5a2a1f7de5e5"
+  },
+  {
+    "key": "selene.prisao_temporal",
+    "hero": "selene",
+    "name": "Prisão Temporal",
+    "asset": "assets/rpg/skills/selene/prisao_temporal/vfx.png",
+    "icon": "assets/rpg/skills/selene/prisao_temporal/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "cast",
+    "status": "candidate",
+    "sha256": "2b5483267b519f3415cc3028eab457601411ae9009a28afd4ab05d7a426670aa"
+  },
+  {
+    "key": "selene.colapso_astral",
+    "hero": "selene",
+    "name": "Colapso Astral",
+    "asset": "assets/rpg/skills/selene/colapso_astral/vfx.png",
+    "icon": "assets/rpg/skills/selene/colapso_astral/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "cast",
+    "status": "candidate",
+    "sha256": "cf4dce252596dded7dee0a3a6c68bc674d41971439bf108f9eb8fd3aa293b097"
+  },
+  {
+    "key": "selene.barreira_do_veu",
+    "hero": "selene",
+    "name": "Barreira do Véu",
+    "asset": "assets/rpg/skills/selene/barreira_do_veu/vfx.png",
+    "icon": "assets/rpg/skills/selene/barreira_do_veu/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "block",
+    "status": "candidate",
+    "sha256": "a1e65f2fe621b6f2c74d40a255008e8bcdd694a52cd918a5329e6264fdf63d1c"
+  },
+  {
+    "key": "selene.rasgo_da_realidade",
+    "hero": "selene",
+    "name": "Rasgo da Realidade",
+    "asset": "assets/rpg/skills/selene/rasgo_da_realidade/vfx.png",
+    "icon": "assets/rpg/skills/selene/rasgo_da_realidade/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "cast",
+    "status": "candidate",
+    "sha256": "9a8cc209d876c33a9700012e454fd8859d1bdade9e4fca015891bc593991a3a6"
+  },
+  {
+    "key": "nyra.flecha_sombria",
+    "hero": "nyra",
+    "name": "Flecha Sombria",
+    "asset": "assets/rpg/skills/nyra/flecha_sombria/vfx.png",
+    "icon": "assets/rpg/skills/nyra/flecha_sombria/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "projectile",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "shoot",
+    "status": "candidate",
+    "sha256": "b90d8d3cd55986402d95f9d99d0051c521a54569c10cd373ee5d992a9ceb7ffa"
+  },
+  {
+    "key": "nyra.chuva_de_sombras",
+    "hero": "nyra",
+    "name": "Chuva de Sombras",
+    "asset": "assets/rpg/skills/nyra/chuva_de_sombras/vfx.png",
+    "icon": "assets/rpg/skills/nyra/chuva_de_sombras/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "shoot",
+    "status": "candidate",
+    "sha256": "56cbb2ba8f1c1193073a90cf7b1939b78d0bac66874f6f05d9a9db47214db133"
+  },
+  {
+    "key": "nyra.marca_do_cacador",
+    "hero": "nyra",
+    "name": "Marca do Caçador",
+    "asset": "assets/rpg/skills/nyra/marca_do_cacador/vfx.png",
+    "icon": "assets/rpg/skills/nyra/marca_do_cacador/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "shoot",
+    "status": "candidate",
+    "sha256": "b66740282de63af441dcc03b03f9b4ec27baf4768aeb67cbffd4f8d977059158"
+  },
+  {
+    "key": "nyra.explosao_abissal",
+    "hero": "nyra",
+    "name": "Explosão Abissal",
+    "asset": "assets/rpg/skills/nyra/explosao_abissal/vfx.png",
+    "icon": "assets/rpg/skills/nyra/explosao_abissal/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "anchor": "target",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "shoot",
+    "status": "candidate",
+    "sha256": "266a459db3769f76482cc6e475573849a4c1f51efd87f65cb875114efb82e0e1"
+  },
+  {
+    "key": "nyra.passo_sombrio",
+    "hero": "nyra",
+    "name": "Passo Sombrio",
+    "asset": "assets/rpg/skills/nyra/passo_sombrio/vfx.png",
+    "icon": "assets/rpg/skills/nyra/passo_sombrio/icon.png",
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 12,
+    "fps": 12,
+    "loop": true,
+    "anchor": "caster",
+    "pivot": {
+      "x": 128,
+      "y": 104
+    },
+    "groundPivot": {
+      "x": 128,
+      "y": 154
+    },
+    "bodyClip": "dodge",
+    "status": "candidate",
+    "sha256": "1edcf2330215433a5900c8d140958863fe6488b57b78a2a9b86aa6257f94984a"
+  }
+]

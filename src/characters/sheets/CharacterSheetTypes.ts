@@ -61,7 +61,7 @@ export interface SheetAnimation {
 }
 
 /** Procedural effects that leave a character (drawn by the renderer, not on the board). */
-export type ProjectileKind = 'arrow' | 'shadow-arrow' | 'slash-wave' | 'oath-wave';
+export type ProjectileKind = 'arrow' | 'shadow-arrow' | 'slash-wave' | 'oath-wave' | 'arcane-bolt';
 
 /**
  * A shot or wave that leaves the character on a given frame and travels to
