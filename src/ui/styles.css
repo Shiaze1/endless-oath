@@ -1979,3 +1979,10 @@ body {font-size:13px; background:#09080c;}
 .ed-skill small { z-index: 1; text-shadow: 0 1px 0 #000; }
 .ed-skill-mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 4px 0 6px; }
 .ed-skill-mini .ed-skill-node img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+
+/* V1.10: onda atual e tempo do andar (horda) */
+.ed-wave { display: grid; justify-items: center; gap: 2px; margin-top: 3px; font: 600 11px/1 var(--text, sans-serif); color: #f2e2b8; text-shadow: 0 1px 0 #000, 0 0 3px #000; }
+.ed-floor-time { width: 92px; height: 4px; background: #1a1012; border: 1px solid #6b5332; border-radius: 2px; overflow: hidden; }
+.ed-floor-time > span { display: block; height: 100%; width: var(--value, 100%); background: linear-gradient(90deg, #d8a23a, #f2d27a); }
+.ed-floor-time[data-tone='critical'] > span { background: linear-gradient(90deg, #b3202a, #ff6b3a); }
+@media (max-width: 760px) { .ed-wave { font-size: 10px; } .ed-floor-time { width: 70px; } }

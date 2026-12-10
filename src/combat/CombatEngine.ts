@@ -58,20 +58,20 @@ export function performAttack(attacker: Combatant, target: Combatant, rng: Rng, 
  * Returns every attack resolved during the step, in order.
  */
 export function stepDuel(hero: Combatant, enemy: Combatant, dt: number, rng: Rng, hooks?: CombatHooks): AttackResult[] {
+  return [...stepAttacker(hero, enemy, dt, rng, hooks), ...stepAttacker(enemy, hero, dt, rng, hooks)];
+}
+
+/** Advances one attacker against one target (V1.10: every enemy on the field attacks the hero). */
+export function stepAttacker(attacker: Combatant, target: Combatant, dt: number, rng: Rng, hooks?: CombatHooks): AttackResult[] {
   const results: AttackResult[] = [];
-  for (const [attacker, target] of [
-    [hero, enemy],
-    [enemy, hero],
-  ] as const) {
-    if (!attacker.alive) continue;
-    const speed = hooks?.speedMultiplier?.(attacker) ?? 1;
-    if (speed <= 0) continue;
-    attacker.attackTimer += dt;
-    const interval = attackInterval(attacker, speed);
-    while (attacker.attackTimer + TIMER_EPSILON >= interval && attacker.alive && target.alive) {
-      attacker.attackTimer -= interval;
-      results.push(performAttack(attacker, target, rng, hooks));
-    }
+  if (!attacker.alive) return results;
+  const speed = hooks?.speedMultiplier?.(attacker) ?? 1;
+  if (speed <= 0) return results;
+  attacker.attackTimer += dt;
+  const interval = attackInterval(attacker, speed);
+  while (attacker.attackTimer + TIMER_EPSILON >= interval && attacker.alive && target.alive) {
+    attacker.attackTimer -= interval;
+    results.push(performAttack(attacker, target, rng, hooks));
   }
   return results;
 }

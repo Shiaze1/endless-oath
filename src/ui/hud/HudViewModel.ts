@@ -2,6 +2,7 @@ import { STAT_LABELS, type StatKey, type Stats } from '../../characters/Stats';
 import { HERO_CLASS_NAMES, HERO_NAMES } from '../../rpg/items';
 import type { GameState } from '../../core/GameState';
 import { enemiesRequired } from '../../dungeon/Dungeon';
+import { planFloor } from '../../dungeon/horde';
 import { displayedRegionForFloor, worldRegionForFloor } from '../../dungeon/worldMap';
 import { xpToNextLevel } from '../../progression/Experience';
 import { rankForRecord, type RankProgress } from '../../progression/Ranks';
@@ -44,6 +45,8 @@ export interface HudView {
   hp: MeterView & { tone: HealthTone };
   xp: MeterView;
   enemy: null | { name: string; level: number; hp: MeterView & { tone: HealthTone } };
+  /** V1.10: waves of the floor (dots), enemies waiting behind the target and the floor timer. */
+  horde: { wave: number; waves: number; cleared: number; behind: number; timeLeft: number; limit: number; timeText: string };
   gold: number;
   goldText: string;
   floor: number;
@@ -131,7 +134,24 @@ export function buildHudView(src: HudSource): HudView {
   const remaining = killsTarget - kills;
   const env = src.environment;
 
+  const plan = planFloor(floor);
+  const h = combat.horde;
+  const behind = h ? h.others.filter((o) => o.alive).length : 0;
+  const onField = (enemy ? 1 : 0) + behind;
+  const entered = h ? Math.min(plan.waves.length, h.nextWave) : 0;
+  const timeLeft = Math.max(0, plan.limit - finite(h?.elapsed ?? 0));
+  const horde = {
+    wave: Math.max(1, entered),
+    waves: plan.waves.length,
+    cleared: Math.max(0, entered - (onField > 0 ? 1 : 0)),
+    behind,
+    timeLeft,
+    limit: plan.limit,
+    timeText: `${Math.floor(timeLeft / 60)}:${String(Math.floor(timeLeft % 60)).padStart(2, '0')}`,
+  };
+
   return {
+    horde,
     className: HERO_CLASS_NAMES[src.state.rpg?.activeHero ?? 'warrior'],
     heroName: HERO_NAMES[src.state.rpg?.activeHero ?? 'warrior'],
     level,

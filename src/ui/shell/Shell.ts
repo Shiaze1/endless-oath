@@ -135,7 +135,7 @@ export class Shell {
     const html = Array.from({ length: target }, (_, i) => `<span class="ed-dot${i < kills ? ' done' : ''}"></span>`).join('');
     for (const g of this.dotGroups) {
       g.innerHTML = html;
-      g.setAttribute('aria-label', `${kills} de ${target} inimigos derrotados`);
+      g.setAttribute('aria-label', `${kills} de ${target} ondas vencidas`);
     }
   }
 
@@ -203,12 +203,14 @@ export class Shell {
     this.meter('hero-hp', v.hp.ratio, v.hp.tone);
     this.enemyEl.hidden = v.enemy === null;
     if (v.enemy) {
-      b.text('enemy-name', v.enemy.name);
+      b.text('enemy-name', v.horde.behind ? `${v.enemy.name} +${v.horde.behind}` : v.enemy.name);
       b.text('enemy-level', String(v.enemy.level));
       b.text('enemy-hp', v.enemy.hp.text);
       this.meter('enemy-hp', v.enemy.hp.ratio);
     }
-    this.dots(v.kills, v.killsTarget);
+    this.dots(v.horde.cleared, v.horde.waves);
+    b.text('wave-text', `Onda ${v.horde.wave}/${v.horde.waves} · ${v.horde.timeText}`);
+    this.meter('floor-time', v.horde.limit > 0 ? v.horde.timeLeft / v.horde.limit : 0, v.horde.timeLeft < v.horde.limit * 0.2 ? 'critical' : 'ok');
     b.text('map-name', v.mapName);
     b.text('map-text', v.mapFloors === null ? `Andar ${v.mapFloor}` : `Andar ${v.mapFloor} de ${v.mapFloors}`);
     this.meter('map', v.mapRatio);

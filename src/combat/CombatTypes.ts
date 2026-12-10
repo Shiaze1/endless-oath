@@ -16,6 +16,8 @@ export interface Combatant {
   alive: boolean;
   /** Catalog id for enemies (rewards lookup). */
   definitionId?: string;
+  /** V1.10: this enemy is the floor boss (boss damage/reduction apply to it). */
+  boss?: boolean;
 }
 
 export interface AttackResult {

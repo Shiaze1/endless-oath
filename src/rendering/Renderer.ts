@@ -21,6 +21,12 @@ const GROUND_Y = 75;
 /** Art px per logical px (environment textures are 360 art px tall). */
 export const ART_PER_LOGICAL = 4;
 const SPRITE_SCALE = 2;
+/** V1.10: distance between enemies in the line (logical px) and how fast they step forward. */
+const ENEMY_SPACING = 30;
+/** The floor boss is drawn 1.5× larger. */
+const BOSS_SCALE = 1.5;
+const SQUISHY = new Set(['green_slime', 'vine_larva']);
+const ENEMY_STEP_SPEED = 40;
 const MIN_VIEW_WIDTH = 180;
 const MAX_VIEW_WIDTH = 720;
 const MIN_SCALE = 2;
@@ -53,6 +59,11 @@ interface Visual {
   action: CharacterAnimation | null;
   actionTime: number;
   deathTime: number;
+  /** V1.10: enemies stand in a line; x is their current logical position (eases to their slot). */
+  x: number;
+  sprite: string;
+  /** Floor boss: drawn larger (presentation only). */
+  boss: boolean;
 }
 
 interface FloatingText {
@@ -154,7 +165,8 @@ export class Renderer {
   private width = 320;
   private scale = 3;
   private hero: Visual;
-  private enemy: Visual | null = null;
+  /** V1.10: every enemy on the field (target first), plus the ones still fading out. */
+  private enemies: Visual[] = [];
   private texts: FloatingText[] = [];
   private particles: Particle[] = [];
   private slashes: Slash[] = [];
@@ -184,11 +196,12 @@ export class Renderer {
     this.sheets = options.sheets ?? null;
     this.hero = this.makeVisual(engine.state.hero.combatant, 1);
     this.hero.spawnT = 0;
-    const enemy = engine.state.combat.enemy;
-    if (enemy?.alive) {
-      this.enemy = this.makeVisual(enemy, -1);
-      this.enemy.spawnT = 0;
-    }
+    engine.enemiesOnField().forEach((e, i) => {
+      const v = this.makeVisual(e, -1);
+      v.spawnT = 0;
+      v.x = this.slotX(i);
+      this.enemies.push(v);
+    });
     this.subscribe();
     this.vfx.preload(engine.build.skills.map((s) => s.def.id));
   }
@@ -215,28 +228,61 @@ export class Renderer {
   }
 
   private get enemyX(): number {
-    return Math.round(this.width * 0.68);
+    return Math.round(this.width * 0.56);
+  }
+
+  /** Logical x of the i-th place in the enemy line (0 = the target, nearest the hero). */
+  private slotX(i: number): number {
+    return Math.min(this.width - 8, this.enemyX + i * ENEMY_SPACING);
+  }
+
+  private targetVisual(): Visual | null {
+    const id = this.engine.state.combat.enemy?.id;
+    const v = id ? this.enemies.find((e) => e.id === id) : undefined;
+    return v && !v.dying ? v : null;
+  }
+
+  /** The line follows the engine's order; when the front one falls, the others step forward. */
+  private layoutEnemies(dt: number): void {
+    const order = this.engine.enemiesOnField().map((e) => e.id);
+    for (const v of this.enemies) {
+      if (v.dying) continue;
+      const i = order.indexOf(v.id);
+      if (i < 0) continue;
+      const to = this.slotX(i);
+      const step = ENEMY_STEP_SPEED * dt;
+      v.x = Math.abs(to - v.x) <= step ? to : v.x + Math.sign(to - v.x) * step;
+    }
+    // drawing order = engine order (target first), dying ones keep their place at the end
+    this.enemies.sort((a, b) => (a.dying ? 99 : order.indexOf(a.id)) - (b.dying ? 99 : order.indexOf(b.id)));
   }
 
   private makeVisual(c: Combatant, facing: 1 | -1): Visual {
-    return { id: c.id, side: c.side, facing, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false, action: null, actionTime: 0, deathTime: 0 };
+    return { id: c.id, side: c.side, facing, attackT: 0, hitT: 0, deathT: 0, spawnT: SPAWN_TIME, dying: false, action: null, actionTime: 0, deathTime: 0, x: 0, sprite: c.sprite, boss: c.boss === true };
   }
 
   private visualFor(id: string): Visual | null {
     if (this.hero.id === id) return this.hero;
-    if (this.enemy?.id === id) return this.enemy;
-    return null;
+    return this.enemies.find((e) => e.id === id) ?? null;
   }
 
   private xOf(v: Visual): number {
-    return v.side === 'hero' ? this.heroX : this.enemyX;
+    return v.side === 'hero' ? this.heroX : v.x;
   }
 
   private subscribe(): void {
     const ev = this.engine.events;
     ev.on('enemy:spawned', ({ enemy }) => {
-      this.enemy = this.makeVisual(enemy, -1);
-      this.vfx.clear('target');
+      const v = this.makeVisual(enemy, -1);
+      v.x = this.slotX(this.enemies.filter((e) => !e.dying).length);
+      this.enemies.push(v);
+    });
+    ev.on('combat:target', () => this.vfx.clear('target'));
+    ev.on('floor:timeout', () => {
+      this.enemies = [];
+      this.projectiles = [];
+      this.vfx.clear('all');
+      this.banner = { text: 'TEMPO ESGOTADO', sub: 'O ANDAR RECOMEÇA', life: 2, color: '#ffb347' };
     });
     ev.on('skill:cast', ({ skillId }) => {
       this.vfx.cast(skillId);
@@ -318,7 +364,7 @@ export class Renderer {
       this.projectiles = [];
       this.vfx.clear('all');
       this.hero = this.makeVisual(this.engine.state.hero.combatant, 1);
-      this.enemy = null;
+      this.enemies = [];
       this.snapCamera = true;
     });
   }
@@ -505,12 +551,13 @@ export class Renderer {
     }
     // 8–9: actors and combat effects.
     this.drawEntity(this.hero);
-    if (this.enemy && state.combat.enemy) this.drawEntity(this.enemy);
+    // back to front: the far end of the line first, the target (nearest the hero) last
+    for (let i = this.enemies.length - 1; i >= 0; i--) this.drawEntity(this.enemies[i]!);
     this.drawSlashes();
     this.drawProjectiles();
     this.vfx.draw(ctx, {
       heroX: this.heroX,
-      enemyX: this.enemy && state.combat.enemy && !this.enemy.dying ? this.enemyX : null,
+      enemyX: this.targetVisual() ? this.targetVisual()!.x : null,
       groundY: GROUND_Y + 1,
       scale: 1 / ART_PER_LOGICAL,
       reducedMotion: this.reducedMotion,
@@ -536,7 +583,8 @@ export class Renderer {
       env.camera.setTarget(this.debugCamera);
       env.camera.snap();
     } else {
-      env.syncProgress(dungeon.floor, dungeon.killsOnFloor, enemiesPerFloor, this.snapCamera);
+      // V1.10: the hero walks between floors (the waves come to him): one encounter spacing per floor
+      env.syncProgress(dungeon.floor, 0, 1, this.snapCamera);
       this.snapCamera = false;
     }
     const k = this.canvas.height / env.textureHeight;
@@ -556,8 +604,8 @@ export class Renderer {
 
   private update(dt: number): void {
     if (this.isMoving()) this.walkTime += dt;
-    for (const v of [this.hero, this.enemy]) {
-      if (!v) continue;
+    this.layoutEnemies(dt);
+    for (const v of [this.hero, ...this.enemies]) {
       v.attackT = Math.max(0, v.attackT - dt);
       v.actionTime += dt;
       if (v.dying) v.deathTime += dt;
@@ -565,7 +613,7 @@ export class Renderer {
       v.spawnT = Math.max(0, v.spawnT - dt);
       if (v.dying) v.deathT = Math.max(0, v.deathT - dt);
     }
-    if (this.enemy?.dying && this.enemy.deathT <= 0) this.enemy = null;
+    this.enemies = this.enemies.filter((e) => !(e.dying && e.deathT <= 0));
     for (const t of this.texts) {
       t.y += t.vy * dt;
       t.vy *= 0.94;
@@ -625,14 +673,13 @@ export class Renderer {
       const frame: AnimationFrame = this.isMoving() && Math.floor(this.walkTime / 0.16) % 2 === 1 ? 'walk' : 'idle';
       return getCharacterSprite(heroAppearance(this.engine.state.hero), frame);
     }
-    return getSprite(this.engine.state.combat.enemy?.sprite ?? 'green_slime');
+    return getSprite(v.sprite || 'green_slime');
   }
 
   private boardFor(v: Visual): LoadedSheet | null {
     if (!this.sheets) return null;
     if (v.side === 'hero') return this.sheets.heroBoard(this.engine.state.rpg.activeHero);
-    const sprite = this.engine.state.combat.enemy?.sprite;
-    return sprite ? this.sheets.get('enemy', sprite) : null;
+    return v.sprite ? this.sheets.get('enemy', v.sprite) : null;
   }
 
   /** Board frame for the current visual state (never affects the simulation). */
@@ -696,8 +743,9 @@ export class Renderer {
       return;
     }
     const sheet = this.spriteFor(v);
-    const w = sheet.width * SPRITE_SCALE;
-    let h = sheet.height * SPRITE_SCALE;
+    const k = v.boss ? BOSS_SCALE : 1;
+    const w = sheet.width * SPRITE_SCALE * k;
+    let h = sheet.height * SPRITE_SCALE * k;
     let x = this.xOf(v);
     let alpha = 1;
 
@@ -712,9 +760,11 @@ export class Renderer {
 
     let bob = 0;
     if (!v.dying) {
-      if (v.side === 'enemy') {
-        // Slimes squash rhythmically instead of bobbing.
+      if (v.side === 'enemy' && SQUISHY.has(v.sprite)) {
+        // Soft bodies (slime, larva) squash rhythmically instead of bobbing.
         h += Math.round(Math.sin(this.time * 5) * 1.5) * 2;
+      } else if (v.side === 'enemy') {
+        bob = Math.sin(this.time * 4 + v.x) > 0.6 ? -1 : 0;
       } else if (this.isMoving()) {
         bob = Math.floor(this.walkTime / 0.16) % 2 === 0 ? 0 : -1;
       } else {

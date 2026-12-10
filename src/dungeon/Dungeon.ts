@@ -1,6 +1,6 @@
-import { GameConfig } from '../core/GameConfig';
 import type { Rng } from '../core/Random';
 import { REGIONS, type RegionDefinition } from './dungeonData';
+import { planFloor } from './horde';
 
 export interface DungeonState {
   floor: number;
@@ -35,8 +35,9 @@ export function pickEnemyId(floor: number, rng: Rng): string {
   return last.enemyId;
 }
 
-export function enemiesRequired(_floor: number): number {
-  return GameConfig.dungeon.enemiesPerFloor;
+/** V1.10: kills needed to clear a floor = enemies in its wave plan (horde). */
+export function enemiesRequired(floor: number): number {
+  return planFloor(floor).total;
 }
 
 /** Registers a kill. Returns true when the floor was cleared and the hero advanced. */

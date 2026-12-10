@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../src/core/Random';
-import { pickEnemyId, registerKill, createDungeonState, resetFloorProgress } from '../src/dungeon/Dungeon';
+import { pickEnemyId, registerKill, createDungeonState, resetFloorProgress, enemiesRequired } from '../src/dungeon/Dungeon';
 import { getEnemyDefinition } from '../src/enemies/enemyData';
 import { scaleEnemyStats } from '../src/enemies/EnemyFactory';
-import { GameConfig } from '../src/core/GameConfig';
 import { enemyHpFactor } from '../src/rpg/balance';
 
 describe('Enemy scaling', () => {
@@ -31,7 +30,7 @@ describe('Enemy scaling', () => {
 describe('Dungeon progression', () => {
   it('advances floor after the required kills and tracks the record', () => {
     const d = createDungeonState();
-    for (let i = 0; i < GameConfig.dungeon.enemiesPerFloor - 1; i++) expect(registerKill(d)).toBe(false);
+    for (let i = 0; i < enemiesRequired(1) - 1; i++) expect(registerKill(d)).toBe(false);
     expect(registerKill(d)).toBe(true);
     expect(d).toEqual({ floor: 2, highestFloor: 2, killsOnFloor: 0 });
   });

@@ -28,6 +28,8 @@ export interface SkillDef {
   mana: number;
   effect: SkillEffect;
   icon: string;
+  /** V1.10: area skill — every other enemy on the field takes this fraction of the hit. */
+  splash?: number;
 }
 
 export const SKILLS: readonly SkillDef[] = [
@@ -38,11 +40,11 @@ export const SKILLS: readonly SkillDef[] = [
   { id: 'darion_last_oath', hero: 'warrior', name: 'Último Juramento', description: 'Com vida ≤ 35%: barreira de 15% da vida por 4 s.', cooldown: 25, mana: 12, effect: { kind: 'barrier', hpPct: 0.15, duration: 4, belowHp: 0.35 }, icon: 'runes/cmb_heart' },
   { id: 'selene_arcane_shard', hero: 'mage', name: 'Fragmento Arcano', description: 'Projétil que causa 170% do poder mágico.', cooldown: 5, mana: 7, effect: { kind: 'damage', coef: 1.7 }, icon: 'runes/ess_crystal' },
   { id: 'selene_time_prison', hero: 'mage', name: 'Prisão Temporal', description: 'Reduz a velocidade do inimigo em 20% por 3 s.', cooldown: 12, mana: 9, effect: { kind: 'slow', pct: 0.2, duration: 3 }, icon: 'runes/ess_hourglass' },
-  { id: 'selene_astral_collapse', hero: 'mage', name: 'Colapso Astral', description: 'Causa 260% do poder mágico.', cooldown: 12, mana: 14, effect: { kind: 'damage', coef: 2.6 }, icon: 'runes/ess_lotus_blue' },
+  { id: 'selene_astral_collapse', hero: 'mage', name: 'Colapso Astral', description: 'Causa 260% do poder mágico no alvo; os outros inimigos em campo recebem 60% disso.', cooldown: 12, mana: 14, effect: { kind: 'damage', coef: 2.6 }, splash: 0.6, icon: 'runes/ess_lotus_blue' },
   { id: 'selene_veil_barrier', hero: 'mage', name: 'Barreira do Véu', description: 'Escudo de 15% da vida por 4 s.', cooldown: 15, mana: 12, effect: { kind: 'barrier', hpPct: 0.15, duration: 4 }, icon: 'runes/ess_vortex' },
   { id: 'selene_reality_rift', hero: 'mage', name: 'Rasgo da Realidade', description: '55% do poder mágico por segundo durante 4 s.', cooldown: 18, mana: 16, effect: { kind: 'dot', coefPerSecond: 0.55, duration: 4 }, icon: 'runes/ess_lotus' },
   { id: 'nyra_shadow_arrow', hero: 'archer', name: 'Flecha Sombria', description: 'Flecha que causa 160% do ataque.', cooldown: 5, mana: 6, effect: { kind: 'damage', coef: 1.6 }, icon: 'talents/nyra_b_root' },
-  { id: 'nyra_shadow_rain', hero: 'archer', name: 'Chuva de Sombras', description: '4 flechas de 45% do ataque no alvo presente.', cooldown: 9, mana: 9, effect: { kind: 'damage', coef: 0.45, hits: 4 }, icon: 'talents/nyra_b_r3b' },
+  { id: 'nyra_shadow_rain', hero: 'archer', name: 'Chuva de Sombras', description: '4 flechas de 45% do ataque no alvo; os outros inimigos em campo recebem 60% disso.', cooldown: 9, mana: 9, effect: { kind: 'damage', coef: 0.45, hits: 4 }, splash: 0.6, icon: 'talents/nyra_b_r3b' },
   { id: 'nyra_hunter_mark', hero: 'archer', name: 'Marca do Caçador', description: 'O alvo recebe +12% de dano por 4 s (não acumula).', cooldown: 14, mana: 8, effect: { kind: 'mark', pct: 0.12, duration: 4 }, icon: 'talents/nyra_b_r1b' },
   { id: 'nyra_abyssal_burst', hero: 'archer', name: 'Explosão Abissal', description: 'Causa 240% do ataque.', cooldown: 13, mana: 12, effect: { kind: 'damage', coef: 2.4 }, icon: 'talents/nyra_a_r1c' },
   { id: 'nyra_shadow_step', hero: 'archer', name: 'Passo Sombrio', description: '+15 p.p. de esquiva por 2 s.', cooldown: 12, mana: 8, effect: { kind: 'dodge', pp: 0.15, duration: 2 }, icon: 'talents/nyra_a_r1b' },
@@ -65,6 +67,10 @@ export interface ActiveSkill {
 export interface SkillContext {
   hero: Combatant;
   enemy: Combatant;
+  /** V1.10: other enemies on the field (area skills splash them). */
+  others?: readonly Combatant[];
+  /** Defence of another enemy against this hero's offence (physical or magic). */
+  defenseOf?: (c: Combatant) => number;
   rng: Rng;
   /** Offensive stat used by skills (attack or magic power) and the matching enemy defence. */
   power: number;
@@ -172,20 +178,20 @@ export class SkillRuntime {
     return casts;
   }
 
-  private hit(coef: number, ctx: SkillContext): { amount: number; crit: boolean; dodged: boolean } {
+  private hit(coef: number, ctx: SkillContext, target: Combatant = ctx.enemy): { amount: number; crit: boolean; dodged: boolean } {
     const out = calculateDamage(
       {
         attack: ctx.power,
         skillMultiplier: coef * (1 + ctx.skillPower) * (1 + (this.mark.left > 0 ? this.mark.pct : 0)),
-        targetDefense: ctx.enemyDefense,
+        targetDefense: target === ctx.enemy ? ctx.enemyDefense : (ctx.defenseOf?.(target) ?? ctx.enemyDefense),
         critChance: ctx.hero.stats.critChance,
         critMultiplier: ctx.hero.stats.critMultiplier,
-        dodgeChance: ctx.enemy.stats.dodgeChance,
+        dodgeChance: target.stats.dodgeChance,
       },
       () => ctx.rng.next(),
     );
-    ctx.enemy.hp = Math.max(0, ctx.enemy.hp - out.amount);
-    if (ctx.enemy.hp <= 0) ctx.enemy.alive = false;
+    target.hp = Math.max(0, target.hp - out.amount);
+    if (target.hp <= 0) target.alive = false;
     return out;
   }
 
@@ -201,6 +207,11 @@ export class SkillRuntime {
           cast.amount += r.amount;
           cast.crit ||= r.crit;
           cast.dodged ||= r.dodged;
+        }
+        // V1.10: área — os outros inimigos em campo recebem uma fração (um golpe só, com defesa e esquiva próprias)
+        if (def.splash && ctx.others?.length) {
+          const total = e.kind === 'damage' ? e.coef * (e.hits ?? 1) : e.coef;
+          for (const o of ctx.others) if (o.alive) this.hit(total * coefMult * def.splash, ctx, o);
         }
         if (e.kind === 'damage_interrupt' && this.stun.immune <= 0) {
           this.stun.left = ctrl(e.stun);

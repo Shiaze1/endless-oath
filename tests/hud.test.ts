@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState, GameEngine } from '../src/core/GameEngine';
 import { RANKS, rankForRecord, rankPromotion } from '../src/progression/Ranks';
+import { enemiesRequired } from '../src/dungeon/Dungeon';
 import { displayedRegionForFloor, WORLD_REGIONS, worldRegionForFloor } from '../src/dungeon/worldMap';
 import { buildHudView, healthTone, ratio } from '../src/ui/hud/HudViewModel';
 
@@ -85,7 +86,7 @@ describe('HudViewModel', () => {
     const view = buildHudView({ state: engine.state, speed: 2 });
     expect(JSON.stringify(engine.state)).toBe(before);
     expect(view.className).toBe('Guerreiro');
-    expect(view.killsTarget).toBe(5);
+    expect(view.killsTarget).toBe(enemiesRequired(engine.state.dungeon.floor));
     expect(view.speed).toBe(2);
     expect(view.attributes).toHaveLength(6);
     expect(view.mapLabel).toBe('MAPA 01 — FLORESTA AMAZÔNICA');
@@ -103,7 +104,7 @@ describe('HudViewModel', () => {
     expect(v.hp.tone).toBe('critical');
     expect(v.gold).toBe(0);
     expect(v.floor).toBe(1);
-    expect(v.kills).toBe(5);
+    expect(v.kills).toBe(enemiesRequired(1));
     expect(v.attributePoints).toBe(0);
     expect(JSON.stringify(v)).not.toMatch(/NaN|Infinity/);
   });
@@ -117,8 +118,8 @@ describe('HudViewModel', () => {
     let v = buildHudView({ state, speed: 1 });
     expect(v.enemy).toBeNull();
     expect(v.record).toBe(9);
-    expect(v.objective).toBe('Derrotar 5 inimigos para chegar ao andar 5');
-    state.dungeon.killsOnFloor = 4;
+    expect(v.objective).toBe(`Derrotar ${enemiesRequired(4)} inimigos para chegar ao andar 5`);
+    state.dungeon.killsOnFloor = enemiesRequired(4) - 1;
     v = buildHudView({ state, speed: 1 });
     expect(v.objective).toBe('Derrotar 1 inimigo para chegar ao andar 5');
   });

@@ -25,6 +25,8 @@ export interface CombatState {
   boss?: boolean;
   /** V1.7: skill cooldowns and buffs, so a reload continues the fight identically. */
   skills?: import('../rpg/skills').SkillRuntimeData;
+  /** V1.10: waves of the floor in progress (other enemies on the field, timer). */
+  horde?: import('../dungeon/horde').HordeState;
 }
 
 export interface Statistics {

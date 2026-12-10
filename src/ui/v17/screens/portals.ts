@@ -16,7 +16,7 @@ import {
   type Act,
   type PortalFloor,
 } from '../../../rpg/portals';
-import { GameConfig } from '../../../core/GameConfig';
+import { planFloor } from '../../../dungeon/horde';
 import { button, CHECK_SVG, CYCLE_SVG, h, img, LOCK_SVG, meter, pct, sectionHead } from '../kit';
 import type { ScreenContext, ScreenDef, ScreenView } from '../ScreenManager';
 import './portals.css';
@@ -302,7 +302,7 @@ function buildPortals(ctx: ScreenContext): ScreenView {
         ...table.map((p, i) => (p > 0 && i > 0 ? rewardTile(`rpg/chests/${rarityAt(i)}/closed`, pct(p, p < 0.1 ? 1 : 0), `Se sair baú: ${pct(p, 1)} de ser ${RARITIES[rarityAt(i)].name}`) : null)).filter((x) => x !== null).slice(0, 4),
       ),
       sectionHead('Detalhes', true),
-      h('div.pt-obj', {}, h('span', { class: 'pt-sico ok', html: CHECK_SVG }), `${GameConfig.dungeon.enemiesPerFloor} inimigos${boss ? ' — o 5º é o chefe (vida ×4)' : ''}`),
+      h('div.pt-obj', {}, h('span', { class: 'pt-sico ok', html: CHECK_SVG }), `${planFloor(f).total} inimigos em ${planFloor(f).waves.length} ondas · ${Math.round(planFloor(f).limit)} s${boss ? ' — a última onda é o chefe (vida ×4)' : ''}`),
       boss
         ? h('div.pt-obj', {}, h('span', { class: `pt-sico ${bonusTaken ? 'ok' : ''}`, html: bonusTaken ? CHECK_SVG : LOCK_SVG }), `Baú bônus da 1ª vitória (${RARITIES[rarityAt(bossBonusTier(f))].name}, ${diff.name}): ${bonusTaken ? 'já recebido' : 'disponível'}`)
         : h('div.pt-obj', {}, h('span', { class: 'pt-sico', html: LOCK_SVG }), `Próximo chefe: andar ${Math.ceil(f / 10) * 10}`),

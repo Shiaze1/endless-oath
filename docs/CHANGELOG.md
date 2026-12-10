@@ -2,6 +2,21 @@
 
 ## [Não lançado]
 
+### Adicionado — V1.10 (horda de inimigos)
+- **Enxame com ritmo**:
+  - 4 ondas de 3 inimigos e um líder por andar (o chefe a cada 10); todo inimigo em campo ataca;
+  - tempo do andar cresce com o ritmo, e estourar só recomeça o andar;
+  - XP e ouro por ponto de vida iguais aos do formato antigo;
+  - Chuva de Sombras e Colapso Astral acertam os outros inimigos.
+  - Detalhes e simulação em `docs/V1_10_HORDA.md`.
+- **4 inimigos novos da Amazônia**, em pixel art original: Larva-de-Cipó (lacaio), Sapo-Flecha Corrompido (ágil), Besouro-Couraça (blindado) e Macaco-Uivador Sombrio (bruto).
+- **Combate**:
+  - inimigos em fila, que avançam quando o da frente cai;
+  - chefe desenhado maior;
+  - o HUD mostra a onda atual, o tempo do andar e quantos inimigos esperam atrás do alvo;
+  - aviso "TEMPO ESGOTADO".
+- `npm run sim:horde`: simulador da horda com o motor real.
+
 ### Adicionado — V1.9 (Selene HD e efeitos das habilidades)
 - **Selene, a Arquivista do Vazio**: prancha HD em `hero.mage`, aprovada pelo jogador e **jogável** no menu Heróis.
   - Na primeira vez em campo entra no nível do herói em campo, como a Nyra.

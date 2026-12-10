@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sim": "esbuild tools/sim/balance.ts --bundle --platform=node --format=esm --define:__APP_VERSION__=\"\\\"sim\\\"\" --outfile=.sim/balance.mjs --log-level=warning && node .sim/balance.mjs"
+    "sim": "esbuild tools/sim/balance.ts --bundle --platform=node --format=esm --define:__APP_VERSION__=\"\\\"sim\\\"\" --outfile=.sim/balance.mjs --log-level=warning && node .sim/balance.mjs",
+    "sim:horde": "esbuild tools/sim/horde.ts --bundle --platform=node --format=esm --define:__APP_VERSION__=\"\\\"sim\\\"\" --outfile=.sim/horde.mjs --log-level=warning && node .sim/horde.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261207.1",
