@@ -28,7 +28,7 @@ export class Shell {
   private readonly attributesEl: HTMLElement;
   private readonly pointsEl: HTMLElement;
   private readonly mapNoteEl: HTMLElement;
-  private attributeRows = new Map<string, HTMLElement>();
+  private attributeRows: Array<{ label: HTMLElement; value: HTMLElement }> = [];
   private lastDots = '';
   private lastEmblem = '';
   /** Record already announced; promotions above it show a notice once. */
@@ -71,7 +71,7 @@ export class Shell {
       row.className = 'ed-stat';
       row.innerHTML = `<span>${attr.label}</span><b></b>`;
       this.attributesEl.append(row);
-      this.attributeRows.set(attr.key, row.querySelector('b')!);
+      this.attributeRows.push({ label: row.querySelector('span')!, value: row.querySelector('b')! });
     }
     this.b.text('version', `v${this.sources.version}`);
   }
@@ -230,10 +230,12 @@ export class Shell {
     b.text('weather', v.weatherName);
     b.text('time-of-day', v.timeOfDayName);
     b.text('quality', v.qualityLabel);
-    for (const attr of v.attributes) {
-      const cell = this.attributeRows.get(attr.key);
-      if (cell && cell.textContent !== attr.value) cell.textContent = attr.value;
-    }
+    v.attributes.forEach((attr, i) => {
+      const row = this.attributeRows[i];
+      if (!row) return;
+      if (row.label.textContent !== attr.label) row.label.textContent = attr.label;
+      if (row.value.textContent !== attr.value) row.value.textContent = attr.value;
+    });
     this.pointsEl.hidden = v.attributePoints <= 0;
     b.text('points', String(v.attributePoints));
     b.text('save-status', this.sources.saveStatus());

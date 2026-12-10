@@ -14,14 +14,14 @@ function engineAt(level: number, floor = 30): GameEngine {
 }
 
 describe('V1.8 — hero switch (Dárion ⇄ Nyra)', () => {
-  it('unlocks Dárion and Nyra, keeps Selene locked, also on old saves', () => {
+  it('unlocks Dárion, Nyra and Selene, also on old saves', () => {
     const s = createInitialState(1);
     s.rpg.heroes.archer.unlocked = false; // save from V1.7
+    s.rpg.heroes.mage.unlocked = false;
     const e = new GameEngine(s);
     expect(e.state.rpg.heroes.warrior.unlocked).toBe(true);
     expect(e.state.rpg.heroes.archer.unlocked).toBe(true);
-    expect(e.state.rpg.heroes.mage.unlocked).toBe(false);
-    expect(e.switchHero('mage').ok).toBe(false);
+    expect(e.state.rpg.heroes.mage.unlocked).toBe(true);
     expect(e.switchHero('warrior').ok).toBe(false);
   });
 
@@ -41,6 +41,15 @@ describe('V1.8 — hero switch (Dárion ⇄ Nyra)', () => {
     // Dárion's progress is parked on his own record
     expect(rpg.heroes.warrior.level).toBe(30);
     expect(rpg.heroes.warrior.attributes?.unspent).toBe(3);
+    expect(validateGameState(JSON.parse(JSON.stringify(e.state)))).toEqual([]);
+  });
+
+  it('Selene enters with her own skills and a valid save', () => {
+    const e = engineAt(25);
+    expect(e.switchHero('mage')).toEqual({ ok: true });
+    expect(e.state.hero.level).toBe(25);
+    expect(e.build.offense).toBe('magicPower');
+    expect(e.build.skills.map((s) => s.def.id)).toEqual(['selene_arcane_shard']);
     expect(validateGameState(JSON.parse(JSON.stringify(e.state)))).toEqual([]);
   });
 

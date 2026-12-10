@@ -25,9 +25,7 @@ export const HERO_UNLOCK_FLOOR: Record<HeroId, number> = { warrior: 1, mage: 10,
 
 export function heroLocked(engine: GameEngine, hero: HeroId): string | null {
   if (engine.state.rpg.heroes[hero].unlocked) return null;
-  return hero === 'mage'
-    ? 'Selene: prancha de combate em revisão visual. Entra no menu Heróis quando for aprovada.'
-    : `${HERO_NAMES[hero]} abre ao concluir o andar ${HERO_UNLOCK_FLOOR[hero]}.`;
+  return `${HERO_NAMES[hero]} abre ao concluir o andar ${HERO_UNLOCK_FLOOR[hero]}.`;
 }
 
 /** Dárion / Selene / Nyra selector with portraits. Locked heroes can be viewed (read-only). */

@@ -44,8 +44,8 @@ export interface HeroRpgState {
   joined?: boolean;
 }
 
-/** V1.8: heroes with combat art and rules. Selene stays locked until her sheet exists. */
-export const PLAYABLE_HEROES: readonly HeroId[] = ['warrior', 'archer'];
+/** Heroes with combat art and rules: Dárion, Nyra (V1.8) and Selene (V1.9). */
+export const PLAYABLE_HEROES: readonly HeroId[] = ['warrior', 'archer', 'mage'];
 export const isPlayable = (h: HeroId): boolean => PLAYABLE_HEROES.includes(h);
 
 /** Unlocks every playable hero (idempotent; also run on old saves). */

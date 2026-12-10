@@ -3,11 +3,12 @@
 ## [Não lançado]
 
 ### Adicionado — V1.9 (Selene HD e efeitos das habilidades)
-- **Selene, a Arquivista do Vazio**: prancha HD candidata em `hero.mage`.
+- **Selene, a Arquivista do Vazio**: prancha HD em `hero.mage`, aprovada pelo jogador e **jogável** no menu Heróis.
+  - Na primeira vez em campo entra no nível do herói em campo, como a Nyra.
   - 384×224 por célula, pivô 144,184, corpo 140 px, os mesmos valores do pacote. Origem em `art-source/selene-v1.9/`.
   - Retrato e corpo inteiro nas telas.
   - Ataque básico com orbe arcano saindo do cristal do cajado.
-  - Prévia com `?hero=selene` ou `?sheets=candidate`. Continua **bloqueada** até a aprovação visual.
+  - O painel Atributos mostra Poder mágico quando a Maga está em campo.
 - **Efeitos das 15 habilidades** (atlas de 12 quadros 256×192 e ícone 64 px, em `public/assets/rpg/skills/`):
   - ligados por ID em `src/rpg/visual/skillVisuals.ts` e desenhados por `src/rendering/effects/skillVfx.ts`;
   - nascem do evento `skill:cast`; os sustentados duram exatamente o status real (barreira, lentidão, marca, sangramento, esquiva, redução de dano), sem empilhar;

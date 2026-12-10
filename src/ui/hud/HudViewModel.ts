@@ -164,6 +164,7 @@ export function buildHudView(src: HudSource): HudView {
     speed: src.speed,
     objective: `Derrotar ${remaining} ${remaining === 1 ? 'inimigo' : 'inimigos'} para chegar ao andar ${floor + 1}`,
     attributePoints: Math.max(0, Math.floor(finite(src.attributePoints ?? 0))),
-    attributes: HUD_ATTRIBUTES.map((key) => ({ key, label: STAT_LABELS[key], value: formatStatValue(key, c.stats) })),
+    // V1.9: a Maga ataca com Poder mágico; o painel mostra o atributo de ataque do herói em campo
+    attributes: HUD_ATTRIBUTES.map((k) => (k === 'attack' && src.state.rpg?.activeHero === 'mage' ? 'magicPower' : k)).map((key) => ({ key, label: STAT_LABELS[key], value: formatStatValue(key, c.stats) })),
   };
 }

@@ -42,7 +42,7 @@ describe('Character boards — configuration', () => {
   it('loads only approved boards by default (V1.8: Dárion and Nyra; the Slime stays procedural)', () => {
     const lib = new CharacterSheetLibrary('/', false);
     for (const def of lib.active()) expect(def.status).toBe('approved');
-    expect(lib.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora']);
+    expect(lib.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora', 'hero.mage']);
   });
 
   it('previews Nyra on the current hero only when asked', () => {
@@ -51,7 +51,7 @@ describe('Character boards — configuration', () => {
 
     const preview = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'nyra');
     expect(preview.preview?.id).toBe('hero.archer.ceifadora');
-    expect(preview.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora']);
+    expect(preview.active().map((d) => d.id)).toEqual(['hero.warrior', 'hero.archer.ceifadora', 'hero.mage']);
     expect(preview.errors).toEqual([]);
 
     const unknown = new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'ninguem');
@@ -72,17 +72,16 @@ describe('Character boards — configuration', () => {
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'darion').preview?.id).toBe('hero.warrior');
   });
 
-  it('Selene HD board (V1.9) matches the delivered manifest and stays a candidate', () => {
+  it('Selene HD board (V1.9) matches the delivered manifest and is approved by the player', () => {
     const manifest = JSON.parse(readFileSync(resolve('art-source/selene-v1.9/integracao/selene.manifest.json'), 'utf8')) as CharacterSheetDef;
     const def = CHARACTER_SHEETS.find((d) => d.id === 'hero.mage')!;
-    for (const k of ['target', 'status', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
+    for (const k of ['target', 'file', 'sha256', 'frameWidth', 'frameHeight', 'columns', 'rows', 'pivot', 'facing', 'bodyHeight', 'animations'] as const) {
       expect(def[k], k).toEqual(manifest[k]);
     }
-    expect(def.status).toBe('candidate');
-    // not loaded by default; reachable with ?hero=selene or ?sheets=candidate
-    expect(new CharacterSheetLibrary('/', false).active().map((d) => d.id)).not.toContain('hero.mage');
+    expect(manifest.status).toBe('candidate'); // as delivered
+    expect(def.status).toBe('approved'); // approved in the game (V1.9)
+    expect(new CharacterSheetLibrary('/', false).active().map((d) => d.id)).toContain('hero.mage');
     expect(new CharacterSheetLibrary('/', false, CHARACTER_SHEETS, 'selene').preview?.id).toBe('hero.mage');
-    expect(new CharacterSheetLibrary('/', true).active().map((d) => d.id)).toContain('hero.mage');
   });
 
   it('Nyra board has the core animations and the approved body scale', () => {

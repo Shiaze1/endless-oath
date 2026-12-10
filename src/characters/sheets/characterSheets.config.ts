@@ -102,7 +102,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     alias: 'selene',
     kind: 'hero',
     target: 'mage',
-    status: 'candidate',
+    status: 'approved',
     file: 'assets/characters/heroes/selene.png',
     sha256: '53463f275628cc5a3770d1843d88100a29dc128f114b119ca2f9e72b7d097996',
     frameWidth: 384,
@@ -131,7 +131,7 @@ export const CHARACTER_SHEETS: readonly CharacterSheetDef[] = [
     },
     references: ['art-source/selene-v1.9/referencias/selene_original.png', 'art-source/selene-v1.9/'],
     notes:
-      'Selene, a Arquivista do Vazio (Maga). Candidata: ver com ?sheets=candidate ou ?hero=selene. Recortada de uma folha com fundo verde: conferir contorno, pivô e pés em movimento. Não há animação corporal exclusiva por habilidade (os 15 VFX ficam em public/assets/rpg/skills).',
+      'Selene, a Arquivista do Vazio (Maga). Aprovada pelo jogador na V1.9: carrega sempre que a Selene está em campo. Recortada de uma folha com fundo verde: conferir contorno, pivô e pés em movimento. Não há animação corporal exclusiva por habilidade (os 15 VFX ficam em public/assets/rpg/skills).',
   },
   {
     id: 'hero.assassin',

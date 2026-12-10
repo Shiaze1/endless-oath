@@ -92,7 +92,7 @@ export class GameEngine {
   switchHero(to: HeroId): { ok: true } | { ok: false; reason: string } {
     const { rpg, hero } = this.state;
     if (to === rpg.activeHero) return { ok: false, reason: `${HERO_NAMES[to]} já está em campo.` };
-    if (!isPlayable(to) || !rpg.heroes[to].unlocked) return { ok: false, reason: `${HERO_NAMES[to]} ainda não pode ser usada: a arte de combate não está pronta.` };
+    if (!isPlayable(to) || !rpg.heroes[to].unlocked) return { ok: false, reason: `${HERO_NAMES[to]} ainda não pode ser usado(a).` };
     const from = rpg.activeHero;
     rpg.heroes[from] = { ...rpg.heroes[from], level: hero.level, xp: hero.xp, attributes: hero.attributes, joined: true };
     const next = rpg.heroes[to];

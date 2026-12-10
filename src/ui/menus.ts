@@ -340,7 +340,7 @@ function buildClasses(engine: GameEngine): MenuView {
       } else {
         card.insertAdjacentHTML('beforeend', '<span class="tag">Bloqueada</span>');
         card.setAttribute('data-tip-title', HERO_NAMES[id]);
-        card.setAttribute('data-tip', 'Selene: prancha de combate em revisão visual (prévia com ?hero=selene). Entra quando for aprovada.');
+        card.setAttribute('data-tip', 'Ainda não disponível.');
         card.tabIndex = 0;
       }
       grid.append(card);
